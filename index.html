@@ -879,12 +879,11 @@ function afterShip(stages) {
   // rat guards on the mooring line
   s.line("M500 344 Q 520 380 506 420", .9);
   s.shape("M496 372 L516 366 L520 384 Z", { fill: C.ink, op: .6, w: 1 });
-  s.label(hand(22, 210, "one belt, five checks", { size: 19 }) + hand(22, 230, "the image cannot lie at any of them", { size: 16 }));
   s.label(hand(560, 232, "verified", { size: 16, anchor: "middle", fill: C.sap, weight: 700 }));
   s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>`).join("") +
     `<path class="scan" d="M228 300 L268 300 L292 330 L204 330 Z" fill="${C.ochreWash}" opacity="0"/>` +
     `<g class="bx" transform="translate(540 350)">${podRaw(C.sapSoft)}</g><g class="bx" opacity="0">${podRaw(C.ochreSoft)}</g><g class="bx" opacity="0">${podRaw(C.ultraSoft)}</g>` +
-    hand(22, 168, "every container passes all five gates", { size: 17, cls: "pcap" }));
+    hand(22, 212, "every container passes all five gates", { size: 18, cls: "pcap" }));
   s.label(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
   return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
 }
