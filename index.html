@@ -922,13 +922,15 @@ function beforeGovern() {
   return s.svg("0 0 600 480", "Before: in the dark, a broken pipe keeps pouring buckets into the harbour, and one of them leaves SSH open to the world.");
 }
 const SWEEP_AT = [[280, 362, 14], [214, 384, -12], [150, 360, 8]];
+// where each bucket rides in the net, with the sweeper at rest
+const NET_SLOT = [[222, 402, -8], [186, 406, 10], [150, 402, -4]];
+const NET = "M120 410 C 150 424, 210 424, 236 412 L244 430 C 220 450, 150 452, 110 432 Z";
 function afterGovern() {
   const s = Scene();
   s.bgRaw(`<rect x="-40" y="-40" width="680" height="380" rx="160" fill="url(#gNight)" opacity=".82"/>`);
   s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".66"/>`);
   s.detail(stars(24, 600, 220, 9));
   // the beam: Aegis wakes before anyone has to
-  s.shape("M508 176 L40 300 L40 420 Z", { fill: C.moon, op: .42, ink: false, pencil: false });
   lighthouse(s, 520, 372, 1.05);
   s.detail(`<circle cx="520" cy="180" r="26" fill="${C.moon}" opacity=".35"/>`);
   // marked: no owner tag. swept after a grace period
@@ -936,11 +938,13 @@ function afterGovern() {
     tug(s, 300, 434, .62, true, C.sapWash);
     s.line("M244 430 C 220 450, 150 452, 110 432 L 120 410 C 150 424, 210 424, 236 412", 1.2);
     s.detail(`<path d="M120 410 C 150 424, 210 424, 236 412 L244 430 C 220 450, 150 452, 110 432 Z" fill="url(#hatch)" opacity=".8"/>`);
-    bucket(s, 150, 424, .7, 30, C.ochreSoft); bucket(s, 196, 428, .7, -20, C.ultraSoft);
   });
-  s.act("sweep", `<path class="beam" d="M508 176 L40 300 L40 420 Z" fill="${C.moon}" opacity="0"/><circle class="flare" cx="520" cy="196" r="24" fill="${C.moon}" opacity="0"/>` +
+  s.act("sweep", `<defs><linearGradient id="beamG" gradientUnits="userSpaceOnUse" x1="508" y1="176" x2="60" y2="360"><stop offset="0" stop-color="${C.moon}" stop-opacity=".9"/><stop offset=".5" stop-color="${C.moon}" stop-opacity=".45"/><stop offset="1" stop-color="${C.moon}" stop-opacity=".06"/></linearGradient></defs>` +
+    `<path class="beam" d="M508 176 L40 300 L40 420 Z" fill="url(#beamG)" opacity=".7"/><circle class="flare" cx="520" cy="196" r="24" fill="${C.moon}" opacity=".35"/>` +
     `<g class="wk" opacity="0"><path d="M356 436 q10 -4 20 0 t20 0 t20 0 M362 448 q10 -4 20 0 t20 0" fill="none" stroke="${C.paper}" stroke-width="1.4" stroke-linecap="round"/></g>` +
-    SWEEP_AT.map(([x, y, r]) => `<ellipse class="spl" cx="${x}" cy="${y + 14}" rx="18" ry="5" fill="none" stroke="${C.paper}" stroke-width="1.4" opacity="0"/><circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g transform="translate(${x} ${y}) rotate(${r})"><g class="bob"><g class="bi">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g></g>`).join("") +
+    SWEEP_AT.map(([x, y, r]) => `<ellipse class="spl" cx="${x}" cy="${y + 14}" rx="18" ry="5" fill="none" stroke="${C.paper}" stroke-width="1.4" opacity="0"/><circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g class="bk" transform="translate(${x} ${y})"><g class="bob"><g class="bi"><g transform="rotate(${r})">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g></g></g>`).join("") +
+    // the front of the net, drawn over the buckets so they sit inside it
+    `<g class="netf"><path d="${NET}" fill="url(#hatch)" opacity=".85"/><path d="M244 430 C 220 450, 150 452, 110 432" fill="none" stroke="${C.ink}" stroke-width="1.3"/></g>` +
     trailRaw(2, C.moon) + `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 200, "", { size: 16, fill: C.paper, cls: "pcap" })));
   waves(s, [380, 410, 448, 470], 0, 600, 2.4, C.ultraSoft);
   s.label(halo(hand(40, 236, "1. detect", { size: 18, fill: C.moon, weight: 700, cls: "step1" })) + halo(hand(40, 258, "CloudTrail → EventBridge → λ", { size: 15, fill: C.paper })));
@@ -1521,43 +1525,66 @@ if (!reduce && window.gsap) {
     },
     sweep: (svg, g) => {
       const q = s => [...g.querySelectorAll(s)];
-      const bins = q(".bi"), bobs = q(".bob"), tags = q(".tg"), rings = q(".ring"), spl = q(".spl"), flare = g.querySelector(".flare"), beam = g.querySelector(".beam"), wake = g.querySelector(".wk");
+      const bks = q(".bk"), bins = q(".bi"), bobs = q(".bob"), tags = q(".tg"), rings = q(".ring"), spl = q(".spl");
+      const flare = g.querySelector(".flare"), beam = g.querySelector(".beam"), wake = g.querySelector(".wk"), netf = g.querySelector(".netf");
       const sig = g.querySelector(".sig"), tail = q(".trail"), sweeper = svg.querySelector('.G[data-life="sweeper"]'), steps = [1, 2, 3].map(n => svg.querySelector(`.step${n}`));
       const say = captioner(g.querySelector(".pcap"));
-      const afloat = new Set();
-      // the beam swings from its usual line to point at the bucket
+      // The beam scans in a slow sweep. When a bucket lands it swings round
+      // onto it and brightens, then eases back to scanning.
       const aim = (x, y) => (Math.atan2(y - 176, x - 508) - Math.atan2(360 - 176, 40 - 508)) * 180 / Math.PI;
+      const bm = { a: 0, sway: 1, glow: .5 };
+      const afloat = new Set(), caught = [];
+      let sweeping = false;
       const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() {
-        const t = this.totalTime();
+        const t = this.totalTime(), sx = gsap.getProperty(sweeper, "x");
+        gsap.set(beam, { rotation: bm.a + Math.sin(t * .8) * 7 * bm.sway, svgOrigin: "508 176", opacity: bm.glow });
+        gsap.set(flare, { opacity: bm.glow * .7 + Math.sin(t * 3) * .05 });
+        gsap.set([wake, netf], { x: sx });
         afloat.forEach(i => gsap.set(bobs[i], { y: Math.sin(t * 2.3 + i * 1.7) * 1.8, rotation: Math.sin(t * 1.6 + i) * 4 }));
-        gsap.set(wake, { x: gsap.getProperty(sweeper, "x") });
+        // the net scoops each bucket as it reaches it; caught buckets ride along inside
+        SWEEP_AT.forEach(([x, y], i) => {
+          if (sweeping && !caught[i] && sx <= x - 177 + 24) {
+            caught[i] = { p: 0 }; afloat.delete(i);
+            gsap.to(caught[i], { p: 1, duration: .7, ease: "power2.inOut" });
+            gsap.to(bobs[i], { y: 0, rotation: 0, duration: .3 });
+          }
+          const c = caught[i];
+          if (!c) return;
+          const [nx, ny, nr] = NET_SLOT[i], p = c.p;
+          gsap.set(bks[i], { x: x + (nx + sx - x) * p, y: y + (ny - y) * p - Math.sin(p * Math.PI) * 18, scale: 1 - .28 * p, rotation: nr * p });
+        });
       } });
       const fly = (x, y, d) => { tl.to(sig, { x, y, duration: d, ease: "power1.inOut" }); tail.forEach(t => tl.to(t, { x, y, duration: d, ease: "power1.inOut" }, "<.06")); };
       gsap.set(bobs, { transformOrigin: "50% 60%" });
-      tl.call(() => afloat.clear()).set(bins, { x: 0, y: -60, opacity: 0, scale: 1, rotation: 0 }).set(tags, { opacity: 0 }).set(rings, { opacity: 0, strokeDashoffset: 1 })
-        .set([sig, ...tail, flare, beam, wake, ...spl], { opacity: 0 }).set(sweeper, { x: 110 }).set(steps, { opacity: .42 }).to({}, { duration: .5 });
+      tl.call(() => { afloat.clear(); caught.length = 0; sweeping = false; })
+        .set(bks, { x: i => SWEEP_AT[i][0], y: i => SWEEP_AT[i][1], scale: 1, rotation: 0, opacity: 1 }).set(bobs, { y: 0, rotation: 0 })
+        .set(bins, { y: -60, opacity: 0 }).set(tags, { opacity: 0 }).set(rings, { opacity: 0, strokeDashoffset: 1 })
+        .set([sig, ...tail, wake, ...spl], { opacity: 0 }).set(bm, { a: 0, sway: 1, glow: .5 }).set(steps, { opacity: .42 })
+        .set(sweeper, { x: 110, opacity: 0 }).set(netf, { opacity: 0 }).to([sweeper, netf], { opacity: 1, duration: .6 })
+        .call(say("the lighthouse keeps watch"), null, "<");
       SWEEP_AT.forEach(([x, y], i) => {
-        tl.to(bins[i], { y: 0, opacity: 1, duration: .55, ease: "power2.in" })
+        tl.to(bins[i], { y: 0, opacity: 1, duration: .55, ease: "power2.in" }, "+=.3")
           .call(() => afloat.add(i))
           .fromTo(spl[i], { opacity: .9, scale: .4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.8, duration: .8, ease: "power2.out" })
           .call(say("a bucket appears with no owner tag"), null, "<")
-          .set(beam, { rotation: aim(x, y), svgOrigin: "508 176" })
-          .to([beam, flare], { opacity: .55, duration: .25 }, "+=.1").to(steps[0], { opacity: 1, duration: .2 }, "<")
-          .call(say("CloudTrail sees it; EventBridge wakes the policy"), null, "<")
+          .to(bm, { a: aim(x, y), sway: 0, duration: .9, ease: "power2.inOut" }, "<.1")
+          .to(bm, { glow: .95, duration: .3 })
+          .to(steps[0], { opacity: 1, duration: .2 }, "<").call(say("CloudTrail sees it; EventBridge wakes the policy"), null, "<")
           .set([sig, ...tail], { x, y: y - 12, opacity: k => [1, .5, .28][k] });
         fly(520, 196, .5); fly(x + 22, y - 6, .45);
-        tl.to([sig, ...tail], { opacity: 0, duration: .15 }).to([beam, flare], { opacity: 0, duration: .4 }, "<")
+        tl.to([sig, ...tail], { opacity: 0, duration: .15 })
           .fromTo(tags[i], { opacity: 0, rotation: -40, transformOrigin: "0% 50%" }, { opacity: 1, rotation: 0, duration: .9, ease: "elastic.out(1,.35)" }, "<")
-          .to(steps[1], { opacity: 1, duration: .2 }, "<").call(say("marked: tagged, and a grace period starts"), null, "<");
+          .to(steps[1], { opacity: 1, duration: .2 }, "<").call(say("marked: tagged, and a grace period starts"), null, "<")
+          .to(bm, { a: 0, sway: 1, glow: .5, duration: 1.2, ease: "power2.inOut" }, "<.4");
       });
       tl.to(rings, { opacity: .9, duration: .2 }).to(rings, { strokeDashoffset: 0, duration: 1.4, ease: "none" }, "<").call(say("the grace period runs out"), null, "<")
-        .to(steps[2], { opacity: 1, duration: .2 }).call(say("swept: still unowned, so it goes, with an audit trail"), null, "<")
-        .addLabel("sweep").to(wake, { opacity: .8, duration: .3 }, "sweep").to(sweeper, { x: 0, duration: 2.6, ease: "power1.inOut" }, "sweep").to(rings, { opacity: 0, duration: .3 }, "sweep");
-      SWEEP_AT.forEach(([x], i) => {
-        const at = `sweep+=${Math.min(2.3, Math.max(.2, (110 - (x - 177)) / 110 * 2.6))}`;
-        tl.call(() => afloat.delete(i), null, at).to(bins[i], { x: -10, y: 50, scale: .6, rotation: 30, opacity: 0, duration: .5, ease: "power2.in" }, at);
-      });
-      tl.to(wake, { opacity: 0, duration: .4 }, "sweep+=2.4").to({}, { duration: 1.6 });
+        .to(steps[2], { opacity: 1, duration: .2 }).call(say("swept: still unowned, so into the net"), null, "<")
+        .addLabel("sweep").call(() => { sweeping = true; }, null, "sweep")
+        .to(wake, { opacity: .8, duration: .3 }, "sweep").to(rings, { opacity: 0, duration: .3 }, "sweep")
+        .to(sweeper, { x: -40, duration: 3.4, ease: "sine.inOut" }, "sweep")
+        .to(wake, { opacity: 0, duration: .5 }, ">-.5")
+        .call(say("gone, with an audit trail in Powerpipe")).to({}, { duration: 2 })
+        .to([...bks, sweeper, netf], { opacity: 0, duration: .6 });
       return tl;
     },
     watch: (svg, g) => {
