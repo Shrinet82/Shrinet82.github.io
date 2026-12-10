@@ -590,9 +590,15 @@ function pod(s, x, y, fill, whale) {
   if (whale) s.detail(`<g transform="translate(${x + 8} ${y + 7})" stroke="${C.ultra}" stroke-width="1" fill="none"><rect x="0" y="-2" width="25" height="15" fill="${C.paper}" stroke="none" opacity=".9"/><path d="M1 8 q11 7 22 0 q1.5 -2 0 -4 h-22 z" fill="${C.ultraWash}"/><path d="M22.5 6 l3 -3.5 l.5 4.5"/><rect x="5" y="1" width="3" height="3"/><rect x="9" y="1" width="3" height="3"/><rect x="13" y="1" width="3" height="3"/><rect x="9" y="-3" width="3" height="3"/></g>`);
 }
 // the same props, as plain markup an act can move
-const podRaw = fill => `<rect width="40" height="25" fill="${fill}" stroke="${C.ink}" stroke-width="1.35"/><g stroke="${C.ink}" stroke-width=".5" opacity=".45">${Array.from({ length: 9 }, (_, i) => `<line x1="${5 + i * 4}" y1="3" x2="${5 + i * 4}" y2="22"/>`).join("")}</g>`;
-const bucketRaw = fill => `<path d="M-14 -14 L14 -14 L10 14 L-10 14 Z" fill="${fill}" stroke="${C.ink}" stroke-width="1.3"/><ellipse cx="0" cy="-14" rx="14" ry="4.5" fill="${C.paper2}" stroke="${C.ink}" stroke-width="1.1"/><path d="M-13 -14 C -12 -32, 12 -32, 13 -14" fill="none" stroke="${C.ink}"/><path d="M-12.3 -4 H12.3 M-11 6 H11" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`;
+const podRaw = fill => `<rect x="1.8" y="1.3" width="40" height="25" rx="1" fill="${fill}" opacity=".92"/><rect x="-1.6" y="1.1" width="40" height="25" fill="none" stroke="${C.graphite}" stroke-width=".75" opacity=".4"/><rect width="40" height="25" fill="none" stroke="${C.ink}" stroke-width="1.35"/><g stroke="${C.ink}" stroke-width=".5" opacity=".45">${Array.from({ length: 9 }, (_, i) => `<line x1="${5 + i * 4}" y1="3" x2="${5 + i * 4}" y2="22"/>`).join("")}</g>`;
+const BK = "M-14 -14 L14 -14 L10 14 L-10 14 Z";
+const bucketRaw = fill => `<path d="${BK}" transform="translate(1.8 1.3)" fill="${fill}" opacity=".92"/><path d="${BK}" transform="translate(-1.6 1.1)" fill="none" stroke="${C.graphite}" stroke-width=".75" opacity=".4"/><path d="${BK}" fill="none" stroke="${C.ink}" stroke-width="1.3"/><ellipse cx="0" cy="-14" rx="14" ry="4.5" fill="${C.paper2}" stroke="${C.ink}" stroke-width="1.1"/><path d="M-13 -14 C -12 -32, 12 -32, 13 -14" fill="none" stroke="${C.ink}"/><path d="M-12.3 -4 H12.3 M-11 6 H11" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`;
 const tagRaw = `<path d="M10 -6 L22 -2" stroke="${C.ink}" stroke-width=".8"/><path d="M20 -6 L34 -2 L31 8 L17 4 Z" fill="${C.verm}" stroke="${C.ink}"/>`;
+const ratRaw = `<g transform="scale(.62)"><path d="M-12 0 C -12 -9, 4 -11, 10 -4 L 18 -1 L 10 2.5 C 4 7, -10 6, -12 0 Z" fill="${C.graphite}" stroke="${C.ink}" stroke-width="1.1"/><path d="M-12 0 C -20 3, -24 -7, -32 -2" fill="none" stroke="${C.ink}"/><circle cx="6" cy="-7" r="3" fill="${C.vermSoft}" stroke="${C.ink}" stroke-width=".9"/><path d="M-6 5 l -2 5 M4 5 l 2 5" stroke="${C.ink}" stroke-width=".9"/><circle cx="12" cy="-2.5" r="1" fill="${C.paper}"/></g>`;
+// spray for a splash: rings on the water and drops thrown up
+const sprayRaw = (cls, x, y, rx) => [0, 1].map(i => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx + i * 8}" ry="${(rx + i * 8) / 3.4}" fill="none" stroke="${C.paper}" stroke-width="1.6" opacity="0"/>`).join("") +
+  [...Array(7)].map((_, i) => `<circle class="${cls}-drop" cx="${x}" cy="${y}" r="${r1(2 + hash(i * 2.7) * 1.6)}" fill="${C.paper}" stroke="${C.ink}" stroke-width=".6" opacity="0"/>`).join("");
+const trailRaw = (n, col) => [...Array(n)].map((_, i) => `<circle class="trail" r="${r1(5.5 - i * 1.4)}" fill="${col}" opacity="0"/>`).join("");
 function drawShip(s, o = {}) {
   const HULL = "M108 312 L600 318 L686 294 L662 394 L148 394 C126 394 112 380 108 352 Z";
   s.shape(HULL, { fill: C.hull, op: .86, w: 2.2 });
@@ -806,8 +812,10 @@ function afterProvision() {
   s.label(hand(330, 236, "orders-archive", { size: 18 }) + hand(330, 256, "encrypted · tagged", { size: 16 }) + arrow("M352 264 C 352 290, 340 304, 326 318", "M323 309 L325 319 L333 312"));
   // five stations under the slipway: the pipeline the request rides down
   s.act("golden", STATION_AT.map(([x, y], i) => `<circle class="st" cx="${x}" cy="${y}" r="6" fill="${C.sapWash}" stroke="${C.ink}" stroke-width="1.2"/>${hand(x + 4, y + 22, STATIONS_P[i], { size: 15, weight: 700, rot: 16.4, cls: "stl", fill: C.ink })}`).join("") +
-    `<circle class="tok" cx="${STATION_AT[0][0]}" cy="${STATION_AT[0][1]}" r="7" fill="${C.moon}" stroke="${C.ochre}" stroke-width="2" opacity="0"/>` +
-    [0, 1, 2].map(i => `<circle class="splash" cx="440" cy="404" r="${10 + i * 8}" fill="none" stroke="${C.paper}" stroke-width="2" opacity="0"/>`).join("") +
+    `<path class="wake" d="M372 420 q12 -4 24 0 t24 0 t24 0 M386 432 q12 -4 24 0 t24 0 t24 0" fill="none" stroke="${C.paper}" stroke-width="1.6" stroke-linecap="round" opacity="0"/>` +
+    sprayRaw("splash", 452, 404, 14).replace(/splash-drop/g, "drop") + trailRaw(3, C.moon) +
+    `<circle class="tok" r="7" fill="${C.moon}" stroke="${C.ochre}" stroke-width="2" opacity="0"/>` +
+    `<line class="cab" x1="0" y1="134" x2="0" y2="134" stroke="${C.ink}" stroke-width="1.2" opacity="0"/><rect class="trolley" x="-10" y="128" width="20" height="10" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2" opacity="0"/>` +
     hand(40, 72, "the golden path: one form to the catalog", { size: 19, weight: 700, fill: C.ochre, cls: "pcap" }));
   return s.svg("0 0 600 480", "After: a new ship slides down a slipway painted gold, the golden path, from a shipyard gantry into calm water.");
 }
@@ -875,15 +883,19 @@ function afterShip(stages) {
   s.detail(`<g stroke="${C.ochre}" stroke-width=".8" stroke-dasharray="3 3"><line x1="210" y1="312" x2="286" y2="312"/><line x1="214" y1="320" x2="290" y2="320"/></g>`);
   // the clean image goes aboard
   shipAt(s, 548, 462, .3, 0, { smoke: false, cranePod: false });
-  s.line("M500 300 L560 250 M560 250 V350", 1.2);
+  s.line("M500 300 L560 250", 1.2);
+  s.shape(circ(560, 252, 3.5), { fill: C.paper, w: 1 });
   // rat guards on the mooring line
   s.line("M500 344 Q 520 380 506 420", .9);
   s.shape("M496 372 L516 366 L520 384 Z", { fill: C.ink, op: .6, w: 1 });
   s.label(hand(560, 232, "verified", { size: 16, anchor: "middle", fill: C.sap, weight: 700 }));
-  s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>`).join("") +
+  s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>${hand(26 + i * 94 + 29, 212, "✓", { size: 22, weight: 700, fill: C.sap, anchor: "middle", cls: "mk" })}`).join("") +
+    `<path class="belt" d="M14 332 H496" stroke="${C.paper}" stroke-width="1.6" stroke-dasharray="6 10" opacity=".85"/>` +
     `<path class="scan" d="M228 300 L268 300 L292 330 L204 330 Z" fill="${C.ochreWash}" opacity="0"/>` +
-    `<g class="bx" transform="translate(540 350)">${podRaw(C.sapSoft)}</g><g class="bx" opacity="0">${podRaw(C.ochreSoft)}</g><g class="bx" opacity="0">${podRaw(C.ultraSoft)}</g>` +
-    hand(22, 212, "every container passes all five gates", { size: 18, cls: "pcap" }));
+    `<line class="cab" x1="560" y1="250" x2="560" y2="300" stroke="${C.ink}" stroke-width="1.2" opacity="0"/>` +
+    `<g class="bx" transform="translate(540 350)"><g class="sw">${podRaw(C.sapSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ultraSoft)}</g></g>` +
+    `<rect class="xray" width="52" height="2.5" fill="${C.ochre}" opacity="0"/><g class="rat" opacity="0">${ratRaw}</g>` +
+    hand(22, 182, "every container passes all five gates", { size: 18, cls: "pcap" }));
   s.label(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
   return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
 }
@@ -927,8 +939,9 @@ function afterGovern() {
     bucket(s, 150, 424, .7, 30, C.ochreSoft); bucket(s, 196, 428, .7, -20, C.ultraSoft);
   });
   s.act("sweep", `<path class="beam" d="M508 176 L40 300 L40 420 Z" fill="${C.moon}" opacity="0"/><circle class="flare" cx="520" cy="196" r="24" fill="${C.moon}" opacity="0"/>` +
-    SWEEP_AT.map(([x, y, r]) => `<circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g transform="translate(${x} ${y}) rotate(${r})"><g class="bi">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g>`).join("") +
-    `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 200, "", { size: 16, fill: C.paper, cls: "pcap" })));
+    `<g class="wk" opacity="0"><path d="M356 436 q10 -4 20 0 t20 0 t20 0 M362 448 q10 -4 20 0 t20 0" fill="none" stroke="${C.paper}" stroke-width="1.4" stroke-linecap="round"/></g>` +
+    SWEEP_AT.map(([x, y, r]) => `<ellipse class="spl" cx="${x}" cy="${y + 14}" rx="18" ry="5" fill="none" stroke="${C.paper}" stroke-width="1.4" opacity="0"/><circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g transform="translate(${x} ${y}) rotate(${r})"><g class="bob"><g class="bi">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g></g>`).join("") +
+    trailRaw(2, C.moon) + `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 200, "", { size: 16, fill: C.paper, cls: "pcap" })));
   waves(s, [380, 410, 448, 470], 0, 600, 2.4, C.ultraSoft);
   s.label(halo(hand(40, 236, "1. detect", { size: 18, fill: C.moon, weight: 700, cls: "step1" })) + halo(hand(40, 258, "CloudTrail → EventBridge → λ", { size: 15, fill: C.paper })));
   s.label(halo(hand(150, 320, "2. mark: no owner tag", { size: 17, fill: C.moon, weight: 700, cls: "step2" })));
@@ -981,10 +994,11 @@ function afterHeal(steps) {
   s.label(halo(hand(36, 60, "03:00", { size: 26, fill: C.paper, weight: 700 })) + halo(hand(36, 84, "the crew sleeps", { size: 17, fill: C.paper })));
   s.label(halo(hand(372, 196, "the agent proposes,", { size: 17, fill: C.paper })) + halo(hand(372, 216, "a human keeps the veto", { size: 17, fill: C.paper })));
   s.act("watch", `<path class="course" d="M66 396 C 90 440, 200 466, 300 464 C 400 466, 510 440, 536 396" fill="none" stroke="none"/>` +
-    BUOYS.map(([x, y]) => `<circle class="bf" cx="${x}" cy="${y - 26}" r="10" fill="${C.moon}" opacity="0"/>`).join("") +
-    `<g transform="translate(300 352) scale(.6) translate(-400 -394)"><line class="cable" x1="482" y1="184" x2="482" y2="238" stroke="${C.ink}" stroke-width="1.6" opacity="0"/><g class="hp" transform="translate(414 238)">${podRaw(C.sapSoft)}</g></g>` +
-    `<g transform="translate(236 396)"><g class="slack" opacity="0"><rect width="132" height="40" rx="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>${mono(8, 13, "#incidents · aegis", { anchor: "start", fill: C.graphite, size: 8.5 })}<rect x="8" y="20" width="38" height="13" rx="2" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>${mono(27, 29.5, "Approve", { size: 7, fill: C.ink })}<rect class="pr" x="51" y="20" width="26" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(64, 29.5, "PR", { size: 7, fill: C.ink })}<rect x="82" y="20" width="40" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(102, 29.5, "Reject", { size: 7, fill: C.verm })}</g></g>` +
-    `<circle class="sig" r="5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(36, 124, "", { size: 17, fill: C.moon, weight: 700, cls: "watch-cap" })));
+    BUOYS.map(([x, y]) => `<circle class="bring" cx="${x}" cy="${y - 26}" r="10" fill="none" stroke="${C.moon}" stroke-width="1.4" opacity="0"/><circle class="bf" cx="${x}" cy="${y - 26}" r="10" fill="${C.moon}" opacity="0"/>`).join("") +
+    `<g transform="translate(300 352) scale(.6) translate(-400 -394)"><line class="cable" x1="482" y1="184" x2="482" y2="238" stroke="${C.ink}" stroke-width="1.8" opacity="0"/><g class="hp" transform="translate(414 238)"><g class="hpb">${podRaw(C.sapSoft)}</g></g></g>` +
+    sprayRaw("wspl", 444, 428, 12).replace(/wspl-drop/g, "wdrop") +
+    `<g transform="translate(234 386)"><g class="slack" opacity="0"><rect width="136" height="50" rx="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>${mono(8, 12, "#incidents · aegis", { anchor: "start", fill: C.graphite, size: 8.5 })}<g class="typing">${[0, 1, 2].map(i => `<circle cx="${112 + i * 7}" cy="9" r="2" fill="${C.faint}" opacity="0"/>`).join("")}</g>${mono(8, 24, "504s · 1 fix proposed · locked", { anchor: "start", fill: C.ink, size: 7.5, cls: "msg" })}<rect x="8" y="30" width="38" height="13" rx="2" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>${mono(27, 39.5, "Approve", { size: 7, fill: C.ink })}<circle class="rip" cx="64" cy="36.5" r="7" fill="none" stroke="${C.ultra}" stroke-width="1.4" opacity="0"/><rect class="pr" x="51" y="30" width="26" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(64, 39.5, "PR", { size: 7, fill: C.ink })}<rect x="82" y="30" width="44" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(104, 39.5, "Reject", { size: 7, fill: C.verm })}</g></g>` +
+    trailRaw(3, C.moon) + `<circle class="sig" r="5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(36, 124, "", { size: 17, fill: C.moon, weight: 700, cls: "watch-cap" })));
   return s.svg("0 0 600 480", "After: a calm night, the ship upright, its crane returning the container, while five buoys mark the agent's course: detect, decide, ask, fix, verify.");
 }
 
@@ -1393,109 +1407,210 @@ if (!reduce && window.gsap) {
      itself: containers ride through the gatehouses, the ship launches down
      the golden path, the lighthouse marks and the sweeper nets, the buoys
      light the agent's course. Each loop only runs while it is on screen. */
+  // a caption that crossfades instead of snapping
+  const captioner = el => { let cur = el.textContent; return (t, col) => () => {
+    if (t === cur) { if (col) el.setAttribute("fill", col); return; }
+    cur = t;
+    gsap.timeline().to(el, { opacity: 0, x: -6, duration: .16, ease: "power1.in", onComplete: () => { el.textContent = t; if (col) el.setAttribute("fill", col); } })
+      .fromTo(el, { x: 8 }, { opacity: 1, x: 0, duration: .34, ease: "power2.out" });
+  }; };
+  // where a point of an element sits in its drawing's own coordinates
+  const inSvg = (svg, el, x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse().multiply(el.getScreenCTM()));
+  // rings spread on the water and drops fly up and fall back
+  const splash = (tl, rings, drops, x, y, at) => {
+    tl.fromTo(rings, { opacity: .9, scale: .3, svgOrigin: `${x} ${y}` }, { opacity: 0, scale: 1.9, svgOrigin: `${x} ${y}`, duration: 1, stagger: .14, ease: "power2.out" }, at);
+    drops.forEach((d, k) => { const a = -Math.PI * (.15 + .7 * hash(k * 3.3)), v = 18 + hash(k * 7.1) * 22;
+      tl.fromTo(d, { x: 0, y: 0, opacity: 1 }, { keyframes: [{ x: Math.cos(a) * v * .6, y: Math.sin(a) * v, duration: .32, ease: "power2.out" }, { x: Math.cos(a) * v, y: 6, opacity: 0, duration: .4, ease: "power2.in" }] }, at); });
+  };
   const ACTS = {
     golden: (svg, g) => {
+      const q = s => [...g.querySelectorAll(s)];
       const ship = svg.querySelector('.G[data-life="launch"]'), pod = svg.querySelector(".drop-pod");
-      const lamps = [...g.querySelectorAll(".st")], labels = [...g.querySelectorAll(".stl")], tok = g.querySelector(".tok"), cap = g.querySelector(".pcap"), splash = g.querySelectorAll(".splash");
-      const say = t => () => cap.textContent = t;
+      const lamps = q(".st"), labels = q(".stl"), tok = g.querySelector(".tok"), tail = q(".trail"), cab = g.querySelector(".cab"), trolley = g.querySelector(".trolley"), wake = g.querySelector(".wake");
+      const say = captioner(g.querySelector(".pcap"));
+      // the trolley rides the gantry above the container and pays out its cable
+      const hook = () => { const p = inSvg(svg, pod, 20, 0); cab.setAttribute("x1", p.x); cab.setAttribute("x2", p.x); cab.setAttribute("y2", p.y); gsap.set(trolley, { x: p.x }); };
       const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(ship, { x: 0, y: 0, opacity: 1 }).set(pod, { y: -320, opacity: 0 }).set(tok, { opacity: 0, x: 0, y: 0 }).set(splash, { opacity: 0 })
-        .call(() => lamps.forEach(l => l.setAttribute("fill", C.paper))).set(labels, { opacity: .42 })
-        .call(say("one form: name, environment, owner")).to({}, { duration: .8 })
-        .to(pod, { opacity: 1, duration: .2 }).to(pod, { y: 0, duration: 1.1, ease: "bounce.out" })
-        .call(say("Create. The bucket goes aboard.")).to({}, { duration: .6 })
-        .set(tok, { opacity: 1 });
+      tl.set(ship, { x: 0, y: 0, rotation: 0 }).set(pod, { y: -300, opacity: 0 }).set([tok, ...tail], { x: STATION_AT[0][0], y: STATION_AT[0][1], opacity: 0 })
+        .set([cab, trolley, wake, ...q(".splash, .drop")], { opacity: 0 }).set(labels, { opacity: .42 })
+        .call(() => lamps.forEach(l => l.setAttribute("fill", C.paper)))
+        .fromTo(ship, { opacity: 0 }, { opacity: 1, duration: .5 })
+        .call(say("one form: name, environment, owner")).to({}, { duration: .5 })
+        .set(pod, { opacity: 1 }).call(hook).to([cab, trolley], { opacity: 1, duration: .2 })
+        .to(pod, { y: -22, duration: 1.3, ease: "power1.inOut", onUpdate: hook })
+        .to(pod, { y: 0, duration: .55, ease: "bounce.out", onUpdate: hook })
+        .call(say("Create: the bucket goes aboard"), null, "<")
+        .to(cab, { attr: { y2: 134 }, duration: .4, ease: "power2.in" }).to([cab, trolley], { opacity: 0, duration: .25 })
+        .to([tok, ...tail], { opacity: i => [1, .55, .35, .2][i], duration: .2 });
       STATION_SAY.forEach((t, i) => {
-        const [x, y] = STATION_AT[i];
-        tl.to(tok, { x: x - STATION_AT[0][0], y: y - STATION_AT[0][1], duration: i ? .75 : .3, ease: "power1.inOut" })
-          .call(() => lamps[i].setAttribute("fill", C.sapWash)).to(labels[i], { opacity: 1, duration: .2 }, "<").call(say(t));
-        if (i === 3) tl.to(ship, { x: 123, y: 34, duration: 2, ease: "power2.in" }, "+=.2")
-          .fromTo(splash, { opacity: 1, scale: .4, svgOrigin: "440 404" }, { opacity: 0, scale: 1.8, svgOrigin: "440 404", duration: .9, stagger: .12 });
-        else tl.to({}, { duration: .6 });
+        const [x, y] = STATION_AT[i], d = i ? .75 : .25, s = `s${i}`;
+        tl.addLabel(s, i === 4 ? "splash+=.9" : ">")
+          .to(tok, { x, y, duration: d, ease: "power1.inOut" }, s);
+        tail.forEach((tt, k) => tl.to(tt, { x, y, duration: d, ease: "power1.inOut" }, `${s}+=${(k + 1) * .07}`));
+        tl.call(() => lamps[i].setAttribute("fill", C.sapWash), null, `${s}+=${d}`)
+          .fromTo(lamps[i], { scale: 1.9, transformOrigin: "50% 50%" }, { scale: 1, duration: .6, ease: "elastic.out(1,.45)" }, `${s}+=${d}`)
+          .to(labels[i], { opacity: 1, duration: .25 }, `${s}+=${d}`)
+          .call(say(t), null, `${s}+=${d}`);
+        if (i === 3) {
+          // knocked off the chocks, she rocks back, then runs down the slip
+          tl.to(ship, { x: -3, y: -1, duration: .3, ease: "power1.out" }, `${s}+=${d + .5}`)
+            .to(ship, { x: 123, y: 34, duration: 1.7, ease: "power3.in" })
+            .addLabel("splash");
+          splash(tl, q(".splash"), q(".drop"), 452, 404, "splash");
+          tl.to(ship, { rotation: -9, svgOrigin: "365 366", duration: 1.6, ease: "elastic.out(1,.4)" }, "splash")
+            .to(wake, { opacity: .9, duration: .5 }, "splash+=.2")
+            .to(ship, { y: "+=3", duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut" }, "splash+=.6");
+        }
       });
-      tl.to(tok, { opacity: 0, duration: .3 }).to({}, { duration: 2.4 }).to(ship, { opacity: 0, duration: .4 });
+      tl.to([tok, ...tail], { opacity: 0, duration: .4 }, "+=.6").to({}, { duration: 1.6 }).to([ship, wake], { opacity: 0, duration: .5 });
       return tl;
     },
     gates: (svg, g) => {
       const q = s => [...g.querySelectorAll(s)];
-      const [A, B, D] = q(".bx"), lamps = q(".lamp"), scan = g.querySelector(".scan"), cap = g.querySelector(".pcap");
-      const say = (t, col = C.graphite) => () => { cap.textContent = t; cap.setAttribute("fill", col); };
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set([A, B, D], { x: -60, y: 305, scale: 1, rotation: 0, opacity: 0 }).set(lamps, { opacity: 0 }).set(scan, { opacity: 0 })
-        .call(() => B.querySelector("rect").setAttribute("fill", C.ochreSoft)).call(say("every container passes all five gates")).to({}, { duration: .6 });
+      const [A, B, D] = q(".bx"), lamps = q(".lamp"), marks = q(".mk"), scan = g.querySelector(".scan"), xray = g.querySelector(".xray");
+      const cab = g.querySelector(".cab"), rat = g.querySelector(".rat"), belt = g.querySelector(".belt");
+      const say = captioner(g.querySelector(".pcap"));
+      // the belt keeps running under everything
+      const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() { belt.style.strokeDashoffset = -this.totalTime() * 34; } });
+      const hang = box => { cab.setAttribute("x2", gsap.getProperty(box, "x") + 20 * gsap.getProperty(box, "scaleX")); cab.setAttribute("y2", gsap.getProperty(box, "y")); };
+      tl.set([A, B, D], { x: -60, y: 305, scale: 1, rotation: 0, opacity: 0 }).set(q(".sw"), { rotation: 0 }).set([...lamps, ...marks, scan, xray, cab, rat], { opacity: 0 })
+        .call(() => B.querySelector("rect").setAttribute("fill", C.ochreSoft)).call(say("every container passes all five gates")).to({}, { duration: .5 });
       const ride = (box, upto, fail) => {
+        const sw = box.querySelector(".sw");
+        tl.to(marks, { opacity: 0, duration: .2 });
         for (let i = 0; i <= upto; i++) {
-          const bad = fail && i === upto;
-          tl.to(box, { x: 35 + i * 94, opacity: 1, duration: i ? .6 : .9, ease: "power1.inOut" })
-            .call(() => lamps[i].setAttribute("fill", bad ? C.verm : C.sapWash))
-            .to(lamps[i], { opacity: .95, duration: .15, yoyo: true, repeat: 1 })
+          const bad = fail && i === upto, gx = 35 + i * 94;
+          tl.to(box, { x: gx, opacity: 1, duration: i ? .6 : .9, ease: "power2.inOut" })
+            .fromTo(sw, { rotation: -3, transformOrigin: "50% 100%" }, { rotation: 0, duration: .5, ease: "elastic.out(1,.35)" })
+            .set(xray, { x: gx - 6, y: 298, opacity: 1, attr: { fill: bad ? C.verm : C.ochre } }, "<")
+            .to(xray, { y: 331, duration: .45, ease: "none" }, "<").set(xray, { opacity: 0 })
+            .call(() => { lamps[i].setAttribute("fill", bad ? C.verm : C.sapWash); marks[i].textContent = bad ? "✗" : "✓"; marks[i].setAttribute("fill", bad ? C.verm : C.sap); })
+            .to(lamps[i], { opacity: .95, duration: .15 })
+            .fromTo(marks[i], { opacity: 0, scale: 2, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, "<")
             .call(say(bad ? FAIL_SAY : GATE_SAY[i], bad ? C.verm : C.graphite), null, "<");
-          if (i === 2) tl.to(scan, { opacity: bad ? .9 : .6, duration: .12, yoyo: true, repeat: 3 }, "<");
-          tl.to(lamps[i], { opacity: bad ? .9 : .35, duration: .2 }).to({}, { duration: bad ? 1.2 : .45 });
+          if (i === 2) tl.to(scan, { opacity: bad ? .85 : .5, duration: .12, yoyo: true, repeat: 3 }, "<");
+          tl.to(lamps[i], { opacity: bad ? .9 : .35, duration: .3 }, "+=.25");
         }
       };
-      const load = box => tl.to(box, { x: 470, duration: .5, ease: "power1.inOut" }).to(box, { y: 250, duration: .45, ease: "power2.out" })
-        .to(box, { x: 540, duration: .5, ease: "power1.inOut" }).to(box, { y: 350, duration: .4 })
-        .call(say("verified: the crane takes it aboard", C.sap))
-        .to(box, { x: 538, y: 402, scale: .5, duration: .6, ease: "power2.in" }).to(box, { opacity: 0, duration: .3 }).to({}, { duration: .5 });
+      const load = box => {
+        const sw = box.querySelector(".sw");
+        tl.to(box, { x: 468, duration: .55, ease: "power1.inOut" })
+          .call(() => hang(box)).to(cab, { opacity: 1, duration: .2 })
+          .to(box, { y: 262, duration: .5, ease: "power2.out", onUpdate: () => hang(box) })
+          .to(box, { x: 540, duration: .9, ease: "power2.inOut", onUpdate: () => hang(box) })
+          .fromTo(sw, { rotation: 8, transformOrigin: "50% 0%" }, { rotation: 0, duration: 1.6, ease: "elastic.out(1,.3)" }, "<.5")
+          .call(say("verified: the crane takes it aboard", C.sap), null, "<")
+          .to(box, { y: 350, duration: .6, ease: "power1.inOut", onUpdate: () => hang(box) })
+          .to(box, { x: 538, y: 400, scale: .5, duration: .7, ease: "power2.in", onUpdate: () => hang(box) })
+          .to([box, cab], { opacity: 0, duration: .3 }).to({}, { duration: .4 });
+      };
       ride(A, 4); load(A);
       ride(B, 2, true);
-      tl.call(() => B.querySelector("rect").setAttribute("fill", C.vermWash))
-        .to(B, { y: 400, x: 250, rotation: 24, opacity: 0, duration: .7, ease: "power2.in" })
-        .call(say("off the belt: back to the developer to bump h11 and httpx", C.verm)).to({}, { duration: 1.4 })
-        .call(() => lamps.forEach(l => gsap.set(l, { opacity: 0 }))).call(say("rebuilt with patched dependencies, it tries again"));
+      // the CVE was a rat in the hold: it bolts, and the container is tipped off the belt
+      tl.to(B, { x: "+=2", duration: .05, yoyo: true, repeat: 7 })
+        .set(rat, { x: 243, y: 305, opacity: 1 })
+        .to(rat, { keyframes: [{ x: 262, y: 280, duration: .28, ease: "power2.out" }, { x: 284, y: 300, duration: .25, ease: "power2.in" }, { x: 330, y: 326, duration: .35 }, { x: 380, y: 352, opacity: 0, duration: .4 }] })
+        .call(say("a rat in the hold: h11 0.9.0 and httpx 0.13.3", C.verm), null, "<")
+        .call(() => B.querySelector("rect").setAttribute("fill", C.vermWash))
+        .to(B, { y: 290, rotation: -8, duration: .2, ease: "power2.out" })
+        .to(B, { x: 250, y: 410, rotation: 28, opacity: 0, duration: .6, ease: "power2.in" })
+        .call(say("off the belt, back to the developer", C.verm)).to({}, { duration: 1 })
+        .to(lamps, { opacity: 0, duration: .3 }).call(say("rebuilt with patched dependencies, it rides again"));
       ride(D, 4); load(D);
       return tl;
     },
     sweep: (svg, g) => {
       const q = s => [...g.querySelectorAll(s)];
-      const bins = q(".bi"), tags = q(".tg"), rings = q(".ring"), sig = g.querySelector(".sig"), flare = g.querySelector(".flare"), beam = g.querySelector(".beam");
-      const sweeper = svg.querySelector('.G[data-life="sweeper"]'), steps = [1, 2, 3].map(n => svg.querySelector(`.step${n}`)), cap = g.querySelector(".pcap");
-      const say = t => () => cap.textContent = t;
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(bins, { y: -50, opacity: 0, scale: 1 }).set(tags, { opacity: 0 }).set(rings, { opacity: 0, strokeDashoffset: 1 }).set([sig, flare, beam], { opacity: 0 })
-        .set(sweeper, { x: 110 }).set(steps, { opacity: .42 }).call(say("")).to({}, { duration: .6 });
+      const bins = q(".bi"), bobs = q(".bob"), tags = q(".tg"), rings = q(".ring"), spl = q(".spl"), flare = g.querySelector(".flare"), beam = g.querySelector(".beam"), wake = g.querySelector(".wk");
+      const sig = g.querySelector(".sig"), tail = q(".trail"), sweeper = svg.querySelector('.G[data-life="sweeper"]'), steps = [1, 2, 3].map(n => svg.querySelector(`.step${n}`));
+      const say = captioner(g.querySelector(".pcap"));
+      const afloat = new Set();
+      // the beam swings from its usual line to point at the bucket
+      const aim = (x, y) => (Math.atan2(y - 176, x - 508) - Math.atan2(360 - 176, 40 - 508)) * 180 / Math.PI;
+      const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() {
+        const t = this.totalTime();
+        afloat.forEach(i => gsap.set(bobs[i], { y: Math.sin(t * 2.3 + i * 1.7) * 1.8, rotation: Math.sin(t * 1.6 + i) * 4 }));
+        gsap.set(wake, { x: gsap.getProperty(sweeper, "x") });
+      } });
+      const fly = (x, y, d) => { tl.to(sig, { x, y, duration: d, ease: "power1.inOut" }); tail.forEach(t => tl.to(t, { x, y, duration: d, ease: "power1.inOut" }, "<.06")); };
+      gsap.set(bobs, { transformOrigin: "50% 60%" });
+      tl.call(() => afloat.clear()).set(bins, { x: 0, y: -60, opacity: 0, scale: 1, rotation: 0 }).set(tags, { opacity: 0 }).set(rings, { opacity: 0, strokeDashoffset: 1 })
+        .set([sig, ...tail, flare, beam, wake, ...spl], { opacity: 0 }).set(sweeper, { x: 110 }).set(steps, { opacity: .42 }).to({}, { duration: .5 });
       SWEEP_AT.forEach(([x, y], i) => {
-        tl.to(bins[i], { y: 0, opacity: 1, duration: .6, ease: "bounce.out" }).call(say("a bucket appears with no owner tag"))
-          .set(sig, { x, y, opacity: 1 }).to(sig, { x: 520, y: 196, duration: .55, ease: "power1.in" })
-          .to([flare, beam], { opacity: .55, duration: .15, yoyo: true, repeat: 1 }).to(steps[0], { opacity: 1, duration: .2 }, "<")
-          .call(say("CloudTrail sees it, EventBridge wakes the policy"))
-          .to(sig, { x: x + 20, y: y - 8, duration: .5, ease: "power1.out" }).set(sig, { opacity: 0 })
-          .fromTo(tags[i], { opacity: 0, scale: .2, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.4)" })
-          .to(steps[1], { opacity: 1, duration: .2 }, "<").call(say("marked: tagged, and a grace period starts"));
+        tl.to(bins[i], { y: 0, opacity: 1, duration: .55, ease: "power2.in" })
+          .call(() => afloat.add(i))
+          .fromTo(spl[i], { opacity: .9, scale: .4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.8, duration: .8, ease: "power2.out" })
+          .call(say("a bucket appears with no owner tag"), null, "<")
+          .set(beam, { rotation: aim(x, y), svgOrigin: "508 176" })
+          .to([beam, flare], { opacity: .55, duration: .25 }, "+=.1").to(steps[0], { opacity: 1, duration: .2 }, "<")
+          .call(say("CloudTrail sees it; EventBridge wakes the policy"), null, "<")
+          .set([sig, ...tail], { x, y: y - 12, opacity: k => [1, .5, .28][k] });
+        fly(520, 196, .5); fly(x + 22, y - 6, .45);
+        tl.to([sig, ...tail], { opacity: 0, duration: .15 }).to([beam, flare], { opacity: 0, duration: .4 }, "<")
+          .fromTo(tags[i], { opacity: 0, rotation: -40, transformOrigin: "0% 50%" }, { opacity: 1, rotation: 0, duration: .9, ease: "elastic.out(1,.35)" }, "<")
+          .to(steps[1], { opacity: 1, duration: .2 }, "<").call(say("marked: tagged, and a grace period starts"), null, "<");
       });
-      tl.to(rings, { opacity: .9, duration: .2 }).to(rings, { strokeDashoffset: 0, duration: 1.4, ease: "none" }, "<").call(say("the grace period runs out"))
-        .to(steps[2], { opacity: 1, duration: .2 }).call(say("swept: still unowned, so it goes, with an audit trail"));
-      const t0 = tl.duration();
-      tl.to(sweeper, { x: 0, duration: 2.4, ease: "power1.inOut" }, t0).to(rings, { opacity: 0, duration: .3 }, t0);
-      SWEEP_AT.forEach(([x], i) => tl.to(bins[i], { y: 46, scale: .7, opacity: 0, duration: .5, ease: "power2.in" }, t0 + Math.min(2.2, Math.max(.2, (110 - (x - 177)) / 110 * 2.4))));
-      tl.to({}, { duration: 2.2 });
+      tl.to(rings, { opacity: .9, duration: .2 }).to(rings, { strokeDashoffset: 0, duration: 1.4, ease: "none" }, "<").call(say("the grace period runs out"), null, "<")
+        .to(steps[2], { opacity: 1, duration: .2 }).call(say("swept: still unowned, so it goes, with an audit trail"), null, "<")
+        .addLabel("sweep").to(wake, { opacity: .8, duration: .3 }, "sweep").to(sweeper, { x: 0, duration: 2.6, ease: "power1.inOut" }, "sweep").to(rings, { opacity: 0, duration: .3 }, "sweep");
+      SWEEP_AT.forEach(([x], i) => {
+        const at = `sweep+=${Math.min(2.3, Math.max(.2, (110 - (x - 177)) / 110 * 2.6))}`;
+        tl.call(() => afloat.delete(i), null, at).to(bins[i], { x: -10, y: 50, scale: .6, rotation: 30, opacity: 0, duration: .5, ease: "power2.in" }, at);
+      });
+      tl.to(wake, { opacity: 0, duration: .4 }, "sweep+=2.4").to({}, { duration: 1.6 });
       return tl;
     },
     watch: (svg, g) => {
-      const hp = g.querySelector(".hp"), cable = g.querySelector(".cable"), flares = [...g.querySelectorAll(".bf")], sig = g.querySelector(".sig");
-      const slack = g.querySelector(".slack"), pr = g.querySelector(".pr"), course = g.querySelector(".course"), cap = svg.querySelector(".watch-cap");
-      const labels = [0, 1, 2, 3, 4].map(i => svg.querySelector(`.b${i}`));
-      const say = t => () => cap.textContent = t;
-      const L = course.getTotalLength(), at = [...Array(5)].map((_, i) => { let best = 0, d = 1e9; for (let l = 0; l <= L; l += 4) { const p = course.getPointAtLength(l), dd = Math.hypot(p.x - BUOYS[i][0], p.y - BUOYS[i][1]); if (dd < d) { d = dd; best = l; } } return best; });
-      const o = { l: 0 }, move = () => { const p = course.getPointAtLength(o.l); gsap.set(sig, { x: p.x, y: p.y - 26 }); };
+      const q = s => [...g.querySelectorAll(s)];
+      const hp = g.querySelector(".hp"), hpb = g.querySelector(".hpb"), cable = g.querySelector(".cable"), flares = q(".bf"), brings = q(".bring"), sig = g.querySelector(".sig"), tail = q(".trail");
+      const slack = g.querySelector(".slack"), pr = g.querySelector(".pr"), rip = g.querySelector(".rip"), dots = q(".typing circle"), msg = g.querySelector(".msg"), course = g.querySelector(".course");
+      const labels = [0, 1, 2, 3, 4].map(i => svg.querySelector(`.b${i}`)), say = captioner(svg.querySelector(".watch-cap"));
+      const L = course.getTotalLength(), at = BUOYS.map(([bx, by]) => { let best = 0, d = 1e9; for (let l = 0; l <= L; l += 4) { const p = course.getPointAtLength(l), dd = Math.hypot(p.x - bx, p.y - by); if (dd < d) { d = dd; best = l; } } return best; });
+      const o = { l: 0 };
+      // the signal is a comet running the course, its tail a few steps behind
+      const move = () => [sig, ...tail].forEach((el, k) => { const p = course.getPointAtLength(Math.max(0, o.l - k * 9)); gsap.set(el, { x: p.x, y: p.y - 26 }); });
       const hook = () => { cable.setAttribute("x2", gsap.getProperty(hp, "x") + 20); cable.setAttribute("y2", gsap.getProperty(hp, "y")); };
-      const flare = (i, col = C.moon) => tl.call(() => flares[i].setAttribute("fill", col)).fromTo(flares[i], { opacity: 1, scale: .4, svgOrigin: `${BUOYS[i][0]} ${BUOYS[i][1] - 26}` }, { opacity: .8, scale: 1.6, duration: .5 }).to(labels[i], { opacity: 1, duration: .2 }, "<");
-      const travel = i => tl.set(sig, { opacity: 1 }).to(o, { l: at[i], duration: .9, ease: "power1.inOut", onUpdate: move });
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(hp, { x: 414, y: 238, rotation: 0 }).set(cable, { opacity: 0 }).set(flares, { opacity: 0 }).set(slack, { opacity: 0, y: 8 }).set(labels, { opacity: .45 })
-        .call(() => pr.setAttribute("fill", C.paper)).set(sig, { opacity: 0 }).call(say("03:00, all quiet")).to({}, { duration: 1.2 })
-        .to(hp, { x: 640, y: 520, rotation: 32, duration: 1.2, ease: "power2.in" }).call(say("a pod goes overboard: 504s on fraud-detection-api"))
-        .to(hp, { y: 528, duration: .5, yoyo: true, repeat: 1, ease: "sine.inOut" });
-      tl.set(o, { l: 0 }).call(move); flare(0); tl.call(say("detect: SigNoz signals and a known log signature"));
-      travel(1); flare(1); tl.call(say("decide: an LLM picks exactly one tool"));
-      travel(2); flare(2); tl.to(slack, { opacity: 1, y: 0, duration: .35, ease: "back.out(1.8)" }).call(say("ask: a Slack card, and a human keeps the veto"))
-        .to({}, { duration: .6 }).call(() => pr.setAttribute("fill", C.ultraSoft)).to(pr, { scale: .9, transformOrigin: "50% 50%", duration: .1, yoyo: true, repeat: 1 });
-      travel(3); flare(3); tl.call(say("fix: a pull request, synced by ArgoCD")).to(slack, { opacity: 0, duration: .3 }, "<")
-        .set(cable, { opacity: 1 }).call(hook)
-        .to(hp, { x: 462, y: 196, rotation: 0, duration: 1.4, ease: "power2.inOut", onUpdate: hook })
-        .to(hp, { x: 414, y: 238, duration: .8, ease: "power2.inOut", onUpdate: hook }).set(cable, { opacity: 0 });
-      travel(4); flare(4, C.sapWash); tl.call(say("verify: back under the SLO, and the crew slept")).to(sig, { opacity: 0, duration: .3 }).to({}, { duration: 2.4 });
+      let adrift = false, swing = false;
+      const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() {
+        const t = this.totalTime();
+        if (adrift) gsap.set(hpb, { y: Math.sin(t * 2.1) * 3, rotation: Math.sin(t * 1.5) * 6 });
+        else if (swing) gsap.set(hpb, { y: 0, rotation: Math.sin(t * 4.2) * 9 });
+      } });
+      gsap.set(hpb, { transformOrigin: "50% 0%" });
+      const flare = (i, col = C.moon) => tl.call(() => flares[i].setAttribute("fill", col))
+        .fromTo(flares[i], { opacity: 1, scale: .4, transformOrigin: "50% 50%" }, { opacity: .8, scale: 1.6, duration: .5 })
+        .fromTo(brings[i], { opacity: .9, scale: 1, transformOrigin: "50% 50%" }, { opacity: 0, scale: 3.2, duration: 1, ease: "power2.out" }, "<")
+        .to(labels[i], { opacity: 1, duration: .2 }, "<");
+      const travel = i => tl.set([sig, ...tail], { opacity: k => [1, .5, .3, .18][k] }).to(o, { l: at[i], duration: 1, ease: "power1.inOut", onUpdate: move });
+      tl.call(() => { adrift = swing = false; }).set(hp, { x: 414, y: 238, rotation: 0 }).set(hpb, { y: 0, rotation: 0 }).set([cable, ...flares, ...brings, sig, ...tail, rip, msg, ...dots, ...q(".wspl, .wdrop")], { opacity: 0 })
+        .set(slack, { opacity: 0, y: 10, rotation: -4 }).set(labels, { opacity: .45 }).call(() => pr.setAttribute("fill", C.paper))
+        .call(say("03:00, all quiet")).to({}, { duration: 1.2 })
+        // a sea lifts the pod off the deck and over the side
+        .to(hp, { x: 452, y: 206, rotation: 14, duration: .45, ease: "power2.out" })
+        .to(hp, { x: 640, y: 520, rotation: 392, duration: 1, ease: "power2.in" })
+        .addLabel("plunge");
+      splash(tl, q(".wspl"), q(".wdrop"), 444, 428, "plunge");
+      tl.call(() => { adrift = true; }, null, "plunge").call(say("a pod goes overboard: 504s on fraud-detection-api"), null, "plunge").to({}, { duration: 1.2 });
+      tl.set(o, { l: 0 }).call(move); flare(0); tl.call(say("detect: SigNoz signals and a known log signature"), null, "<");
+      travel(1); flare(1); tl.call(say("decide: an LLM picks exactly one tool"), null, "<");
+      travel(2); flare(2);
+      tl.to(slack, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: "back.out(1.8)" }).call(say("ask: a Slack card; a human keeps the veto"), null, "<")
+        .to(dots, { opacity: 1, duration: .18, stagger: { each: .12, repeat: 3, yoyo: true } })
+        .to(msg, { opacity: 1, duration: .3 }).to({}, { duration: .5 })
+        .call(() => pr.setAttribute("fill", C.ultraSoft))
+        .fromTo(rip, { opacity: .9, scale: .5, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.6, duration: .6 })
+        .to(pr, { scale: .9, transformOrigin: "50% 50%", duration: .1, yoyo: true, repeat: 1 }, "<");
+      travel(3); flare(3);
+      tl.call(say("fix: a pull request, synced by ArgoCD"), null, "<").to(slack, { opacity: 0, y: -6, duration: .35 }, "<")
+        // the crane lowers its hook to the pod and fishes it out, swinging
+        .set(cable, { opacity: 1, attr: { x2: 482, y2: 184 } })
+        .to(cable, { attr: { x2: 660, y2: 520 }, duration: .8, ease: "power1.in" })
+        .call(() => { adrift = false; swing = true; })
+        .to(hp, { x: 462, y: 196, rotation: 0, duration: 1.6, ease: "power2.inOut", onUpdate: hook })
+        .call(() => { swing = false; gsap.to(hpb, { rotation: 0, y: 0, duration: .4 }); })
+        .to(hp, { x: 414, y: 238, duration: .8, ease: "power2.inOut", onUpdate: hook }).to(cable, { opacity: 0, duration: .2 });
+      travel(4); flare(4, C.sapWash);
+      tl.call(say("verify: back under the SLO, and the crew slept"), null, "<").to([sig, ...tail], { opacity: 0, duration: .3 }).to({}, { duration: 2.6 });
       return tl;
     },
     pour: (svg, g) => {
