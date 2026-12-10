@@ -7,5 +7,9 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1600,
+    // the Sketchbook is the homepage; the React site stays at /classic.html
+    rolldownOptions: {
+      input: { main: 'index.html', classic: 'classic.html' },
+    },
   },
 })

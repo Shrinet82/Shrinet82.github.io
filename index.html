@@ -1,34 +1,1966 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shashwat Pratap Singh · DevOps & Platform Engineer</title>
-    <meta
-      name="description"
-      content="Painter, poet and independent DevOps and platform engineer. Internal developer platforms, GitOps delivery, policy guardrails, and an SRE agent that opens its own pull requests."
-    />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f3eee4" />
-    <meta property="og:title" content="Shashwat Pratap Singh · DevOps & Platform Engineer" />
-    <meta
-      property="og:description"
-      content="Some people write poems about 3am. I make sure nobody has to be awake for it."
-    />
-    <meta property="og:image" content="/assets/profile.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>
-      <p style="padding:24px;font-family:sans-serif;color:#1c1a17;background:#f3eee4">
-        Shashwat Pratap Singh, independent DevOps &amp; Platform Engineer.
-        <a href="https://github.com/Shrinet82" style="color:#26448f">GitHub</a> ·
-        <a href="mailto:shashwat.pratap94550@gmail.com" style="color:#26448f">Email</a>
-      </p>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shashwat Pratap Singh · Shipyard Sketchbook</title>
+<meta name="description" content="The portfolio of Shashwat Pratap Singh, painter, poet and platform engineer, drawn as a sketchbook: four engineering plates, open-source ports of call, studies and a log book.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#24386f">
+<meta property="og:title" content="Shashwat Pratap Singh · Shipyard Sketchbook">
+<meta property="og:description" content="Painter, poet and platform engineer. Four engineering plates, open-source ports of call, studies and a log book.">
+<meta property="og:image" content="https://shrinet82.github.io/assets/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* tastemaker stamp · direction: shipyard-sketchbook · macrostructure: book-spreads (cover, 4 before/after plates, passport, studies, log, letter) · palette: user kit C, locked · type: Kalam + IBM Plex Mono */
+:root{
+  --ink:#1c1a17; --graphite:#4d4943; --faint:#736d62; --paper:#fbf8f2; --paper2:#f3eee4; --rule:#d8cfbf;
+  --night:#24386f; --hull:#33456f; --ultra:#26448f; --ultraWash:#7b95cf; --ultraSoft:#c9d3ec;
+  --verm:#b3321c; --vermWash:#e07a62; --vermSoft:#f1c4b6; --sap:#3b6636; --sapWash:#8fb07f; --sapSoft:#d3e2c8;
+  --ochre:#8a5d12; --ochreWash:#d39b34; --ochreSoft:#eed3a0; --moon:#f6e2a8;
+  --hand:"Kalam", "Segoe Print", cursive; --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 .17 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --cockle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .43 0 0 0 0 .32 .11 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --pad:clamp(22px, 4vw, 64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background-color:#1d2c58}
+body{margin:0;color:var(--ink);font:400 19px/1.5 var(--hand);-webkit-font-smoothing:antialiased;
+  background-color:#1d2c58;
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgba(60,86,160,.35), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px)}
+a{color:inherit}
+p,h1,h2,h3,figure{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+.mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--ochreWash);outline-offset:3px;border-radius:2px}
+::selection{background:var(--ochreSoft)}
+
+/* desk */
+.desk-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:calc(22px + env(safe-area-inset-top, 0px)) clamp(16px,4vw,48px) 22px;color:var(--paper)}
+.desk-top .who{font:700 22px/1 var(--hand);text-decoration:none}
+.desk-top nav{display:flex;gap:22px;flex-wrap:wrap}
+.desk-top nav a{text-decoration:none;opacity:.78;transition:opacity .2s}
+.desk-top nav a:hover{opacity:1}
+.cap{color:rgba(251,248,242,.72);text-align:center;margin:76px 0 18px}
+main{padding:0 clamp(10px,3vw,40px) 40px}
+@media (max-width:860px){.desk-top nav a:not(:last-child){display:none}}
+
+/* the book */
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1360px;margin:0 auto}
+.book::after{content:"";position:absolute;left:6px;right:6px;bottom:-7px;height:8px;border-radius:0 0 8px 8px;z-index:-1;
+  background:repeating-linear-gradient(180deg,#ece5d6 0 1px,#d9cfbc 1px 2px);box-shadow:0 26px 40px -6px rgba(4,9,26,.55)}
+.page{position:relative;overflow:hidden;padding:var(--pad);min-height:640px;
+  background-color:var(--paper);background-image:var(--grain),var(--cockle)}
+.page.l{border-radius:10px 2px 2px 10px;box-shadow:inset -38px 0 40px -30px rgba(70,55,30,.30), inset -2px 0 0 rgba(70,55,30,.18), -10px 24px 40px -14px rgba(4,9,26,.5)}
+.page.r{border-radius:2px 10px 10px 2px;box-shadow:inset 38px 0 40px -30px rgba(70,55,30,.30), inset 2px 0 0 rgba(70,55,30,.12), 10px 24px 40px -14px rgba(4,9,26,.5)}
+.folio{position:absolute;bottom:18px;font:400 15px var(--hand);color:var(--faint)}
+.page.l .folio{left:28px}.page.r .folio{right:28px}
+.ribbon{position:absolute;top:-6px;left:calc(50% + 18px);width:15px;height:calc(100% + 34px);z-index:3;
+  background:linear-gradient(90deg,#9c2a17,var(--verm) 40%,#c9452c 60%,#9c2a17);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%);opacity:.95}
+@media (max-width:860px){
+  .book{grid-template-columns:1fr;gap:14px}
+  .book::after{display:none}
+  .page.l,.page.r{border-radius:8px;box-shadow:0 18px 30px -16px rgba(4,9,26,.55)}
+  .ribbon{display:none}
+  .page{min-height:0}
+}
+
+/* drawings */
+svg.ill{display:block;width:100%;height:auto;overflow:visible}
+
+/* cover */
+.cover .page.l{display:flex;flex-direction:column;gap:22px}
+.kicker{color:var(--faint)}
+.cover h1{font:400 clamp(34px,3.7vw,54px)/1.08 var(--hand);letter-spacing:-.005em}
+.cover h1 .turn{display:block;font-weight:700;color:var(--ultra);position:relative;margin-top:6px;isolation:isolate}
+.wash-mark{position:absolute;left:-10px;right:-14px;bottom:-4px;height:.62em;z-index:-1}
+.cover .intro{font-size:20px;color:var(--graphite);max-width:46ch}
+.contents{margin-top:auto;border-top:1px dashed var(--rule);padding-top:16px}
+.contents a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;padding:4px 0;font-size:19px}
+.contents a span:last-child{color:var(--faint);white-space:nowrap}
+.contents a:hover{color:var(--ultra)}
+.contents a .dots{flex:1;min-width:16px;border-bottom:2px dotted var(--rule);transform:translateY(-5px)}
+.cover .page.r{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px dashed var(--rule);padding-top:16px}
+.swatches svg{width:100%;height:46px;display:block}
+.swatches b{display:block;font:700 16px var(--hand);margin-top:4px}
+.swatches span{display:block;font-size:15px;color:var(--faint);line-height:1.25}
+@media (max-width:560px){.swatches{grid-template-columns:repeat(2,1fr)}}
+
+/* key board, as on a cutaway plate */
+.key{list-style:none;margin:0;padding:14px 0 0;border-top:1px dashed var(--rule);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;counter-reset:none}
+.key li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:16.5px;line-height:1.35;color:var(--graphite);padding:3px 4px;border-radius:4px;transition:background-color .2s}
+.key li span{display:grid;place-items:center;width:25px;height:25px;border:1.3px solid var(--ink);border-radius:50%;font:700 15px/1 var(--hand);color:var(--ink);background:var(--paper);margin-top:1px}
+.key li b{color:var(--ink);font-weight:700}
+.key li.on{background:var(--ochreSoft)}
+.lead{stroke-dasharray:1;stroke-dashoffset:0}
+.callout .badge circle{transition:fill .2s}
+.callout.on .badge circle{fill:var(--ochreSoft)}
+@media (max-width:1100px){.cl-text{display:none}}
+@media (max-width:560px){.key{grid-template-columns:1fr}}
+
+/* cover tour caption: sits over the bottom of the drawing while the camera holds */
+#ill-cover{position:relative}
+#ill-cover.zoom svg.ill{overflow:hidden;border-radius:4px}
+.spot{fill:none;stroke:var(--ochreWash);stroke-width:3;stroke-dasharray:6 5;opacity:0}
+.tour-cap{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;min-height:62px;margin-top:10px;padding:10px 14px;background:#fffdf8;
+  border:1px solid var(--rule);border-radius:6px;box-shadow:0 10px 20px -14px rgba(40,30,15,.45);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.tour-cap.on{opacity:1;transform:none}
+.tour-cap span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--ochreSoft);border:1.3px solid var(--ink);font:700 16px/1 var(--hand)}
+.tour-cap p{font-size:17px;line-height:1.35;color:var(--graphite)}
+.tour-cap b{color:var(--ink)}
+
+/* plates */
+.plate-head{display:flex;justify-content:space-between;gap:12px;color:var(--faint);margin-bottom:10px;flex-wrap:wrap}
+.plate-title{font:700 clamp(28px,2.7vw,40px)/1.1 var(--hand);margin-bottom:6px}
+.side{display:inline-block;font:700 26px var(--hand);position:relative;padding:2px 14px;margin:6px 0 4px}
+.side svg{position:absolute;inset:-8px -10px;width:calc(100% + 20px);height:calc(100% + 16px);overflow:visible}
+.side.before{color:var(--verm)}.side.after{color:var(--sap)}
+.margin-note{font:400 19px/1.5 var(--hand);color:var(--graphite);max-width:54ch}
+.paint{display:block;height:clamp(72px,8vw,110px);width:auto;max-width:100%;overflow:visible;margin:6px 0 0 -6px}
+.paint-row{display:flex;align-items:flex-end;gap:6px 18px;flex-wrap:wrap}
+.paint-row .mono{color:var(--faint);padding-bottom:16px}
+.paint-col{display:flex;flex-direction:column;align-items:flex-start}
+.paint-col .mono{color:var(--faint)}
+.checklist{margin-top:14px;columns:2;column-gap:28px;font-size:17.5px;color:var(--graphite)}
+.checklist li{break-inside:avoid;padding:2px 0 2px 26px;position:relative}
+.checklist li::before{content:"";position:absolute;left:2px;top:9px;width:13px;height:13px;border:1.5px solid var(--graphite);border-radius:2px;transform:rotate(-3deg)}
+.checklist.slow li::after{transition:transform .28s ease-out;transform-origin:0 50%;content:"";position:absolute;left:4px;top:15px;width:11px;height:1.5px;background:var(--verm);transform:rotate(-24deg)}
+.body{font-size:19px;color:var(--graphite);max-width:56ch;margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+.links a{font:700 19px var(--hand);text-decoration:none;color:var(--ultra);background:linear-gradient(var(--ochreSoft),var(--ochreSoft)) 0 88%/100% .35em no-repeat;transition:background-size .25s}
+.links a:hover{background-size:100% 100%}
+.bars{margin-top:18px}
+.bars .row{display:grid;grid-template-columns:150px 1fr 84px;gap:12px;align-items:center;font-size:17.5px;padding:3px 0}
+.bars .row svg{width:100%;height:24px;overflow:visible}
+.bars .row b{font:700 18px var(--hand);color:var(--sap);text-align:right;white-space:nowrap}
+.bars .row b s{color:var(--faint);font-weight:400;text-decoration-color:var(--verm)}
+.gates{margin-top:16px;display:grid;gap:2px}
+.gates li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;font-size:17.5px;padding:4px 0;border-bottom:1px dashed var(--rule)}
+.gates li i{font:700 17px var(--hand);font-style:normal;color:var(--paper);background:var(--sap);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.gates li span{color:var(--graphite)}
+.gates li span small{font:400 15px var(--hand);color:var(--faint)}
+.gates li b{font:500 13px var(--mono);color:var(--ink)}
+.steps{margin-top:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:6px;padding:4px 0;font-size:18px;color:var(--graphite)}
+.steps li::before{counter-increment:s;content:counter(s);font:700 18px var(--hand);color:var(--paper);background:var(--ultra);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:3px}
+.steps b{color:var(--ink)}
+.steps.sap li::before{background:var(--sap)}
+.cve{margin-top:14px;font:400 13px/1.8 var(--mono);color:var(--graphite)}
+.cve li{display:flex;gap:12px;flex-wrap:wrap}
+.cve b{color:var(--verm);font-weight:500}
+@media (max-width:560px){.checklist{columns:1}.bars .row{grid-template-columns:96px 1fr 76px}}
+
+.checklist.slow.pre li::after{transform:rotate(-24deg) scaleX(0)}
+.checklist.slow.pre li.go::after{transform:rotate(-24deg) scaleX(1)}
+
+/* Plate I stories */
+.story{margin-top:16px}
+.story.old .desk{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center}
+.tix{position:relative;height:140px}
+.tix-card{position:absolute;left:calc(var(--y) * 1.1);top:var(--y);width:min(210px,78%);padding:6px 10px;background:#fffdf8;border:1px solid var(--rule);box-shadow:0 6px 10px -8px rgba(40,30,15,.5);transform:rotate(var(--r));font:400 15px/1.2 var(--hand);color:var(--graphite)}
+.tix-card b{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:var(--verm)}
+.clock{display:flex;flex-direction:column;align-items:center;gap:2px}
+.clock svg{width:84px;height:84px}
+.clock .t{font:700 26px/1 var(--hand);color:var(--verm);font-variant-numeric:tabular-nums}
+.clock .mono{color:var(--faint);font-size:10px}
+.ticks{margin-top:10px;columns:2;column-gap:28px;font-size:17px;color:var(--graphite)}
+.ticks li{break-inside:avoid;display:flex;gap:10px;align-items:center;padding:2px 0}
+.ticks i{position:relative;flex:none;width:14px;height:14px;border:1.5px solid var(--graphite);border-radius:2px;transform:rotate(-3deg)}
+.ticks li.done i::after{content:"";position:absolute;left:3px;top:-3px;width:5px;height:11px;border:solid var(--verm);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.story.new .portal{position:relative;background:#fffdf8;border:1px solid var(--rule);border-radius:6px;padding:12px 16px 14px;box-shadow:0 12px 20px -14px rgba(40,30,15,.45);transform:rotate(-1deg)}
+.pbar{display:flex;gap:5px;align-items:center;font:500 10.5px var(--mono);color:var(--faint);letter-spacing:.06em;margin-bottom:8px}
+.pbar i{width:7px;height:7px;border-radius:50%;border:1px solid var(--faint)}
+.pbar span{margin-left:6px}
+.portal .gp{display:inline-block;font:500 10.5px var(--mono);background:var(--ochreSoft);color:var(--ochre);padding:3px 8px;border-radius:99px;margin-bottom:4px}
+.pf{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-top:6px}
+.pf label{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.pf .field{border:1px solid var(--rule);border-radius:3px;padding:2px 8px;font:400 17px var(--hand);min-height:30px;background:#fff}
+.portal .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.portal .btns span{font:500 12px var(--mono);padding:6px 10px;border-radius:4px;border:1px solid var(--rule)}
+.portal .btns .go{background:var(--sap);color:var(--paper);border-color:var(--sap)}
+.cursor{position:absolute;left:0;top:0;width:14px;height:20px;opacity:0;pointer-events:none;background:var(--ink);clip-path:polygon(0 0,0 85%,28% 64%,48% 100%,62% 94%,42% 58%,80% 58%)}
+.lane{margin-top:14px}
+.lane-h{display:flex;justify-content:space-between;align-items:baseline}
+.lane-h .mono{color:var(--faint)}
+.lane-h .t{font:700 24px/1 var(--hand);color:var(--sap);font-variant-numeric:tabular-nums}
+.track{position:relative;margin-top:8px}
+.rail{position:absolute;left:10%;right:10%;top:11px;border-top:2px dashed var(--rule)}
+.token{position:absolute;top:2px;left:10%;width:20px;height:18px;margin-left:-10px;border-radius:3px;background:var(--ochreWash);border:1.4px solid var(--ink);opacity:0}
+.stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.stations li{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stations li span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--graphite);background:var(--paper);transition:background .25s,border-color .25s}
+.stations li.ok span{background:var(--sapWash);border-color:var(--sap)}
+.stations b{font:700 16px var(--hand)}
+.stations small{font:500 10px var(--mono);color:var(--faint)}
+.cat{margin-top:14px;display:grid;gap:2px;padding:10px 14px;border:1.5px solid var(--sap);border-radius:6px;background:var(--sapSoft);transform:rotate(.6deg)}
+.cat .mono{color:var(--sap);font-size:10px}
+.cat b{font:700 20px var(--hand)}
+.cat span{font-size:15.5px;color:var(--graphite)}
+.cat em{font:500 12px var(--mono);font-style:normal;color:var(--sap)}
+@media (max-width:560px){.story.old .desk{grid-template-columns:1fr 110px}.ticks{columns:1}.pf{grid-template-columns:80px 1fr}.stations small{font-size:9px}}
+
+/* Plates II to IV stories */
+.story svg.scene{display:block;width:100%;height:auto;overflow:hidden}
+.say{display:flex;gap:10px;align-items:baseline;min-height:2.7em;margin-top:4px;font:400 17px/1.3 var(--hand);color:var(--graphite);transition:color .25s}
+.say b{flex:none;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.say.bad{color:var(--verm)}.say.ok{color:var(--sap)}
+.log{margin-top:8px;min-height:6.8em;padding-left:10px;border-left:2px solid var(--rule);font:400 11.5px/1.7 var(--mono);color:var(--graphite)}
+.log li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log b{color:var(--verm);font-weight:500}.log em{color:var(--sap);font-style:normal}.log i{color:var(--ochre);font-style:normal}
+.hsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px;text-align:center}
+.hsteps li{display:flex;flex-direction:column;align-items:center;padding-top:4px;border-top:4px solid var(--rule);transition:border-color .3s}
+.hsteps b{font:700 17px var(--hand)}
+.hsteps small{font:500 9.5px var(--mono);color:var(--faint)}
+.hsteps li.on{border-color:var(--ochreWash)}.hsteps li.done{border-color:var(--sapWash)}
+.hcards{position:relative;display:grid;margin-top:14px}
+.hcard{grid-area:1/1;align-self:start;width:min(380px,100%);background:#fffdf8;padding:12px 16px 14px;box-shadow:0 10px 18px -10px rgba(40,30,15,.35),0 1px 2px rgba(40,30,15,.2);opacity:0;transform:translateY(10px) rotate(-1.5deg);transition:opacity .35s,transform .35s;font-size:17px;line-height:1.35}
+.hcard.on{opacity:1;transform:rotate(-1deg)}
+.hcard .hbar{font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+.hcard .sm{display:block;margin-top:6px;font:400 11.5px var(--mono);color:var(--faint)}
+.hcard .btns{display:flex;gap:8px;margin-top:10px}
+.hcard .btns span{font:500 12px var(--mono);padding:5px 10px;border-radius:4px;border:1px solid var(--rule)}
+.hcard .btns .go{background:var(--sap);color:var(--paper);border-color:var(--sap)}
+.hcard .btns .no{color:var(--verm)}
+.hcard .btns .pick.hit{background:var(--ultraSoft);border-color:var(--ultra)}
+.meter{height:10px;margin-top:8px;border:1px solid var(--graphite);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--sapWash);transform-origin:0 50%;transform:scaleX(.86)}
+.sync{display:block;margin-top:8px;font:500 12px var(--mono);color:var(--sap)}
+@media (max-width:560px){.hsteps small{font-size:8.5px}.log{font-size:10.5px}}
+
+/* taped notes */
+.note{position:relative;background:#fffdf8;background-image:var(--grain);padding:16px 18px 14px;width:min(320px,100%);
+  box-shadow:0 10px 18px -10px rgba(40,30,15,.35),0 1px 2px rgba(40,30,15,.2);transform:rotate(var(--rot,-2deg))}
+.tape{position:absolute;width:96px;height:28px;background:rgba(238,211,160,.74);mix-blend-mode:multiply;z-index:2;
+  clip-path:polygon(0 8%,5% 0,9% 10%,14% 2%,86% 0,91% 9%,96% 1%,100% 12%,100% 90%,95% 100%,90% 91%,85% 99%,12% 100%,7% 90%,3% 99%,0 88%)}
+.note .tape{top:-14px;left:calc(50% - 48px);transform:rotate(-4deg)}
+.note .bar{display:flex;gap:5px;align-items:center;font:500 10.5px var(--mono);color:var(--faint);margin-bottom:10px;letter-spacing:.06em}
+.note .bar i{width:7px;height:7px;border-radius:50%;border:1px solid var(--faint)}
+.note label{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:7px}
+.note .field{border:1px solid var(--rule);border-radius:3px;padding:3px 8px;font:400 17px var(--hand);min-height:30px;background:#fff}
+.note .gp{display:inline-block;font:500 10.5px var(--mono);background:var(--ochreSoft);color:var(--ochre);padding:3px 8px;border-radius:99px;margin-bottom:4px}
+.note .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.note .btns span{font:500 12px var(--mono);padding:6px 10px;border-radius:4px;border:1px solid var(--rule)}
+.note .btns .go{background:var(--sap);color:var(--paper);border-color:var(--sap)}
+.note .btns .no{color:var(--verm)}
+.note pre{margin:0;font:400 12.5px/1.6 var(--mono);color:var(--graphite);white-space:pre-wrap}
+.note pre b{color:var(--verm);font-weight:500}.note pre em{color:var(--sap);font-style:normal}
+.note-row{display:flex;gap:22px 30px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+
+/* passport */
+.book-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap}
+.book-title h2{font:500 15px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.idcard{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:start}
+.photo{position:relative;width:132px;transform:rotate(-2.5deg);background:#fff;padding:7px 7px 22px;box-shadow:0 8px 14px -8px rgba(40,30,15,.4)}
+.photo img{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 22%;filter:grayscale(.35) sepia(.25) contrast(.95)}
+.photo .tape{width:64px;height:22px;top:-10px;left:18px;transform:rotate(-4deg)}
+.clip{position:absolute;top:-34px;right:10px;width:30px;height:76px;z-index:4}
+.fields{display:grid;gap:10px}
+.fields div{border-bottom:1px dashed var(--rule);padding-bottom:4px}
+.fields span{display:block;font:500 10.5px var(--mono);letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.fields b{font:700 20px var(--hand)}
+.tally{margin:30px 0 8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;border-top:1px dashed var(--rule);padding-top:16px}
+.tally .paint{height:74px;margin:0}
+.tally span{display:block;font-size:16px;color:var(--graphite);margin-top:-6px}
+.portlist{columns:2;column-gap:28px;margin-top:6px}
+.portlist li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--rule);font-size:18px}
+.portlist li span{font:500 11px var(--mono);color:var(--faint);white-space:nowrap}
+@media (max-width:560px){.portlist{columns:1}}
+.legend{display:grid;gap:10px;margin-top:22px}
+.legend div{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;font-size:17px;color:var(--graphite)}
+.legend svg{width:88px;height:auto}
+.h-hand{font:700 clamp(28px,2.7vw,40px)/1.1 var(--hand);margin-bottom:6px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 6px;margin-top:16px}
+.stamp{display:block;transform:rotate(var(--r)) translate(var(--dx),var(--dy));transition:transform .25s cubic-bezier(.2,.8,.2,1);mix-blend-mode:multiply;text-decoration:none}
+.stamp svg{display:block;width:100%;height:auto;overflow:visible}
+@media (hover:hover){.stamp:hover{transform:rotate(0) scale(1.06)}}
+@media (max-width:560px){.idcard{grid-template-columns:100px 1fr}.photo{width:100px}.photo img{height:118px}.stamps{grid-template-columns:repeat(2,1fr)}}
+
+/* studies */
+.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:20px}
+.study{display:flex;flex-direction:column;gap:6px}
+.study .ill{border-bottom:1px dashed var(--rule);padding-bottom:4px}
+.study .mono{color:var(--verm)}
+.study h3{font:700 23px/1.1 var(--hand)}
+.study p{font-size:17px;line-height:1.4;color:var(--graphite)}
+.study .links{margin-top:4px;gap:4px 16px}
+.study .links a{font-size:17px}
+@media (max-width:560px){.study-grid{grid-template-columns:1fr}}
+
+/* log */
+.honours li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rule);align-items:start}
+.honours svg{width:30px;height:30px}
+.honours b{display:block;font:700 19px/1.2 var(--hand)}
+.honours span{font-size:16.5px;color:var(--graphite)}
+.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.certs li{font:400 16px var(--hand);background:#fffdf8;padding:4px 12px;border:1px solid var(--rule);border-radius:3px;transform:rotate(var(--r));box-shadow:0 3px 6px -4px rgba(40,30,15,.3)}
+.sub-h{font:700 24px/1.2 var(--hand);margin:28px 0 6px;display:flex;align-items:baseline;gap:10px}
+.sub-h .mono{color:var(--faint);font-size:10.5px}
+.tin{margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(160deg,#4a4741,#2d2b27);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 14px 22px -12px rgba(20,15,8,.6)}
+.pans{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pan{background:var(--paper);border-radius:8px;padding:10px 12px 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pan svg{display:block;width:100%;height:50px;border-radius:5px}
+.pan b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--ink)}
+.pan span{display:block;font-size:16px;line-height:1.35;color:var(--graphite);margin-top:2px}
+.tin .lid{display:flex;justify-content:space-between;color:#d6cfc1;padding:0 2px 10px}
+.school{border:1px solid var(--rule);padding:12px 16px;background:#fffdf8;transform:rotate(-1deg);margin-top:12px;box-shadow:0 8px 14px -10px rgba(40,30,15,.35)}
+.school b{display:block;font:700 19px var(--hand)}
+.school span{font-size:16.5px;color:var(--graphite)}
+@media (max-width:420px){.pans{grid-template-columns:1fr}}
+
+/* letter + envelope */
+.letter{background-image:var(--grain),repeating-linear-gradient(180deg,transparent 0 33px,rgba(38,68,143,.13) 33px 34px)}
+.letter .dear{font:700 clamp(40px,4.4vw,64px)/1 var(--hand);margin:12px 0 22px}
+.letter p{font-size:21px;line-height:34px;color:var(--graphite);max-width:40ch}
+.letter .sig{font:700 34px var(--hand);color:var(--ultra);margin-top:26px;transform:rotate(-4deg);display:inline-block}
+.envelope{position:relative;margin:36px auto 0;max-width:520px;aspect-ratio:1.55;background:#f6efe1;background-image:var(--grain);border-radius:4px;
+  box-shadow:0 22px 30px -18px rgba(40,30,15,.55),0 1px 2px rgba(40,30,15,.2);transform:rotate(1.5deg);padding:28px}
+.envelope::before{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;
+  background:linear-gradient(32deg,transparent 49.6%,rgba(120,100,70,.18) 50%,transparent 50.4%) left/50% 100% no-repeat,linear-gradient(-32deg,transparent 49.6%,rgba(120,100,70,.18) 50%,transparent 50.4%) right/50% 100% no-repeat}
+.envelope .airmail{position:absolute;left:0;right:0;bottom:0;height:10px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(-45deg,var(--verm) 0 14px,#f6efe1 14px 22px,var(--ultra) 22px 36px,#f6efe1 36px 44px)}
+.envelope .to{position:absolute;left:12%;right:8%;top:44%}
+.envelope .to .mono{color:var(--faint)}
+.envelope .addr{display:block;font:700 clamp(18px,2vw,26px)/1.2 var(--hand);word-break:break-word;margin-top:6px;user-select:all}
+.envelope .addr a{text-decoration:none;border-bottom:2px solid var(--ochreWash)}
+.copy{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:8px 12px;cursor:pointer}
+.copy:hover{background:var(--ultra)}
+.postage{position:absolute;top:22px;right:22px;display:flex;gap:10px}
+.pstamp{display:block;width:78px;height:92px;padding:5px;background:#fffdf8;text-decoration:none;border:3px dotted #f6efe1;box-shadow:0 2px 4px -2px rgba(40,30,15,.4);transition:transform .2s}
+.pstamp:hover{transform:translateY(-3px) rotate(-2deg)}
+.pstamp .in{height:100%;border:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px}
+.pstamp svg{width:100%;height:48px}
+.pstamp b{font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.postmark{position:absolute;top:30px;right:150px;width:110px;opacity:.75;pointer-events:none}
+@media (max-width:560px){.envelope{aspect-ratio:auto;min-height:340px}.envelope .to{position:relative;left:0;top:auto;margin-top:120px}.postmark{right:auto;left:16px;top:20px}}
+.end{color:rgba(251,248,242,.6);text-align:center;margin:44px 0 10px}
+
+.book{perspective:2600px}
+.book > .leaf{inset:0 0 0 50%}
+.leaf{position:absolute;inset:0;z-index:6;pointer-events:none;transform-style:preserve-3d;will-change:transform}
+.leaf i{position:absolute;inset:0;backface-visibility:hidden;background-color:var(--paper);background-image:linear-gradient(90deg,rgba(70,55,30,calc(var(--curl,0) * .6)),transparent 45%),var(--grain),var(--cockle);
+  border-radius:2px 10px 10px 2px;box-shadow:inset 38px 0 40px -30px rgba(70,55,30,.30),0 18px 40px -16px rgba(4,9,26,.5)}
+.leaf .b{transform:rotateY(180deg);border-radius:10px 2px 2px 10px;box-shadow:inset -38px 0 40px -30px rgba(70,55,30,.30)}
+@media (max-width:860px){.leaf i,.leaf .b{border-radius:8px}}
+.turn-shade{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(20,15,8,.9),rgba(20,15,8,.25) 22%,transparent 55%)}
+/* flip-book (desktop) */
+body.flip{height:100vh;overflow:hidden}
+body.flip .cap,body.flip .end{display:none}
+body.flip main{position:fixed;left:0;right:0;top:calc(68px + env(safe-area-inset-top, 0px));bottom:62px;padding:0}
+body.flip .book{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;width:min(1360px,calc(100vw - 2 * clamp(16px,3vw,40px)));display:none;
+  grid-auto-rows:auto;align-content:start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;border-radius:10px}
+body.flip .book.current{display:flex;z-index:2}
+body.flip .book.under{display:flex;z-index:1}
+body.flip .book::after{display:none}
+body.flip .book{flex-wrap:wrap;align-content:flex-start;align-items:stretch}
+body.flip .book > .page{flex:0 0 50%;min-width:0;min-height:calc(100vh - 130px - env(safe-area-inset-top, 0px))}
+body.flip .ribbon{height:100%}
+.fleaf{position:fixed;z-index:30;pointer-events:none;transform-style:preserve-3d}
+.fface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+.fface.back{transform:rotateY(180deg)}
+.fface > .page{position:relative}
+.fshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(25,18,8,.75),rgba(25,18,8,.15) 40%,transparent 70%)}
+.fface.back .fshade{background:linear-gradient(270deg,rgba(25,18,8,.75),rgba(25,18,8,.15) 40%,transparent 70%)}
+.flipbar{position:fixed;left:0;right:0;bottom:0;height:62px;padding:0 max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px));display:flex;align-items:center;justify-content:center;gap:22px;color:var(--paper);z-index:40}
+.flipbar .fb{width:42px;height:42px;border-radius:50%;border:1px solid rgba(251,248,242,.4);background:transparent;color:var(--paper);font:400 26px/1 var(--hand);cursor:pointer;transition:background .2s,opacity .2s}
+.flipbar .fb:hover:not(:disabled){background:rgba(251,248,242,.14)}
+.flipbar .fb:disabled{opacity:.25;cursor:default}
+.flipbar.busy .fb{opacity:.35}
+.fmid{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.fcap{color:rgba(251,248,242,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(251,248,242,.3);cursor:pointer;transition:background .2s,transform .2s}
+.dots button[aria-current]{background:var(--ochreWash);transform:scale(1.35)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp,.links a,.pstamp{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- pigment filters for live elements (painted numbers, stamps, pencil and ink lines) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wc" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n1"/>
+      <feDisplacementMap in="SourceGraphic" in2="n1" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feMorphology in="d" operator="erode" radius="1.6" result="er"/>
+      <feComposite in="d" in2="er" operator="out" result="edge"/>
+      <feGaussianBlur in="edge" stdDeviation=".7" result="edgeB"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .38" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in" result="gran"/>
+      <feMerge><feMergeNode in="gran"/><feMergeNode in="edgeB"/><feMergeNode in="edgeB"/></feMerge>
+    </filter>
+    <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.6"/>
+    </filter>
+    <filter id="pencilF" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.8" result="d"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 0 0 -.2" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+    <filter id="wear" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="12" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -.55" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="w"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="t2"/>
+      <feDisplacementMap in="w" in2="t2" scale="2.4"/>
+    </filter>
+    <filter id="fade" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="21" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -.95" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1c1a17" stroke-width=".9" opacity=".5"/></pattern>
+    <pattern id="hatchL" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1c1a17" stroke-width=".7" opacity=".28"/></pattern>
+  </defs>
+</svg>
+
+<header class="desk-top">
+  <a class="who" href="#cover">Shashwat Pratap Singh</a>
+  <nav class="mono" aria-label="Sections">
+    <a href="#provision">Plates</a>
+    <a href="#ports">Open source</a>
+    <a href="#studies">Studies</a>
+    <a href="#log">Log</a>
+    <a href="#letter">Write to me</a>
+  </nav>
+</header>
+
+<main>
+  <section class="book cover" id="cover" aria-label="Cover">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="page l">
+      <div class="mono kicker">Sketchbook · painter, poet, platform engineer</div>
+      <h1>Some people write poems about 3am.
+        <span class="turn">I make sure nobody has to be awake for it.<svg class="wash-mark" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 80 8, 200 26, 396 12 L 392 26 C 250 30, 90 28, 6 28 Z" fill="#eed3a0" fill-opacity=".85" filter="url(#wc)"/></svg></span>
+      </h1>
+      <p class="intro">I'm Shashwat Pratap Singh. I paint, I write, and since January 2025 I've worked independently on internal platforms, GitOps delivery and policy guardrails for four engineering teams. This book holds the engineering, including an SRE agent that took 1st place at the Agents of SigNoz hackathon.</p>
+      <nav class="contents" aria-label="Contents" id="contents"></nav>
+      <span class="folio">1</span>
+    </div>
+    <div class="page r">
+      <figure>
+        <div id="ill-cover"></div>
+        <figcaption class="margin-note" style="margin:10px 0 0 6px"><span class="mono" style="color:var(--faint)">Fig. 1</span>&nbsp; Kubernetes is Greek for helmsman. The cluster is a ship, its cargo is pods, and the helm keeps the desired state.</figcaption>
+      </figure>
+      <ol class="key" id="cover-key" aria-label="Key to the drawing"></ol>
+      <span class="folio">2</span>
+    </div>
+  </section>
+
+  <div id="plates"></div>
+
+  <p class="cap mono">Ports of call · open source</p>
+  <section class="book passport" id="ports" aria-label="Open source: ports of call">
+    <div class="page l">
+      <div class="book-title"><h2>Continuous discharge book</h2><span class="mono" style="color:var(--faint)">Seafarer's record</span></div>
+      <div class="idcard">
+        <div class="photo"><svg class="clip" viewBox="0 0 38 96" aria-hidden="true"><path d="M12 30 V 82 a 7 7 0 0 0 14 0 V 14 a 11 11 0 0 0 -22 0 V 76" fill="none" stroke="#8c877e" stroke-width="2.6" stroke-linecap="round"/></svg><span class="tape"></span><img src="/assets/profile.jpg" alt="Shashwat Pratap Singh" width="118" height="150"></div>
+        <div class="fields">
+          <div><span>Name</span><b>Shashwat Pratap Singh</b></div>
+          <div><span>Rank</span><b>Platform engineer</b></div>
+          <div><span>Home port</span><b>Gorakhpur, India</b></div>
+          <div><span>Signed on, independent</span><b>January 2025</b></div>
+        </div>
+      </div>
+      <div class="tally" id="tally"></div>
+      <h3 class="sub-h">Harbours worked in</h3>
+      <ul class="portlist" id="portlist"></ul>
+      <span class="folio">11</span>
+    </div>
+    <div class="page r">
+      <h2 class="h-hand">Ports of call</h2>
+      <p class="margin-note">Every open-source harbour I've worked in, from Kubernetes SIGs to Valkey. One stamp per port; each opens my pull requests there.</p>
+      <div class="stamps" id="stamps"></div>
+      <span class="folio">12</span>
+    </div>
+  </section>
+
+  <p class="cap mono">Studies · smaller canvases</p>
+  <section class="book" id="studies" aria-label="Studies">
+    <div class="page l">
+      <div class="plate-head mono"><span>Studies</span><span>same hand</span></div>
+      <h2 class="h-hand">Smaller studies, same hand.</h2>
+      <p class="margin-note">Model serving, security streams, and one farm that pages you before the plants die.</p>
+      <div class="study-grid" id="studies-l"></div>
+      <span class="folio">13</span>
+    </div>
+    <div class="page r">
+      <div class="study-grid" id="studies-r" style="margin-top:0"></div>
+      <span class="folio">14</span>
+    </div>
+  </section>
+
+  <p class="cap mono">Log book · honours, papers, materials</p>
+  <section class="book" id="log" aria-label="Log book">
+    <div class="page l">
+      <div class="plate-head mono"><span>Log book</span><span>an artist's CV, kept by an engineer</span></div>
+      <h2 class="h-hand">Honours and papers</h2>
+      <ul class="honours" id="honours"></ul>
+      <h3 class="sub-h">Training <span class="mono">certificates</span></h3>
+      <ul class="certs" id="certs"></ul>
+      <h3 class="sub-h">Schooling</h3>
+      <div class="school"><b>B.E. Electronics &amp; Telecommunication</b><span>Chandigarh University, 2021 to 2025</span></div>
+      <span class="folio">15</span>
+    </div>
+    <div class="page r">
+      <h2 class="h-hand">Materials</h2>
+      <p class="margin-note">The paint box. Every pan has been used on a real job.</p>
+      <div class="tin"><div class="lid mono"><span>Platform colours</span><span>8 pans</span></div><div class="pans" id="pans"></div></div>
+      <span class="folio">16</span>
+    </div>
+  </section>
+
+  <p class="cap mono">Letters</p>
+  <section class="book" id="letter" aria-label="Contact">
+    <div class="page l letter">
+      <div class="mono kicker">Gorakhpur, India · remote</div>
+      <h2 class="dear">Hand me the pager.</h2>
+      <p>Open to contract work and full-time Platform, SRE or DevOps roles. I live in Gorakhpur, India and work remotely. Tell me what keeps paging you.</p>
+      <span class="sig">Shashwat</span>
+      <span class="folio">17</span>
+    </div>
+    <div class="page r">
+      <div class="envelope">
+        <svg class="postmark" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#4d4943" stroke-width="1.3" filter="url(#wear)"><circle cx="35" cy="35" r="30"/><circle cx="35" cy="35" r="22"/><path d="M70 22 q 6 -5 12 0 t 12 0 t 12 0 t 12 0 M70 35 q 6 -5 12 0 t 12 0 t 12 0 t 12 0 M70 48 q 6 -5 12 0 t 12 0 t 12 0 t 12 0"/></g><text x="35" y="33" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#4d4943">GORAKHPUR</text><text x="35" y="43" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#4d4943">INDIA</text></svg>
+        <div class="postage" id="postage"></div>
+        <div class="to">
+          <span class="mono">To the reader, reply to</span>
+          <span class="addr"><a data-mail data-mail-text href="#"></a></span>
+          <button class="copy" type="button" id="copy">Copy address</button>
+        </div>
+        <span class="airmail"></span>
+      </div>
+      <span class="folio">18</span>
+    </div>
+  </section>
+  <p class="end mono">Shashwat Pratap Singh · the Shipyard Sketchbook · 2026</p>
+</main>
+
+<script src="/sketchbook/data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const S = window.SITE, $ = s => document.querySelector(s);
+const C = { ink:"#1c1a17", graphite:"#4d4943", faint:"#736d62", paper:"#fbf8f2", paper2:"#f3eee4", rule:"#d8cfbf", night:"#24386f", hull:"#33456f", ultra:"#26448f", ultraWash:"#7b95cf", ultraSoft:"#c9d3ec", verm:"#b3321c", vermWash:"#e07a62", vermSoft:"#f1c4b6", sap:"#3b6636", sapWash:"#8fb07f", sapSoft:"#d3e2c8", ochre:"#8a5d12", ochreWash:"#d39b34", ochreSoft:"#eed3a0", moon:"#f6e2a8" };
+const still = /still/.test(location.search);
+const reduce = still || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hash = k => { const h = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return h - Math.floor(h); };
+const r1 = n => Math.round(n * 10) / 10;
+const rect = (x, y, w, h) => `M${x} ${y} H${x + w} V${y + h} H${x} Z`;
+const circ = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const mmss = s => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+
+/* Washes are baked into one image per drawing, so the browser rasterizes
+   the pigment filters once. Only pencil and ink lines stay live, and they
+   take their wobble filter after they finish drawing. */
+const WASH_DEFS =
+  "<linearGradient id='gNight' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#16234a'/><stop offset='.6' stop-color='#24386f'/><stop offset='1' stop-color='#3f5899'/></linearGradient>" +
+  "<linearGradient id='gStorm' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#121c3c'/><stop offset='.7' stop-color='#1f3062'/><stop offset='1' stop-color='#33456f'/></linearGradient>" +
+  "<linearGradient id='gSea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7b95cf'/><stop offset='1' stop-color='#26448f'/></linearGradient>" +
+  "<linearGradient id='gDay' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c9d3ec'/><stop offset='1' stop-color='#eed3a0'/></linearGradient>" +
+  "<filter id='wc' x='-8%' y='-8%' width='116%' height='116%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='4' result='n1'/><feDisplacementMap in='SourceGraphic' in2='n1' scale='7' xChannelSelector='R' yChannelSelector='G' result='d'/><feMorphology in='d' operator='erode' radius='1.6' result='er'/><feComposite in='d' in2='er' operator='out' result='edge'/><feGaussianBlur in='edge' stdDeviation='.7' result='edgeB'/><feTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='2' seed='9' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .38' result='ga'/><feComposite in='d' in2='ga' operator='in' result='gran'/><feMerge><feMergeNode in='gran'/><feMergeNode in='edgeB'/><feMergeNode in='edgeB'/></feMerge></filter>" +
+  "<filter id='bw' x='-30%' y='-30%' width='160%' height='160%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='2' seed='7' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='42' result='d'/><feGaussianBlur in='d' stdDeviation='6' result='b'/><feTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' seed='3' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .45 0 0 0 .74' result='ga'/><feComposite in='b' in2='ga' operator='in' result='soft'/><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' seed='5' result='f'/><feColorMatrix in='f' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .3 0 0 0 .84' result='fa'/><feComposite in='soft' in2='fa' operator='in'/></filter>";
+
+function Scene() {
+  const base = { bg: [], wash: [], fg: [], pencil: [], ink: [], detail: [], label: [] };
+  let L = base;
+  const groups = [];
+  let T = "";
+  const tr = () => (T ? ` transform="${T}"` : "");
+  const api = {
+    at(t, fn) { const prev = T; T = prev ? prev + " " + t : t; fn(); T = prev; },
+    // a part that keeps moving once drawn: its own wash, pencil, ink and detail,
+    // with a life ("rock", "bob", "drift", "spin", "slide") around an origin
+    group(life, origin, fn, extra = "") {
+      const prev = L; L = { wash: [], pencil: [], ink: [], detail: [], label: [] };
+      fn(); groups.push({ life, origin, extra, L }); L = prev;
+    },
+    live(m) { L.detail.push(m); },
+    shape(d, o = {}) {
+      if (o.fill) L.wash.push(`<path d="${d}" fill="${o.fill}" fill-opacity="${o.op ?? 0.82}"${tr()}/>`);
+      if (o.pencil !== false) L.pencil.push(`<path d="${d}" pathLength="1"${tr()}/>`);
+      if (o.ink !== false) L.ink.push(`<path d="${d}" pathLength="1" stroke-width="${o.w ?? 1.5}"${o.stroke ? ` stroke="${o.stroke}"` : ""}${tr()}/>`);
+    },
+    line(d, w = 1.5, stroke) { api.shape(d, { w, stroke }); },
+    detail(m) { L.detail.push(T ? `<g${tr()}>${m}</g>` : m); },
+    label(m) { base.label.push(T ? `<g${tr()}>${m}</g>` : m); },
+    bg(cx, cy, rx, ry, fill, op) { base.bg.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${op}"/>`); },
+    bgRaw(m) { base.bg.push(m); },
+    fg(m) { base.fg.push(m); },
+    svg(vb, label) {
+      const [vx, vy, vw, vh] = vb.split(" ").map(Number), p = 70;
+      const ix = vx - p, iy = vy - p, iw = vw + 2 * p, ih = vh + 2 * p;
+      const paint = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${ix} ${iy} ${iw} ${ih}' width='${iw}' height='${ih}'><defs>${WASH_DEFS}</defs>` +
+        `<g filter='url(#bw)'>${base.bg.join("")}</g><g filter='url(#wc)' transform='translate(1.8 1.3)'>${base.wash.join("")}</g><g filter='url(#bw)'>${base.fg.join("")}</g></svg>`;
+      const img = (wash, cls = "L-paint") => `<image class="${cls}" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(wash)}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none"/>`;
+      const lines = (G, still) => `<g class="L-pencil" fill="none" stroke="${C.graphite}" stroke-width=".75" stroke-linecap="round"${still ? ' filter="url(#pencilF)"' : ""} opacity=".38" transform="translate(-1.6 1.1)">${G.pencil.join("")}</g>
+        <g class="L-ink" fill="none" stroke="${C.ink}" stroke-linecap="round" stroke-linejoin="round"${still ? ' filter="url(#rough)"' : ""}>${G.ink.join("")}</g>
+        <g class="L-detail">${G.detail.join("")}</g>`;
+      // moving parts skip the wobble filters, which would otherwise re-render every frame
+      const moving = groups.map(g => `<g class="G" data-life="${g.life}" data-o="${g.origin}"${g.extra}>${g.L.wash.length ? img(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${ix} ${iy} ${iw} ${ih}' width='${iw}' height='${ih}'><defs>${WASH_DEFS}</defs><g filter='url(#wc)' transform='translate(1.8 1.3)'>${g.L.wash.join("")}</g></svg>`) : ""}${lines(g.L, false)}</g>`).join("");
+      return `<svg class="ill" viewBox="${vb}" role="img" aria-label="${esc(label)}">
+        ${img(paint)}
+        ${lines(base, true)}
+        ${moving}
+        <g class="L-label">${base.label.join("")}</g></svg>`;
+    },
+  };
+  return api;
+}
+const hand = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Kalam" font-size="${o.size ?? 17}" font-weight="${o.weight ?? 400}" fill="${o.fill ?? C.graphite}" text-anchor="${o.anchor ?? "start"}"${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ""}>${txt}</text>`;
+const halo = (m, col = C.night) => `<g stroke="${col}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${m}</g>`;
+const arrow = (d, tip, color = C.graphite) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round" filter="url(#pencilF)"/><path d="${tip}" fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round"/>`;
+function waves(s, rows, x0, x1, amp = 3, color) {
+  rows.forEach((y, r) => {
+    let x = x0 + hash(r * 3.1) * 40;
+    while (x < x1) {
+      const len = 50 + hash(x * .13 + r) * 90;
+      let d = `M${r1(x)} ${y}`;
+      for (let k = 0; k < len; k += 18) d += ` q 4.5 ${-amp} 9 0 t 9 0`;
+      s.line(d, 1 + (r % 2) * .2, color);
+      x += len + 26 + hash(x + r * 7) * 60;
+    }
+  });
+}
+const stars = (n, w, h, seed = 0) => `<g fill="${C.paper}">${Array.from({ length: n }, (_, i) => `<circle cx="${r1(hash(i * 3 + seed) * w)}" cy="${r1(hash(i * 7 + seed) * h)}" r="${r1(.6 + hash(i + seed) * 1.1)}"/>`).join("")}</g>`;
+
+/* ---------- the container ship, ΚΥΒΕΡΝΗΤΗΣ ---------- */
+const POD = [C.ochreSoft, C.ultraSoft, C.sapSoft, C.vermSoft, C.paper, C.ochreWash, C.sapWash, C.ultraWash, C.vermWash];
+function pod(s, x, y, fill, whale) {
+  s.shape(rect(x, y, 40, 25), { fill, op: .92, w: 1.35 });
+  let c = "";
+  for (let i = 5; i < 38; i += 4) c += `<line x1="${x + i}" y1="${y + 3}" x2="${x + i}" y2="${y + 22}" stroke="${C.ink}" stroke-width=".5" opacity=".45"/>`;
+  s.detail(c);
+  if (whale) s.detail(`<g transform="translate(${x + 8} ${y + 7})" stroke="${C.ultra}" stroke-width="1" fill="none"><rect x="0" y="-2" width="25" height="15" fill="${C.paper}" stroke="none" opacity=".9"/><path d="M1 8 q11 7 22 0 q1.5 -2 0 -4 h-22 z" fill="${C.ultraWash}"/><path d="M22.5 6 l3 -3.5 l.5 4.5"/><rect x="5" y="1" width="3" height="3"/><rect x="9" y="1" width="3" height="3"/><rect x="13" y="1" width="3" height="3"/><rect x="9" y="-3" width="3" height="3"/></g>`);
+}
+function drawShip(s, o = {}) {
+  const HULL = "M108 312 L600 318 L686 294 L662 394 L148 394 C126 394 112 380 108 352 Z";
+  s.shape(HULL, { fill: C.hull, op: .86, w: 2.2 });
+  s.detail(`<path d="${HULL}" fill="url(#hatch)" opacity=".55"/>`);
+  s.shape("M111 372 L667 372 L662 394 L148 394 C130 394 117 386 111 372 Z", { fill: C.vermWash, op: .9, w: 1.4 });
+  s.detail(`<path d="M110 327 L600 332 L679 308" stroke="${C.paper}" stroke-width="2" fill="none"/>
+    <text x="548" y="356" font-family="IBM Plex Mono" font-size="12" letter-spacing="2.5" fill="${C.paper}">ΚΥΒΕΡΝΗΤΗΣ</text>
+    ${[0, 1, 2, 3].map(i => `<line x1="${667 - i * 1.3}" y1="${342 + i * 8}" x2="${675 - i * 1.3}" y2="${342 + i * 8}" stroke="${C.paper}" stroke-width="1.3"/>`).join("")}`);
+  s.line("M636 330 v13 M630 335 h12 M628 339 q8 9 16 0", 1.2, C.paper);
+  s.shape("M126 312 V232 H212 V312 Z", { fill: C.paper, op: .95, w: 1.8 });
+  s.detail(`<path d="M126 232 H212 V312 H126Z" fill="url(#hatchL)"/>`);
+  s.shape("M114 232 V220 H226 V232 Z", { fill: C.paper, w: 1.8 });
+  [132, 148, 164, 180, 196].forEach(x => s.shape(rect(x, 238, 10, 9), { fill: C.moon, w: 1 }));
+  [138, 170].forEach(x => { s.shape(rect(x, 262, 10, 9), { fill: C.moon, w: 1 }); s.shape(rect(x, 286, 10, 9), { fill: C.moon, w: 1 }); });
+  s.shape("M150 220 L155 178 H183 L188 220 Z", { fill: C.paper, w: 1.8 });
+  s.shape("M153.8 188 H184.2 L185.4 199 H152.6 Z", { fill: C.verm, op: .85, w: 1 });
+  s.shape("M155 178 H183 L182.4 171 H155.6 Z", { fill: C.ink, op: .85, w: 1 });
+  if (o.smoke !== false) [[176, 158, 9], [192, 139, 13], [218, 120, 17]].forEach(([x, y, r]) => s.shape(circ(x, y, r), { fill: C.ultraSoft, op: .55, ink: false }));
+  s.line("M200 220 V150 M190 166 H210", 1.4);
+  s.shape(circ(200, 145, 4), { fill: C.moon, w: 1 });
+  s.shape(circ(218, 268, 12), { fill: C.ochreWash, op: .9, w: 1.4 });
+  s.detail(`<g stroke="${C.ink}" stroke-width="1.1">${[0, 45, 90, 135].map(a => { const r = a * Math.PI / 180; return `<line x1="${r1(218 - Math.cos(r) * 17)}" y1="${r1(268 - Math.sin(r) * 17)}" x2="${r1(218 + Math.cos(r) * 17)}" y2="${r1(268 + Math.sin(r) * 17)}"/>`; }).join("")}<circle cx="218" cy="268" r="3" fill="${C.ink}"/></g>`);
+  s.shape("M128 300 Q148 313 172 300 L170 292 H130 Z", { fill: C.ochreWash, w: 1.3 });
+  s.line("M133 292 q-7 -13 3 -21 M167 292 q7 -13 -3 -21", 1.1);
+  const xs = i => 234 + i * 45;
+  for (let i = 0; i < 8; i++) pod(s, xs(i), 288, POD[(i * 5 + 1) % 9], i === 2);
+  for (let i = 0; i < 7; i++) pod(s, xs(i), 263, POD[(i * 7 + 4) % 9], i === 5);
+  [1, 2, 3, 4, 6].forEach(i => { if (!(o.missing && i === 4)) pod(s, xs(i), 238, POD[(i * 3 + 2) % 9], false); });
+  s.shape("M606 318 V268 H620 V318 Z", { fill: C.ochreWash, w: 1.6 });
+  const [ax, ay, bx, by] = [613, 270, 482, 184];
+  const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), nx = -dy / len * 4, ny = dx / len * 4;
+  let zig = `M${r1(ax + nx)} ${r1(ay + ny)}`;
+  for (let i = 1; i <= 9; i++) { const k = i / 9, sd = i % 2 ? -1 : 1; zig += ` L${r1(ax + dx * k + nx * sd)} ${r1(ay + dy * k + ny * sd)}`; }
+  s.line(`M${r1(ax + nx)} ${r1(ay + ny)} L${bx} ${by} M${r1(ax - nx)} ${r1(ay - ny)} L${bx} ${by}`, 1.8);
+  s.line(zig, .9);
+  if (o.cranePod !== false) {
+    const py = o.podY ?? 200;
+    s.line(`M${bx} ${by} V${py - 6} M${bx - 14} ${py} L${bx} ${py - 6} L${bx + 14} ${py}`, 1);
+    pod(s, 459, py, C.ultraSoft, true);
+  }
+}
+const shipAt = (s, x, y, k, rot, o) => s.at(`translate(${x} ${y}) rotate(${rot}) scale(${k}) translate(-400 -394)`, () => drawShip(s, o));
+
+/* small props */
+function bucket(s, x, y, k, rot, fill, tag) {
+  s.at(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, () => {
+    s.shape("M-14 -14 L14 -14 L10 14 L-10 14 Z", { fill, op: .92, w: 1.3 });
+    s.shape("M-14 -14 a14 4.5 0 0 0 28 0 a14 4.5 0 0 0 -28 0", { fill: C.paper2, op: .95, w: 1.1 });
+    s.line("M-13 -14 C -12 -32, 12 -32, 13 -14", 1);
+    s.detail(`<path d="M-12.3 -4 H12.3 M-11 6 H11" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`);
+    if (tag) { s.line("M10 -6 L22 -2", .8); s.shape("M20 -6 L34 -2 L31 8 L17 4 Z", { fill: C.verm, op: .9, w: 1 }); }
+  });
+}
+function rat(s, x, y, k, rot) {
+  s.at(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, () => {
+    s.shape("M-12 0 C -12 -9, 4 -11, 10 -4 L 18 -1 L 10 2.5 C 4 7, -10 6, -12 0 Z", { fill: C.graphite, op: .95, w: 1.1 });
+    s.line("M-12 0 C -20 3, -24 -7, -32 -2", 1);
+    s.shape(circ(6, -7, 3), { fill: C.vermSoft, w: .9 });
+    s.line("M-6 5 l -2 5 M4 5 l 2 5", .9);
+    s.detail(`<circle cx="12" cy="-2.5" r="1" fill="${C.paper}"/>`);
+  });
+}
+function lighthouse(s, x, y, k) {
+  s.at(`translate(${x} ${y}) scale(${k})`, () => {
+    s.shape("M-60 0 C -50 -26, -20 -34, 0 -30 C 24 -34, 52 -24, 66 0 Z", { fill: C.paper2, op: .95, w: 1.7 });
+    s.detail(`<path d="M-60 0 C -50 -26, -20 -34, 0 -30 C 24 -34, 52 -24, 66 0 Z" fill="url(#hatch)" opacity=".7"/>`);
+    s.shape("M-18 -28 L-11 -150 H11 L18 -28 Z", { fill: C.paper, op: .95, w: 1.8 });
+    [[-60, -78], [-104, -122]].forEach(([a, b]) => { const w = t => 18 - (t + 28) / -122 * 7; s.shape(`M${-w(a)} ${a} L${-w(b)} ${b} H${w(b)} L${w(a)} ${a} Z`, { fill: C.vermWash, op: .92, w: 1 }); });
+    s.shape("M-17 -150 H17 V-156 H-17 Z", { fill: C.ink, op: .85, w: 1.2 });
+    s.shape("M-10 -156 V-176 H10 V-156 Z", { fill: C.moon, op: .95, w: 1.4 });
+    s.line("M-10 -166 H10 M0 -156 V-176", .7);
+    s.shape("M-13 -176 Q0 -194 13 -176 Z", { fill: C.verm, op: .9, w: 1.3 });
+    s.line("M0 -190 V-198", 1.2);
+    s.shape("M-4 -50 h8 v12 h-8 Z", { fill: C.ink, op: .5, w: 1 });
+  });
+}
+function tug(s, x, y, k, flip, fill = C.vermWash) {
+  s.at(`translate(${x} ${y}) scale(${flip ? -k : k} ${k})`, () => {
+    s.shape("M-84 0 L84 -8 L66 38 H-58 Q-78 34 -84 0 Z", { fill, op: .88, w: 1.9 });
+    s.detail(`<path d="M-84 0 L84 -8 L66 38 H-58 Q-78 34 -84 0 Z" fill="url(#hatch)" opacity=".35"/>`);
+    [-60, -32, -4, 24].forEach(x2 => s.shape(circ(x2, 18, 6), { w: 2.4 }));
+    s.shape("M-44 -2 V-38 H6 V-2 Z", { fill: C.paper, w: 1.7 });
+    s.shape("M-50 -38 V-46 H12 V-38 Z", { fill: C.paper2, w: 1.5 });
+    [-36, -18].forEach(x2 => s.shape(rect(x2, -30, 12, 10), { fill: C.moon, w: 1 }));
+    s.shape("M20 -4 L22 -60 H38 L40 -4 Z", { fill: C.ochreWash, w: 1.6 });
+    s.shape("M22 -60 H38 L37 -68 H23 Z", { fill: C.ink, op: .85, w: 1 });
+  });
+}
+function paperBoat(s, x, y, k, rot, n, sink = 0) {
+  s.at(`translate(${x} ${y + sink}) rotate(${rot}) scale(${k})`, () => {
+    s.shape("M-34 0 H34 L22 15 H-22 Z", { fill: C.paper, op: .95, w: 1.4 });
+    s.shape("M-18 0 L0 -30 L18 0 Z", { fill: C.paper, op: .95, w: 1.4 });
+    s.detail(`<path d="M0 -30 V0" stroke="${C.ink}" stroke-width=".8"/><path d="M-18 0 L0 -30 V0Z" fill="url(#hatchL)"/>`);
+    if (k > .7) s.detail(`<text x="0" y="11" font-family="IBM Plex Mono" font-size="6.5" text-anchor="middle" fill="${C.graphite}">TICKET-${n}</text>`);
+  });
+}
+/* a breaking wave, travelling left, its lip curled and clawed with foam */
+function curlWave(s, x, y, k) {
+  s.at(`translate(${x} ${y}) scale(${k})`, () => {
+    const body = "M0 150 C 50 146, 92 128, 112 96 C 124 76, 120 58, 106 56 C 94 55, 90 70, 101 73 C 86 76, 80 58, 90 42 C 106 16, 150 2, 190 8 C 250 18, 310 90, 380 150 Z";
+    s.shape(body, { fill: C.ultraWash, op: .9, w: 2 });
+    s.shape("M10 150 C 58 144, 98 124, 114 96 C 122 82, 124 70, 118 62 C 146 72, 158 112, 160 150 Z", { fill: C.ultra, op: .55, ink: false });
+    s.detail(`<path d="${body}" fill="url(#hatchL)"/>
+      <g fill="none" stroke="${C.paper}" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M200 26 C 240 40, 270 70, 300 104"/><path d="M180 40 C 214 60, 236 92, 250 124"/><path d="M128 30 C 150 20, 170 18, 186 20"/></g>`);
+    let foam = "";
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12, bx = (1 - t) ** 3 * 90 + 3 * (1 - t) ** 2 * t * 106 + 3 * (1 - t) * t * t * 150 + t ** 3 * 190, by = (1 - t) ** 3 * 42 + 3 * (1 - t) ** 2 * t * 16 + 3 * (1 - t) * t * t * 2 + t ** 3 * 8;
+      foam += `<circle cx="${r1(bx)}" cy="${r1(by - 2)}" r="${r1(3 + hash(i) * 3.4)}"/>`;
+      if (i % 3 === 0 && i < 10) foam += `<path d="M${r1(bx)} ${r1(by)} q -9 4 -11 14 q 5 -6 11 -6 z"/>`;
+    }
+    for (let i = 0; i < 9; i++) foam += `<circle cx="${r1(80 + hash(i + 40) * 120)}" cy="${r1(-20 + hash(i + 60) * 28)}" r="${r1(1.4 + hash(i) * 2)}"/>`;
+    s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${foam}</g>`);
+  });
+}
+
+/* ---------- numbered callouts, as on a cutaway plate ---------- */
+function callout(n, cx, cy, tx, ty, text, anchor = "start") {
+  const tx2 = anchor === "start" ? cx + 19 : cx - 19, dy = ty > cy ? 13 : -13;
+  return `<g class="callout" data-n="${n}"><path class="lead" pathLength="1" d="M${cx} ${cy + dy} L${tx} ${ty}" fill="none" stroke="${C.ink}" stroke-width="1"/><circle class="tip" cx="${tx}" cy="${ty}" r="2.8" fill="${C.ink}"/>` +
+    `<g class="badge"><circle cx="${cx}" cy="${cy}" r="13" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.3"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="17" fill="${C.ink}">${n}</text></g>` +
+    `<title>${n}. ${text}</title></g>`;
+}
+// [name, what it means, badge x, badge y, target x, target y, caption side]
+const COVER_KEY = [
+  ["The bridge", "The control plane. Decisions are made up here, not on deck.", 70, 132, 160, 242, "start"],
+  ["The helm", "Holds the desired state, like the wheel on the Kubernetes logo.", 228, 132, 218, 256, "start"],
+  ["The hold", "Every container is a pod, stacked on the nodes below deck.", 372, 132, 352, 270, "start"],
+  ["The spare pod", "An identical copy, lifted into the slot a wave emptied.", 500, 132, 480, 200, "start"],
+  ["The crane", "The controller. It notices the gap and fills it.", 650, 132, 560, 226, "end"],
+  ["The lifeboat", "Aegis Observe, for the night the sea wins a round.", 70, 500, 150, 300, "start"],
+  ["The load line", "Resource limits. Load her past the mark and she sinks.", 360, 500, 400, 384, "start"],
+  ["ΚΥΒΕΡΝΗΤΗΣ", "Greek for helmsman, the word Kubernetes comes from.", 690, 500, 600, 352, "end"],
+];
+
+// smoke that keeps leaving a funnel: three puffs, each rising and thinning out
+const puffs = (x, y) => `<g class="G" data-life="smoke" data-o="${x} ${y}">${[0, 1, 2].map(i => `<circle cx="${x}" cy="${y}" r="${6 + i}" fill="${C.ultraSoft}" fill-opacity=".85" stroke="${C.graphite}" stroke-width=".7"/>`).join("")}</g>`;
+
+/* ---------- cover ---------- */
+function coverShip() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="380" cy="190" rx="380" ry="150" fill="url(#gDay)" opacity=".75"/>`);
+  s.bg(690, 96, 80, 66, C.moon, .6);
+  s.bgRaw(`<ellipse cx="380" cy="460" rx="420" ry="110" fill="url(#gSea)" opacity=".62"/>`);
+  s.shape(circ(684, 92, 30), { fill: C.moon, op: .95, w: 1.3 });
+  s.line("M60 222 q7 -7 14 0 q7 -7 14 0", 1.2); s.line("M110 196 q5 -5 10 0 q5 -5 10 0", 1.1); s.line("M560 210 q6 -6 12 0 q6 -6 12 0", 1.1);
+  s.group("rock", "400 394", () => { shipAt(s, 400, 394, 1, 0, { podY: 200, smoke: false }); s.live(puffs(169, 166)); });
+  s.fg(`<ellipse cx="400" cy="402" rx="330" ry="16" fill="${C.ultraWash}" opacity=".6"/>`);
+  s.group("drift", "400 450", () => waves(s, [404, 438, 480], 30, 740, 3));
+  s.group("drift", "400 450", () => waves(s, [420, 458, 504], 30, 740, 3), ' data-dir="-1"');
+  s.detail(`<g stroke="${C.paper}" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M676 396 q-14 -6 -24 4"/><path d="M688 402 q-10 -10 -26 -2"/><path d="M150 400 q14 -5 26 2"/></g>`);
+  COVER_KEY.forEach(([, , cx, cy, tx, ty, an], i) => s.label(callout(i + 1, cx, cy, tx, ty, COVER_KEY[i][0].toUpperCase(), an)));
+  return s.svg("20 104 730 420", "The container ship ΚΥΒΕΡΝΗΤΗΣ: its helm keeps the desired state while a crane lifts an identical container back into place.");
+}
+
+/* ---------- plate I, provision ---------- */
+function beforeProvision() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="300" cy="140" rx="330" ry="140" fill="${C.ultraSoft}" opacity=".7"/>`);
+  s.bg(400, 80, 170, 60, C.ultraWash, .5); s.bg(110, 95, 70, 60, C.ochreSoft, .6);
+  s.bgRaw(`<ellipse cx="300" cy="430" rx="360" ry="110" fill="url(#gSea)" opacity=".6"/>`);
+  s.shape(circ(108, 96, 40), { fill: C.moon, op: .95, w: 1.6 });
+  s.shape("M100 54 h16 v-8 h-16 Z", { fill: C.ochreWash, w: 1.2 });
+  s.detail(`<g stroke="${C.ink}" stroke-linecap="round"><path d="M108 96 L78 96 A30 30 0 1 1 108 66 Z" fill="${C.vermWash}" opacity=".28" stroke="none"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${r1(108 + Math.cos(a) * 32)}" y1="${r1(96 + Math.sin(a) * 32)}" x2="${r1(108 + Math.cos(a) * 36)}" y2="${r1(96 + Math.sin(a) * 36)}" stroke-width="1"/>`; }).join("")}<line x1="108" y1="96" x2="112" y2="78" stroke-width="2.4"/><circle cx="108" cy="96" r="2.6" fill="${C.ink}"/></g>`);
+  s.group("spin", "108 96", () => s.live(`<line x1="108" y1="96" x2="80" y2="96" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/>`));
+  s.shape("M300 92 q-6 -26 22 -28 q10 -24 40 -14 q18 -18 44 -2 q30 -4 30 24 q22 8 6 26 Z", { fill: C.ultraWash, op: .6, w: 1.3 });
+  s.detail(`<g stroke="${C.ultra}" stroke-width=".9" opacity=".7">${Array.from({ length: 14 }, (_, i) => `<line x1="${306 + i * 9}" y1="${108 + (i % 3) * 6}" x2="${298 + i * 9}" y2="${132 + (i % 3) * 6}"/>`).join("")}</g>`);
+  const q = [[312, 368, 1, -5, 485], [246, 352, .9, 6, 484], [190, 340, .82, -4, 483], [142, 330, .74, 24, 482, 7], [100, 322, .66, -6, 481], [64, 315, .58, 5, 480]];
+  s.line(q.map(([x, y], i) => `${i ? "L" : "M"}${x + 20} ${y + 6}`).join(" ") + " L 392 360", .9, C.graphite);
+  q.forEach(([x, y, k, rot, n, sink]) => s.group("bob", `${x} ${y + 10}`, () => paperBoat(s, x, y, k, rot, n, sink || 0)));
+  [[490, 248, 16], [462, 224, 21], [428, 202, 25]].forEach(([x, y, r]) => s.shape(circ(x, y, r), { fill: C.graphite, op: .14, ink: false }));
+  s.group("rock", "486 380", () => { tug(s, 486, 352, 1, false); s.live(puffs(516, 282)); });
+  s.fg(`<ellipse cx="300" cy="392" rx="300" ry="14" fill="${C.ultraWash}" opacity=".55"/>`);
+  s.group("drift", "300 420", () => waves(s, [380, 416, 458], 10, 590, 3));
+  s.group("drift", "300 420", () => waves(s, [398, 436], 10, 590, 3), ' data-dir="-1"');
+  s.label(hand(36, 270, "the queue", { size: 19 }) + arrow("M70 278 C 72 292, 70 300, 66 308", "M61 300 L66 309 L71 300"));
+  s.label(hand(160, 160, "forty-five minutes", { size: 18 }) + hand(160, 180, "per bucket", { size: 18 }) + arrow("M156 168 C 146 160, 150 130, 146 118", "M141 126 L146 117 L152 125"));
+  return s.svg("0 0 600 480", "Before: a tired tug tows a queue of tickets folded into paper boats under a rain cloud, while the sun, a pocket watch, sits at forty-five minutes.");
+}
+function afterProvision() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="320" cy="140" rx="330" ry="140" fill="${C.ochreSoft}" opacity=".7"/>`);
+  s.bg(500, 90, 90, 70, C.moon, .6);
+  s.bgRaw(`<ellipse cx="450" cy="440" rx="280" ry="80" fill="url(#gSea)" opacity=".58"/>`);
+  s.shape(circ(512, 86, 28), { fill: C.moon, op: .95, w: 1.3 });
+  s.shape("M48 118 H282 V134 H48 Z", { fill: C.ochreWash, op: .9, w: 1.7 });
+  [70, 254].forEach(x => {
+    s.line(`M${x - 8} 134 L${x - 12} 300 M${x + 8} 134 L${x + 12} 300`, 1.6);
+    let z = `M${x - 9} 140`; for (let y = 150, k = 0; y < 296; y += 14, k++) z += ` L${k % 2 ? x - 11 : x + 11} ${y}`;
+    s.line(z, .8);
+  });
+  s.shape("M150 134 V146 H178 V134 Z", { fill: C.paper, w: 1.2 });
+  s.line("M164 146 V196 M156 202 L164 196 L172 202", 1);
+  s.shape("M20 290 L58 282 L452 392 L414 406 Z", { fill: C.paper2, op: .9, w: 1.7 });
+  s.detail(`<path d="M20 290 L58 282 L452 392 L414 406 Z" fill="url(#hatchL)"/>`);
+  s.shape("M33 288 L47 285 L438 396 L424 400 Z", { fill: C.ochreWash, op: .9, w: .9 });
+  s.detail(`<g stroke="${C.ink}" stroke-width=".8">${Array.from({ length: 13 }, (_, i) => { const x = 50 + i * 29, y = 286 + i * 8.1; return `<line x1="${x - 16}" y1="${y + 8}" x2="${x + 14}" y2="${y + .5}"/>`; }).join("")}</g>`);
+  s.label(hand(44, 266, "golden path", { size: 20, rot: 15.6, fill: C.ochre, weight: 700 }));
+  s.group("slide", "300 348", () => shipAt(s, 300, 348, .42, 15.6, { smoke: false, cranePod: false }), ' data-dx="9" data-dy="2.5"');
+  s.fg(`<ellipse cx="470" cy="408" rx="170" ry="14" fill="${C.ultraWash}" opacity=".6"/>`);
+  s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${[[408, 392, 3.4], [398, 384, 2.6], [420, 386, 2.4], [430, 394, 3], [392, 396, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`);
+  s.group("drift", "460 440", () => waves(s, [412, 446], 330, 600, 2.4));
+  s.group("drift", "460 440", () => waves(s, [428, 466], 330, 600, 2.4), ' data-dir="-1"');
+  s.line("M282 128 Q 380 170 470 290", .8, C.graphite);
+  s.detail([0, 1, 2, 3, 4, 5].map(i => { const t = (i + .6) / 7, x = (1 - t) * (1 - t) * 282 + 2 * (1 - t) * t * 380 + t * t * 470, y = (1 - t) * (1 - t) * 128 + 2 * (1 - t) * t * 170 + t * t * 290; return `<path d="M${r1(x - 6)} ${r1(y)} L${r1(x + 6)} ${r1(y + 2)} L${r1(x)} ${r1(y + 13)} Z" fill="${[C.verm, C.ochreWash, C.ultraWash, C.sapWash][i % 4]}" stroke="${C.ink}" stroke-width=".7"/>`; }).join(""));
+  s.label(hand(330, 236, "orders-archive", { size: 18 }) + hand(330, 256, "encrypted · tagged", { size: 16 }) + arrow("M352 264 C 352 290, 340 304, 326 318", "M323 309 L325 319 L333 312"));
+  s.label(hand(70, 360, "lands in the catalog", { size: 17 }) + hand(70, 378, "by itself", { size: 17 }));
+  return s.svg("0 0 600 480", "After: a new ship slides down a slipway painted gold, the golden path, from a shipyard gantry into calm water.");
+}
+
+/* ---------- plate II, ship ---------- */
+function quay(s, x0, x1, top) {
+  s.shape(`M${x0} ${top} H${x1} V480 H${x0} Z`, { fill: C.paper2, op: .95, w: 1.8 });
+  let b = "";
+  for (let y = top + 14, r = 0; y < 480; y += 16, r++) { b += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>`; for (let x = x0 + (r % 2 ? 14 : 30); x < x1; x += 34) b += `<line x1="${x}" y1="${y - 16}" x2="${x}" y2="${y}"/>`; }
+  s.detail(`<g stroke="${C.ink}" stroke-width=".6" opacity=".45">${b}</g><path d="M${x0} ${top} H${x1} V480 H${x0} Z" fill="url(#hatchL)"/>`);
+}
+function beforeShip() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="300" cy="140" rx="340" ry="150" fill="${C.ultraSoft}" opacity=".6"/>`);
+  s.bg(120, 80, 120, 60, C.ochreSoft, .5);
+  s.bgRaw(`<ellipse cx="420" cy="450" rx="260" ry="90" fill="url(#gSea)" opacity=".62"/>`);
+  shipAt(s, 452, 402, .5, 0, { cranePod: false, smoke: false });
+  quay(s, -20, 268, 368);
+  [[214, 360], [250, 360]].forEach(([x, y]) => s.shape(`M${x - 6} ${y + 8} V${y - 2} Q${x} ${y - 9} ${x + 6} ${y - 2} V${y + 8} Z`, { fill: C.ink, op: .7, w: 1.2 }));
+  s.line("M214 356 Q 262 372 310 362 M250 356 Q 280 366 312 364", 1.1);
+  rat(s, 262, 360, .62, 14); rat(s, 292, 360, .55, 4);
+  // the quayside crane swings a container straight aboard, no questions asked
+  s.shape("M70 368 L96 150 H112 L138 368", { w: 1.8 });
+  s.line("M80 300 H128 M86 250 H122 M92 200 H116 M78 368 L106 150 M130 368 L104 150", .9);
+  s.shape("M60 150 H470 V162 H60 Z", { fill: C.ochreWash, op: .9, w: 1.6 });
+  s.shape("M92 126 H130 V150 H92 Z", { fill: C.paper, w: 1.4 });
+  s.shape("M392 162 h30 v8 h-30 Z", { fill: C.paper2, w: 1.1 });
+  s.line("M402 170 V222 M422 170 V222", 1);
+  s.at("translate(392 222) rotate(4)", () => {
+    pod(s, 0, 0, C.vermSoft, false);
+    s.line("M14 0 l4 9 l-3 6 l5 10", 1.1, C.verm);
+  });
+  rat(s, 428, 236, .55, -30);
+  s.label(hand(18, 70, "no gates, no questions", { size: 18 }) + hand(18, 90, "the image sails straight in", { size: 18 }));
+  s.label(hand(160, 236, "h11 · CVE-2025-43859", { size: 15, fill: C.verm }) + hand(160, 254, "httpx · CVE-2021-41945", { size: 15, fill: C.verm }) + arrow("M230 264 C 248 300, 262 330, 266 350", "M259 343 L266 351 L270 341", C.verm));
+  s.label(hand(520, 206, "rats in the hold", { size: 16, anchor: "middle" }) + arrow("M500 214 C 470 220, 446 226, 436 232", "M445 226 L435 233 L446 236"));
+  return s.svg("0 0 600 480", "Before: a quayside crane swings an unchecked container aboard while rats, the critical CVEs, climb the mooring lines.");
+}
+const GATE_TOOLS = ["Gitleaks · Checkov", "backend + frontend", "Docker · Trivy · SBOM", "AKS rollout", "smoke test · OWASP ZAP"];
+function afterShip(stages) {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="300" cy="150" rx="340" ry="150" fill="${C.sapSoft}" opacity=".6"/>`);
+  s.bg(500, 80, 90, 60, C.moon, .55);
+  s.bgRaw(`<ellipse cx="460" cy="462" rx="240" ry="70" fill="url(#gSea)" opacity=".6"/>`);
+  // the belt
+  s.shape("M10 330 H500 V344 H10 Z", { fill: C.graphite, op: .5, w: 1.6 });
+  s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${Array.from({ length: 25 }, (_, i) => `<circle cx="${18 + i * 20}" cy="337" r="4"/>`).join("")}</g>`);
+  for (let x = 30; x < 500; x += 80) s.line(`M${x} 344 L${x - 6} 380 M${x} 344 L${x + 6} 380`, 1);
+  const cols = [C.vermWash, C.ochreWash, C.ultraWash, C.sapWash, C.ultra];
+  stages.forEach(([name, t], i) => {
+    const x = 26 + i * 94;
+    s.shape(`M${x} 330 V268 H${x + 58} V330`, { fill: C.paper, op: .96, w: 1.6 });
+    s.shape(`M${x - 6} 268 L${x + 29} 240 L${x + 64} 268 Z`, { fill: cols[i], op: .9, w: 1.5 });
+    s.shape(rect(x + 8, 280, 18, 14), { fill: C.moon, w: 1 });
+    s.shape(`M${x + 34} 330 V292 H${x + 50} V330`, { fill: C.paper2, w: 1.1 });
+    s.shape(circ(x + 29, 232, 4.5), { fill: C.sapWash, w: 1 });
+    s.detail(`<circle cx="${x + 29}" cy="232" r="11" fill="${C.sapWash}" opacity=".3"/>`);
+    s.label(hand(x + 29, 404, `${i + 1}`, { size: 22, anchor: "middle", weight: 700, fill: C.sap }) + hand(x + 29, 424, mmss(t), { size: 15, anchor: "middle" }));
+  });
+  // containers riding between the gates
+  [[84, C.ochreSoft], [178, C.ultraSoft, 1], [272, C.sapSoft], [366, C.vermSoft]].forEach(([x, c, w]) => pod(s, x - 6, 305, c, !!w));
+  // the scanner at gate 3 looks through the image, layer by layer
+  s.shape("M228 300 L268 300 L292 330 L204 330 Z", { fill: C.moon, op: .45, ink: false, pencil: false });
+  s.detail(`<g stroke="${C.ochre}" stroke-width=".8" stroke-dasharray="3 3"><line x1="210" y1="312" x2="286" y2="312"/><line x1="214" y1="320" x2="290" y2="320"/></g>`);
+  // the clean image goes aboard
+  shipAt(s, 548, 462, .3, 0, { smoke: false, cranePod: false });
+  s.line("M500 300 L560 250 M560 250 V350", 1.2);
+  s.at("translate(546 350)", () => pod(s, 0, 0, C.sapSoft, true));
+  // rat guards on the mooring line
+  s.line("M500 344 Q 520 380 506 420", .9);
+  s.shape("M496 372 L516 366 L520 384 Z", { fill: C.ink, op: .6, w: 1 });
+  s.label(hand(22, 210, "one belt, five checks", { size: 19 }) + hand(22, 230, "the image cannot lie at any of them", { size: 16 }));
+  s.label(hand(560, 232, "verified", { size: 16, anchor: "middle", fill: C.sap, weight: 700 }));
+  s.label(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
+  return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
+}
+
+/* ---------- plate III, govern ---------- */
+function beforeGovern() {
+  const s = Scene();
+  s.bgRaw(`<rect x="-40" y="-40" width="680" height="380" rx="160" fill="url(#gNight)" opacity=".9"/>`);
+  s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".7"/>`);
+  s.detail(stars(30, 600, 230, 5));
+  // the glitch: a pipe that will not stop making buckets
+  s.shape("M-20 176 H70 Q96 176 96 202 V226 H74 V206 Q74 198 66 198 H-20 Z", { fill: C.graphite, op: .7, w: 1.8 });
+  s.shape("M70 222 H100 V234 H70 Z", { fill: C.ochreWash, op: .9, w: 1.3 });
+  s.label(halo(hand(18, 160, "create, create, create", { size: 17, fill: C.moon })));
+  const spots = [[86, 262, 0], [104, 300, 14], [150, 340, -10], [96, 372, 22], [200, 380, 8], [250, 350, -18], [300, 392, 12], [180, 418, -6], [350, 362, 26], [400, 402, -14], [452, 376, 6], [510, 410, -22], [270, 430, 18], [560, 380, 10], [470, 440, -8]];
+  const fills = [C.paper, C.ochreSoft, C.ultraSoft, C.sapSoft, C.vermSoft, C.paper2];
+  spots.forEach(([x, y, r], i) => bucket(s, x, y, .8 + hash(i) * .5, r, fills[i % 6]));
+  // one of them left SSH open to the world
+  bucket(s, 330, 300, 1.25, -8, C.vermWash);
+  s.label(halo(hand(360, 270, "22 · 0.0.0.0/0", { size: 17, fill: C.moon, weight: 700 })) + `<path d="M352 278 C 346 284, 342 288, 340 290" stroke="${C.moon}" stroke-width="1.1" fill="none"/>`);
+  waves(s, [330, 360, 396, 430, 464], 0, 600, 3, C.ultraSoft);
+  s.label(halo(hand(420, 120, "nobody owns these.", { size: 18, fill: C.paper })) + halo(hand(420, 142, "every one is a page.", { size: 18, fill: C.paper })));
+  return s.svg("0 0 600 480", "Before: in the dark, a broken pipe keeps pouring buckets into the harbour, and one of them leaves SSH open to the world.");
+}
+function afterGovern() {
+  const s = Scene();
+  s.bgRaw(`<rect x="-40" y="-40" width="680" height="380" rx="160" fill="url(#gNight)" opacity=".82"/>`);
+  s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".66"/>`);
+  s.detail(stars(24, 600, 220, 9));
+  // the beam: Aegis wakes before anyone has to
+  s.shape("M508 176 L40 300 L40 420 Z", { fill: C.moon, op: .42, ink: false, pencil: false });
+  lighthouse(s, 520, 372, 1.05);
+  s.detail(`<circle cx="520" cy="180" r="26" fill="${C.moon}" opacity=".35"/>`);
+  // marked: no owner tag. swept after a grace period
+  [[150, 360, 8], [214, 384, -12], [280, 362, 14]].forEach(([x, y, r]) => bucket(s, x, y, 1, r, C.paper, true));
+  tug(s, 300, 434, .62, true, C.sapWash);
+  s.line("M244 430 C 220 450, 150 452, 110 432 L 120 410 C 150 424, 210 424, 236 412", 1.2);
+  s.detail(`<path d="M120 410 C 150 424, 210 424, 236 412 L244 430 C 220 450, 150 452, 110 432 Z" fill="url(#hatch)" opacity=".8"/>`);
+  bucket(s, 150, 424, .7, 30, C.ochreSoft); bucket(s, 196, 428, .7, -20, C.ultraSoft);
+  waves(s, [380, 410, 448, 470], 0, 600, 2.4, C.ultraSoft);
+  s.label(halo(hand(40, 236, "1. detect", { size: 18, fill: C.moon, weight: 700 })) + halo(hand(40, 258, "CloudTrail → EventBridge → λ", { size: 15, fill: C.paper })));
+  s.label(halo(hand(150, 320, "2. mark: no owner tag", { size: 17, fill: C.moon, weight: 700 })));
+  s.label(halo(hand(36, 472, "3. sweep, after a grace period", { size: 17, fill: C.moon, weight: 700 })));
+  s.label(halo(hand(520, 140, "Aegis", { size: 20, fill: C.moon, weight: 700, anchor: "middle" })));
+  return s.svg("0 0 600 480", "After: the Aegis lighthouse sweeps the harbour, buckets without an owner are tagged, and a sweeper boat nets them after a grace period.");
+}
+
+/* ---------- plate IV, heal ---------- */
+function beforeHeal() {
+  const s = Scene();
+  s.bgRaw(`<rect x="-40" y="-40" width="680" height="400" rx="170" fill="url(#gStorm)" opacity=".92"/>`);
+  s.bg(130, 70, 80, 60, C.moon, .14);
+  s.bgRaw(`<ellipse cx="300" cy="450" rx="380" ry="110" fill="url(#gSea)" opacity=".7"/>`);
+  s.shape("M380 40 L356 112 L378 112 L352 178 L410 96 L386 96 L408 40 Z", { fill: C.ochreWash, op: .92, w: 1.3 });
+  s.detail(`<path d="M380 40 L356 112 L378 112 L352 178 L410 96 L386 96 L408 40 Z" fill="${C.moon}" opacity=".25" transform="translate(-4 -2) scale(1.04)"/>`);
+  const swell = "M-60 470 L-60 404 C 0 392, 60 370, 120 376 C 180 382, 230 404, 290 398 C 340 392, 380 380, 430 386 C 500 394, 560 404, 660 396 L660 470 Z";
+  s.shape(swell, { fill: C.ultraWash, op: .7, ink: false, pencil: false });
+  s.line("M-60 404 C 0 392, 60 370, 120 376 C 180 382, 230 404, 290 398 C 340 392, 380 380, 430 386 C 500 394, 560 404, 660 396", 1.5);
+  shipAt(s, 270, 372, .6, -9, { missing: true, cranePod: false, smoke: false });
+  s.at("translate(420 300) rotate(34)", () => pod(s, -20, -12, C.sapSoft, true));
+  s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${[[430, 352, 3.6], [446, 340, 2.4], [416, 344, 2.6], [458, 354, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`);
+  curlWave(s, 320, 300, 1);
+  s.shape("M-60 480 C 20 440, 90 430, 150 444 C 190 454, 220 470, 230 480 Z", { fill: C.ultra, op: .6, w: 1.6 });
+  s.detail(`<g stroke="${C.paper}" stroke-width=".8" opacity=".7">${Array.from({ length: 44 }, (_, i) => { const x = hash(i) * 600, y = hash(i + 50) * 360; return `<line x1="${r1(x)}" y1="${r1(y)}" x2="${r1(x - 7)}" y2="${r1(y + 18)}"/>`; }).join("")}</g>`);
+  s.label(halo(hand(36, 60, "03:00", { size: 26, fill: C.paper, weight: 700 }), "#121c3c") + halo(hand(36, 84, "middle watch", { size: 17, fill: C.paper }), "#121c3c"));
+  s.label(halo(hand(468, 262, "a pod", { size: 18, fill: C.paper }), "#1f3062") + halo(hand(468, 282, "overboard", { size: 18, fill: C.paper }), "#1f3062"));
+  return s.svg("0 0 600 480", "Before: at three in the morning a storm heels the ship over, a wave breaks over her, and a container goes overboard.");
+}
+function afterHeal(steps) {
+  const s = Scene();
+  s.bgRaw(`<rect x="-40" y="-40" width="680" height="400" rx="170" fill="url(#gNight)" opacity=".85"/>`);
+  s.bg(470, 96, 120, 96, C.moon, .3);
+  s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".62"/>`);
+  s.shape(circ(470, 94, 30), { fill: C.moon, op: .95, w: 1.3 });
+  s.detail(stars(26, 600, 200, 2));
+  shipAt(s, 300, 352, .6, 0, { podY: 206, smoke: false });
+  const pts = [[66, 396], [150, 446], [300, 462], [452, 446], [536, 396]];
+  s.detail(`<path d="M66 396 C 90 440, 200 466, 300 464 C 400 466, 510 440, 536 396" fill="none" stroke="${C.ochreSoft}" stroke-width="1.4" stroke-dasharray="5 6"/>`);
+  pts.forEach(([x, y], i) => {
+    s.shape(`M${x - 8} ${y} L${x} ${y - 22} L${x + 8} ${y} Z`, { fill: i === 4 ? C.sapWash : C.vermWash, op: .95, w: 1.3 });
+    s.shape(rect(x - 9, y, 18, 6), { fill: C.paper, w: 1.2 });
+    s.detail(`<circle cx="${x}" cy="${y - 26}" r="3" fill="${C.moon}"/><circle cx="${x}" cy="${y - 26}" r="9" fill="${C.moon}" opacity=".25"/>`);
+    s.label(halo(hand(x, y + 24, `${i + 1}. ${steps[i]}`, { size: 16, fill: C.paper, anchor: "middle", weight: 700 })));
+  });
+  s.detail(`<g stroke="${C.moon}" stroke-width="1.4" opacity=".7">${[0, 1, 2, 3, 4].map(i => `<line x1="${452 + i * 4}" y1="${410 + i * 9}" x2="${490 - i * 3}" y2="${410 + i * 9}"/>`).join("")}</g>`);
+  waves(s, [404, 420], 0, 600, 2.2, C.ultraSoft);
+  s.label(halo(hand(36, 60, "03:00", { size: 26, fill: C.paper, weight: 700 })) + halo(hand(36, 84, "the crew sleeps", { size: 17, fill: C.paper })));
+  s.label(halo(hand(372, 196, "the agent proposes,", { size: 17, fill: C.paper })) + halo(hand(372, 216, "a human keeps the veto", { size: 17, fill: C.paper })));
+  return s.svg("0 0 600 480", "After: a calm night, the ship upright, its crane returning the container, while five buoys mark the agent's course: detect, decide, ask, fix, verify.");
+}
+
+/* ---------- studies, small sketches ---------- */
+const STUDY_EXTRA = { "Credit Risk MLOps": [["Case study", "/case-studies/mlops.html"]], "AI SRE Agent v1": [["Case study", "/case-studies/ai-sre.html"]] };
+const STUDY_ART = {
+  "Credit Risk MLOps": s => {
+    s.line("M30 130 H220 M30 130 V14", 1.4);
+    s.detail(`<path d="M30 130 L220 14" stroke="${C.graphite}" stroke-width=".9" stroke-dasharray="4 4"/>`);
+    s.shape("M30 130 C 44 70, 86 36, 220 14 V130 Z", { fill: C.ultraSoft, op: .85, ink: false });
+    s.line("M30 130 C 44 70, 86 36, 220 14", 1.8, C.ultra);
+    s.label(hand(120, 100, "AUC 0.78", { size: 19, weight: 700, fill: C.ultra }) + hand(130, 146, "ROC, held-out data", { size: 13, anchor: "middle" }));
+  },
+  "RootCause": s => {
+    s.shape("M40 40 H96 V128 Q96 136 88 136 H48 Q40 136 40 128 Z", { fill: C.ultraSoft, op: .7, w: 1.5 });
+    s.shape("M42 92 H94 V128 Q94 134 88 134 H48 Q42 134 42 128 Z", { fill: C.ultraWash, op: .7, ink: false });
+    s.line("M68 92 V54 M68 70 C 54 60, 48 48, 50 36 C 62 42, 68 56, 68 70 M68 62 C 80 50, 92 46, 98 36 C 96 52, 84 60, 68 62", 1.3, C.sap);
+    s.shape("M68 70 C 54 60, 48 48, 50 36 C 62 42, 68 56, 68 70 Z", { fill: C.sapWash, op: .9, ink: false });
+    s.shape("M68 62 C 80 50, 92 46, 98 36 C 96 52, 84 60, 68 62 Z", { fill: C.sapWash, op: .9, ink: false });
+    [[118, 50, 90, C.ochreWash], [132, 72, 60, C.sapWash], [146, 94, 44, C.ultraWash], [160, 116, 20, C.vermWash]].forEach(([x, y, w, c]) => s.shape(rect(x, y, w, 12), { fill: c, op: .9, w: 1 }));
+    s.label(hand(118, 40, "a dosing cycle, as a trace", { size: 13 }));
+  },
+  "RepoSentinel": s => {
+    s.line("M40 136 L58 96 L76 136 M58 96 V82", 1.3);
+    s.shape("M40 70 L92 56 L96 70 L44 84 Z", { fill: C.ochreWash, op: .9, w: 1.4 });
+    s.shape("M92 58 L104 54 L108 70 L96 72 Z", { fill: C.paper, w: 1.2 });
+    for (let i = 0; i < 9; i++) { const x = 122 + i * 12, y = 70 + Math.sin(i) * 8; s.shape(circ(x, y, 3.6), { fill: i === 5 ? C.verm : C.ultraWash, op: .95, w: .9 }); }
+    s.label(hand(188, 112, "force-push · HIGH", { size: 14, fill: C.verm, anchor: "middle", weight: 700 }) + arrow("M184 100 C 186 92, 186 86, 184 80", "M180 87 L184 79 L189 86", C.verm));
+  },
+  "Fraud Detection MLOps": s => {
+    s.line("M20 130 H224", 1.3);
+    s.shape("M24 130 C 60 128, 70 40, 96 40 C 122 40, 132 128, 168 130 Z", { fill: C.sapWash, op: .7, w: 1.4 });
+    s.shape("M64 130 C 100 128, 112 60, 136 60 C 160 60, 172 128, 214 130 Z", { fill: C.vermWash, op: .6, w: 1.4 });
+    s.label(hand(96, 32, "train", { size: 14, anchor: "middle", fill: C.sap, weight: 700 }) + hand(160, 54, "live", { size: 14, anchor: "middle", fill: C.verm, weight: 700 }) + hand(122, 148, "a feature drifting", { size: 13, anchor: "middle" }));
+  },
+  "CaseMind": s => {
+    const n = [[50, 50], [120, 34], [190, 60], [80, 112], [160, 120], [120, 80]];
+    [[0, 1], [1, 2], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [3, 4], [2, 4]].forEach(([a, b]) => s.line(`M${n[a][0]} ${n[a][1]} L${n[b][0]} ${n[b][1]}`, 1));
+    n.forEach(([x, y], i) => s.shape(circ(x, y, i === 5 ? 13 : 9), { fill: [C.ochreWash, C.ultraWash, C.sapWash, C.vermWash, C.ultraSoft, C.moon][i], op: .95, w: 1.3 }));
+    s.label(hand(120, 146, "people and organisations, linked", { size: 13, anchor: "middle" }));
+  },
+  "AI SRE Agent v1": s => {
+    pod(s, 66, 60, C.ultraSoft, true);
+    s.line("M54 72 A 40 40 0 1 1 86 112", 1.4, C.verm);
+    s.line("M80 104 L87 112 L78 117", 1.4, C.verm);
+    s.label(hand(150, 60, "4 restarts", { size: 14, fill: C.verm, weight: 700 }) + hand(150, 78, "in 5 minutes,", { size: 13 }) + hand(150, 94, "then a rollout", { size: 13 }) + hand(150, 110, "restart", { size: 13 }));
+  },
+  "Vendorroll": s => {
+    s.shape("M30 30 H214 V128 H30 Z", { fill: C.paper, op: .95, w: 1.4 });
+    s.shape(rect(40, 44, 50, 18), { fill: C.ultraSoft, op: .95, w: 1 });
+    s.shape(rect(40, 88, 50, 18), { fill: C.sapSoft, op: .95, w: 1 });
+    s.line("M100 53 H196 M100 97 H180", 1.1, C.graphite);
+    s.label(hand(65, 58, "WHEN", { size: 13, anchor: "middle", weight: 700, fill: C.ultra }) + hand(65, 102, "THEN", { size: 13, anchor: "middle", weight: 700, fill: C.sap }) + hand(122, 146, "a policy that reads like a sentence", { size: 13, anchor: "middle" }));
+  },
+};
+function studySketch(name) {
+  const s = Scene();
+  s.bg(122, 80, 110, 60, [C.ochreSoft, C.ultraSoft, C.sapSoft][name.length % 3], .55);
+  (STUDY_ART[name] || (() => {}))(s);
+  return s.svg("0 0 244 156", `Sketch for ${name}`);
+}
+
+/* ---------- painted numbers and stamps ---------- */
+function paint(text, color, size) {
+  const w = Math.round(text.length * size * .56 + 20);
+  return `<svg class="paint" viewBox="0 0 ${w} ${Math.round(size * 1.2)}" aria-label="${esc(text)}" role="img"><text x="6" y="${Math.round(size * .95)}" font-family="Kalam" font-weight="700" font-size="${size}" fill="${color}" fill-opacity=".9" filter="url(#wc)">${esc(text)}</text></svg>`;
+}
+function swatch(color, seed) {
+  return `<svg viewBox="0 0 160 46" preserveAspectRatio="none" aria-hidden="true"><path d="M6 ${10 + seed % 4} C 40 4, 120 8, 154 ${12 - seed % 3} L 150 38 C 110 44, 40 40, 8 ${36 + seed % 4} Z" fill="${color}" fill-opacity=".88" filter="url(#wc)"/></svg>`;
+}
+const STAMP_INK = [C.verm, C.ultra, C.sap, C.ochre];
+// One stamp per harbour: every project I've contributed to, all inked alike.
+function stamp(c, i) {
+  const [owner, repo] = c.repo.split("/");
+  const id = `st${i}`, ink = STAMP_INK[i % 4];
+  const kind = ["circle", "rect", "oval", "octo"][Math.floor(hash(i * 5.7 + 1) * 4)];
+  const word = "PORT OF CALL", name = (["server", "website"].includes(repo) ? `${owner} ${repo}` : repo).toUpperCase(), stars = "★ " + S.fmtStars(c.stars);
+  const fs = Math.max(10, Math.min(21, 205 / (name.length + 1)));
+  const font = `font-family="IBM Plex Mono" font-weight="500"`;
+  const t = (x, y, s, size, extra = "") => `<text x="${x}" y="${y}" ${font} font-size="${size}" text-anchor="middle" fill="${ink}" ${extra}>${esc(s)}</text>`;
+  let frame, texts;
+  if (kind === "circle") {
+    frame = `<circle cx="100" cy="80" r="76"/><circle cx="100" cy="80" r="54" stroke-width="1.6"/>`;
+    texts = `<path id="${id}a" d="M 39 80 A 61 61 0 0 1 161 80" fill="none"/><path id="${id}b" d="M 30 80 A 70 70 0 0 0 170 80" fill="none"/>` +
+      `<text ${font} font-size="11.5" letter-spacing="2" fill="${ink}"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${esc(owner.toUpperCase())}</textPath></text>` +
+      `<text ${font} font-size="12" letter-spacing="3" fill="${ink}"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${word}</textPath></text>` +
+      t(100, 84, name, Math.min(fs, 15)) + t(100, 102, stars, 12);
+  } else if (kind === "oval") {
+    frame = `<ellipse cx="100" cy="80" rx="94" ry="62"/><ellipse cx="100" cy="80" rx="86" ry="54" stroke-width="1.5"/>`;
+    texts = t(100, 58, owner.toUpperCase(), 10.5, 'letter-spacing="1.5"') + t(100, 86, name, fs) + t(100, 106, stars, 11.5) + t(100, 124, word, 10.5, 'letter-spacing="2.5"');
+  } else if (kind === "octo") {
+    frame = `<path d="M60 12 H140 L186 52 V108 L140 148 H60 L14 108 V52 Z"/><path d="M64 22 H136 L176 56 V104 L136 138 H64 L24 104 V56 Z" stroke-width="1.5"/>`;
+    texts = t(100, 50, word, 11, 'letter-spacing="2.5"') + `<line x1="44" y1="60" x2="156" y2="60" stroke="${ink}" stroke-width="1.2"/>` + t(100, 88, name, fs) + t(100, 112, stars, 12) + t(100, 130, owner.toUpperCase(), 9.5);
+  } else {
+    frame = `<rect x="8" y="16" width="184" height="128" rx="6"/><rect x="16" y="24" width="168" height="112" rx="3" stroke-width="1.5"/>`;
+    texts = t(100, 46, owner.toUpperCase(), 10.5, 'letter-spacing="1.5"') + `<line x1="30" y1="56" x2="170" y2="56" stroke="${ink}" stroke-width="1.2"/>` + t(100, 84, name, fs) + `<line x1="30" y1="98" x2="170" y2="98" stroke="${ink}" stroke-width="1.2"/>` + t(100, 116, word, 11, 'letter-spacing="1"') + t(100, 131, stars, 10);
+  }
+  return `<svg viewBox="0 0 200 160" role="img" aria-label="${esc(c.repo)}">
+    <g filter="url(#wear)"><g fill="none" stroke="${ink}" stroke-width="3">${frame}</g>${texts}</g></svg>`;
+}
+
+/* ---------- the plates ---------- */
+const fl = id => S.flagships.find(f => f.id === id);
+const badge = (cls, rot) => `<span class="side ${cls}">${cls}<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="20" rx="48" ry="17" fill="none" stroke="${cls === "before" ? C.verm : C.sap}" stroke-width="1.4" filter="url(#pencilF)" transform="rotate(${rot} 50 20)"/></svg></span>`;
+const links = f => `<div class="links">${f.links.map(([t, h]) => `<a href="${S.url(h)}">${t} ↗</a>`).join("")}</div>`;
+const check = (items, slow) => `<ul class="checklist${slow ? " slow" : ""}">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
+const note = (rot, inner) => `<div class="note" style="--rot:${rot}deg"><span class="tape"></span>${inner}</div>`;
+
+/* Plate I stories. The old way: tickets pile up while a clock runs to 45
+   minutes and each manual step gets ticked off by hand. The new way: a
+   developer fills one Backstage form, the pipeline carries the request
+   through five stations, and the bucket lands in the catalog at 8 minutes. */
+const OLD_STEPS = ["open a ticket", "copy old config", "write Terraform", "plan + apply", "tag it (maybe)", "catalog YAML"];
+const oldWay = () => `<div class="story old" data-story="old" aria-label="The old way: a ticket queue and six manual steps, about 45 minutes per bucket">
+  <div class="desk">
+    <div class="tix" aria-hidden="true">${[480, 481, 482, 483, 484].map((n, i) => `<div class="tix-card" style="--r:${[-4, 3, -2, 5, -1][i]}deg;--y:${i * 19}px"><b>TICKET-${n}</b><span>need an S3 bucket</span></div>`).join("")}</div>
+    <div class="clock"><svg viewBox="-40 -40 80 80" aria-hidden="true"><circle r="34" fill="${C.moon}" stroke="${C.ink}" stroke-width="1.6"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${r1(Math.cos(a) * 28)}" y1="${r1(Math.sin(a) * 28)}" x2="${r1(Math.cos(a) * 32)}" y2="${r1(Math.sin(a) * 32)}" stroke="${C.ink}"/>`; }).join("")}<path class="sweep" d="M0 0 L0 -30 A30 30 0 1 1 -30 0 Z" fill="${C.vermWash}" opacity=".35"/><line class="hand" x1="0" y1="0" x2="0" y2="-26" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/><circle r="2.6" fill="${C.ink}"/></svg>
+      <b class="t">45:00</b><span class="mono">minutes, by hand</span></div>
+  </div>
+  <ol class="ticks">${OLD_STEPS.map(t => `<li class="done"><i></i>${esc(t)}</li>`).join("")}</ol>
+</div>`;
+const STATIONS = [["oidc", "keyless"], ["plan", "terraform"], ["infracost", "$0.023/GB·mo"], ["apply", "s3 · prod"], ["catalog", "automatic"]];
+const newWay = () => `<div class="story new" data-story="new" aria-label="The new way: one Backstage form, a five-step pipeline, and the bucket in the catalog in 8 minutes">
+  <div class="portal">
+    <div class="pbar"><i></i><i></i><i></i><span>backstage · create · s3 bucket</span></div>
+    <span class="gp">★ golden path</span>
+    <div class="pf"><label>Name</label><div class="field" data-type="orders-archive">orders-archive</div></div>
+    <div class="pf"><label>Environment</label><div class="field" data-type="prod">prod</div></div>
+    <div class="pf"><label>Owner</label><div class="field" data-type="your team">your team</div></div>
+    <div class="btns"><span class="go">Create</span><span>encrypted · private</span></div>
+    <span class="cursor" aria-hidden="true"></span>
+  </div>
+  <div class="lane">
+    <div class="lane-h"><span class="mono">github actions · provision-s3</span><b class="t">08:00</b></div>
+    <div class="track"><i class="rail"></i><i class="token"></i>
+      <ol class="stations">${STATIONS.map(([a, b]) => `<li class="ok"><span></span><b>${a}</b><small>${esc(b)}</small></li>`).join("")}</ol></div>
+  </div>
+  <div class="cat"><span class="mono">catalog</span><b>orders-archive</b><span>s3 · prod · encrypted · tagged owner and cost-centre</span><em>✓ in the catalog</em></div>
+</div>`;
+
+/* Plate II story. Containers ride a belt through the five gates. One is
+   stopped at the Trivy gate and sent back; it returns rebuilt, passes, and
+   both clean containers are lifted aboard before the ship sails. */
+const GX = [70, 150, 230, 310, 390], GATE_TAG = ["secrets · iac", "app tests", "trivy · sbom", "aks rollout", "zap · smoke"];
+const GATE_SAY = ["Gitleaks and Checkov: no secrets in the code, the IaC passes.", "App quality: backend and frontend checks pass.", "Docker build, Trivy scan clean, CycloneDX SBOM written.", "Delivery: rolled out to AKS, secrets from Key Vault.", "Verification: smoke test and OWASP ZAP pass."];
+const FAIL_SAY = "Trivy: 2 critical CVEs, h11 0.9.0 and httpx 0.13.3. Stopped at the gate.";
+const mono = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${o.size ?? 9}" fill="${o.fill ?? C.faint}" text-anchor="${o.anchor ?? "middle"}"${o.cls ? ` class="${o.cls}"` : ""}>${t}</text>`;
+const crate = (fill, name, x, y, rot = 0) => `<g class="box" transform="translate(${x} ${y}) rotate(${rot})"><rect x="-16" y="-22" width="32" height="22" rx="1.5" fill="${fill}" stroke="${C.ink}" stroke-width="1.3"/><path d="M-8 -22 V0 M0 -22 V0 M8 -22 V0" stroke="${C.ink}" stroke-width=".6" opacity=".45"/>${mono(0, -27, name, { fill: C.graphite })}</g>`;
+const gatesWay = () => `<div class="story gates" data-story="gates" aria-label="Every image rides a belt through five gates. One with two critical CVEs is stopped at the Trivy gate and sent back; rebuilt, it passes, and only checked containers are loaded onto the ship.">
+  <svg class="scene" viewBox="0 0 600 220" aria-hidden="true">
+    <path d="M448 168 Q520 162 600 166 V220 H448 Z" fill="${C.ultraSoft}"/>
+    <path d="M462 206 q5 -3 10 0 t10 0 t10 0 M520 212 q5 -3 10 0 t10 0 t10 0 t10 0" fill="none" stroke="${C.ultra}" stroke-width="1"/>
+    <rect x="-2" y="150" width="454" height="72" fill="${C.paper2}" stroke="${C.ink}" stroke-width="1.2"/>
+    <rect x="6" y="140" width="440" height="10" rx="5" fill="#e9e1d2" stroke="${C.ink}" stroke-width="1.2"/>
+    <g fill="none" stroke="${C.graphite}" stroke-width=".7">${Array.from({ length: 22 }, (_, i) => `<circle cx="${16 + i * 20}" cy="145" r="2.4"/>`).join("")}</g>
+    ${GX.map((x, i) => `<g><path class="beam" d="M${x - 19} 84 H${x + 19} V139 H${x - 19} Z" fill="${C.ochreWash}" opacity="0"/>
+      <path d="M${x - 24} 140 V84 Q${x - 24} 64 ${x} 64 Q${x + 24} 64 ${x + 24} 84 V140" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/>
+      <circle class="lamp" cx="${x}" cy="76" r="5" fill="${C.sapWash}" stroke="${C.ink}"/>
+      <text x="${x}" y="54" font-family="Kalam" font-weight="700" font-size="19" fill="${C.sap}" text-anchor="middle">${i + 1}</text>${mono(x, 168, GATE_TAG[i])}</g>`).join("")}
+    <path d="M200 182 H262 L256 212 H206 Z" fill="${C.vermSoft}" stroke="${C.ink}" stroke-width="1.2"/>${mono(268, 206, "sent back", { fill: C.verm, anchor: "start" })}
+    <g class="ship"><path d="M462 176 H596 L586 200 H474 Z" fill="${C.hull}" stroke="${C.ink}" stroke-width="1.4"/><rect x="566" y="150" width="20" height="26" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/><path d="M570 158 H582 M570 164 H582" stroke="${C.ink}" stroke-width=".8"/>${mono(528, 192, "ΚΥΒΕΡΝΗΤΗΣ", { fill: C.paper, size: 8.5 })}</g>
+    ${crate(C.ultraWash, "api", 488, 176)}${crate(C.ochreWash, "worker", 230, 208, 8)}${crate(C.sapWash, "worker", 526, 176)}
+  </svg>
+  <p class="say ok"><b>aboard</b><span>Only containers that passed all five gates are loaded.</span></p>
+</div>`;
+
+/* Plate III story. A glitch keeps creating buckets. Each one is a CloudTrail
+   event; EventBridge wakes Cloud Custodian, which marks anything without an
+   owner tag. An open SSH rule is revoked on sight. When the grace period
+   ends, a sweep clears everything still unowned, and the log keeps the trail. */
+const SLOTS = [...Array(10)].map((_, i) => [44 + (i % 5) * 72, i < 5 ? 92 : 182]);
+const bucketAt = (i, fill, name, tag, cls = "") => {
+  const [x, y] = SLOTS[i];
+  return `<g class="bk ${cls}" data-p="${x} ${y}" data-name="${name}"${cls ? ' style="opacity:0"' : ""}><path d="M${x - 15} ${y - 34} H${x + 15} L${x + 11} ${y} H${x - 11} Z" fill="${fill}" stroke="${C.ink}" stroke-width="1.3"/><ellipse cx="${x}" cy="${y - 34}" rx="15" ry="4" fill="${fill}" stroke="${C.ink}" stroke-width="1.1"/>${mono(x, y + 13, name, { fill: C.graphite, size: 8.5 })}
+    <g class="tag"${cls ? ' style="opacity:0"' : ""}><path d="M${x + 13} ${y - 28} L${x + 20} ${y - 22}" stroke="${C.ink}" stroke-width=".8"/><rect x="${x + 19}" y="${y - 25}" width="34" height="12" rx="2" fill="${cls ? C.ochreWash : C.sapWash}" stroke="${C.ink}" stroke-width=".8"/>${mono(x + 36, y - 16, tag, { fill: C.ink, size: 7.5 })}</g></g>`;
+};
+const node = (y, t, sub) => `<g class="node"><rect x="432" y="${y - 19}" width="150" height="38" rx="6" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.3"/><text x="507" y="${y}" font-family="Kalam" font-weight="700" font-size="16" fill="${C.ink}" text-anchor="middle">${t}</text>${mono(507, y + 13, sub, { size: 8.5 })}</g>`;
+const sweepWay = () => `<div class="story sweep" data-story="sweep" aria-label="A glitch creates buckets with no owner. Each one is a CloudTrail event that wakes Cloud Custodian through EventBridge; it marks them, revokes an open SSH rule, and when the grace period ends sweeps away everything still unowned.">
+  <svg class="scene" viewBox="0 0 600 220" aria-hidden="true">
+    <rect x="6" y="22" width="398" height="194" rx="8" fill="none" stroke="${C.rule}" stroke-width="1.4" stroke-dasharray="6 5"/>${mono(16, 16, "aws account", { anchor: "start" })}
+    <rect class="broom" x="-70" y="30" width="60" height="180" fill="${C.ultraWash}" opacity="0"/>
+    ${bucketAt(0, C.ultraWash, "orders", "owner")}${bucketAt(3, C.ultraWash, "logs", "owner")}${bucketAt(6, C.ultraWash, "assets", "owner")}
+    ${[[1, "tmp-7f3a"], [2, "tmp-91c2"], [5, "tmp-0be4"], [8, "tmp-c5d1"]].map(([i, n]) => bucketAt(i, C.rule, n, "marked", "glitch")).join("")}
+    <g class="sg"><path d="M318 150 H346 V168 Q332 182 318 168 Z" fill="${C.ultraSoft}" stroke="${C.ink}" stroke-width="1.3"/>${mono(332, 195, "sg-web", { fill: C.graphite, size: 8.5 })}
+      <g class="port"><rect x="300" y="126" width="64" height="15" rx="3" fill="${C.sapSoft}" stroke="${C.sap}"/>${mono(332, 137, "22 · revoked", { fill: C.ink, size: 8, cls: "pt" })}</g></g>
+    ${node(42, "CloudTrail", "every api call")}${node(112, "EventBridge", "rule matches")}${node(182, "Cloud Custodian", "policy as code")}
+    <path d="M507 61 V91 M507 131 V161 M503 87 L507 92 L511 87 M503 157 L507 162 L511 157" fill="none" stroke="${C.graphite}" stroke-width="1.1"/>
+    <circle class="pulse" r="5.5" fill="${C.ochreWash}" stroke="${C.ink}" opacity="0"/>
+  </svg>
+  <ul class="log" aria-hidden="true"><li><em>sweep</em> · unowned buckets removed · audit in powerpipe</li><li><em>revoke</em> · sg-web · port 22 from 0.0.0.0/0</li></ul>
+</div>`;
+
+/* Plate IV story. p99 latency on fraud-detection-api runs under the SLO,
+   then spikes. SigNoz detects it, the LLM picks one tool, Slack asks a
+   person, the fix lands as a PR that ArgoCD syncs, and the line comes back
+   under the SLO. */
+const HEAL = [["Detect", "signoz"], ["Decide", "llm"], ["Ask", "slack"], ["Fix", "pr · argocd"], ["Verify", "slo"]];
+const calm = [...Array(70)].map((_, i) => 92 + (hash(i * 1.7) - .5) * 9);
+const latPath = pts => "M" + pts.map((v, i) => `${30 + i * 8} ${r1(v)}`).join(" L");
+const healWay = () => `<div class="story heal" data-story="heal" aria-label="Aegis Observe in a loop: latency spikes over the SLO, SigNoz detects it, an LLM picks one tool, Slack asks a person, a pull request synced by ArgoCD fixes it, and latency returns under the SLO.">
+  <svg class="scene" viewBox="0 0 600 130" aria-hidden="true">
+    <rect class="zone" x="31" y="6" width="559" height="40" fill="${C.vermSoft}" opacity="0"/>
+    <path d="M30 6 V120 H590" fill="none" stroke="${C.ink}" stroke-width="1.2"/>
+    <path d="M30 46 H590" stroke="${C.verm}" stroke-dasharray="5 4"/>${mono(586, 58, "SLO · p99", { fill: C.verm, anchor: "end" })}
+    ${mono(38, 112, "fraud-detection-api · p99 latency", { anchor: "start" })}
+    <path class="lat" d="${latPath(calm)}" fill="none" stroke="${C.ultra}" stroke-width="2" stroke-linejoin="round"/>
+    <text class="b504" x="548" y="34" font-family="Kalam" font-weight="700" font-size="20" fill="${C.verm}" text-anchor="end" opacity="0">504s</text>
+  </svg>
+  <ol class="hsteps">${HEAL.map(([a, b]) => `<li class="done"><b>${a}</b><small>${b}</small></li>`).join("")}</ol>
+  <div class="hcards">
+    <div class="hcard"><div class="hbar">signoz · alert</div>p99 latency over the SLO on <b>fraud-detection-api</b>. 504s climbing.<span class="sm">log search · known signature matched</span></div>
+    <div class="hcard"><div class="hbar">aegis · decide</div>The LLM reads the signals and picks exactly one tool.<div class="meter"><i></i></div><span class="sm">confidence checked · low would stop here</span></div>
+    <div class="hcard on"><div class="hbar">#incidents · aegis observe</div>504 spike on <b>fraud-detection-api</b>. One remediation proposed, incident locked until you answer.<div class="btns"><span class="go">Approve</span><span class="pick">PR</span><span class="no">Reject</span></div></div>
+    <div class="hcard"><div class="hbar">github · pull request</div><b>aegis:</b> remediation for fraud-detection-api, with its reasoning in the description.<span class="sync">argocd · synced ✓</span></div>
+    <div class="hcard"><div class="hbar">signoz · slo</div>Back under the SLO. The incident unlocks.<span class="sm">the agent's own run is traced too</span></div>
+    <span class="cursor" aria-hidden="true"></span>
+  </div>
+</div>`;
+
+const PLATES = [
+  { id: "provision", n: "I", ill: [beforeProvision, afterProvision], afterHead: "One golden path",
+    before: () => `<div class="paint-row">${paint("45 min", C.vermWash, 96)}<span class="mono">for one S3 bucket</span></div>
+      <p class="margin-note">A bucket used to take an afternoon, three people, and a ticket no one read. Every request folded into another paper boat, waiting in the queue.</p>
+      ${oldWay()}`,
+    after: f => `<div class="paint-row">${paint("8 min", C.sapWash, 96)}<span class="mono">same bucket, one form · −82%</span></div>
+      ${newWay()}
+      <p class="body">${esc(f.body)}</p>
+      <div class="bars">${f.bars.map(([n, a, b]) => `<div class="row"><span>${n}</span><svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="3" width="${a / 60 * 298}" height="18" fill="none" stroke="${C.graphite}" stroke-width="1" stroke-dasharray="4 3" filter="url(#pencilF)"/><rect x="1" y="4" width="${b / 60 * 298}" height="16" fill="${C.sapWash}" fill-opacity=".9" filter="url(#wc)"/></svg><b><s>${a}</s> ${b} min</b></div>`).join("")}</div>` },
+  { id: "ship", n: "II", ill: [beforeShip, () => afterShip(fl("ship").stages)], afterHead: "One belt, five checks",
+    before: () => `<div class="paint-row">${paint("2 critical", C.vermWash, 90)}<span class="mono">CVEs in the image</span></div>
+      <p class="margin-note">Images used to sail straight in. Nobody asked what was in the hold until something chewed through a line. Trivy found two critical CVEs in the dependencies.</p>
+      <ul class="cve"><li><b>CVE-2025-43859</b><span>h11 0.9.0</span></li><li><b>CVE-2021-41945</b><span>httpx 0.13.3</span></li></ul>`,
+    after: f => `<div class="paint-row">${paint(f.total, C.sapWash, 88)}<span class="mono">commit to verified deploy</span></div>
+      ${gatesWay()}
+      <p class="body">${esc(f.body)}</p>
+      <ol class="gates">${f.stages.map(([n, t], i) => `<li><i>${i + 1}</i><span>${n} <small>${GATE_TOOLS[i]}</small></span><b>${mmss(t)}</b></li>`).join("")}</ol>` },
+  { id: "govern", n: "III", ill: [beforeGovern, afterGovern], afterHead: "Mark, then sweep",
+    before: f => `<div class="paint-row">${paint("4 to 24 h", C.vermWash, 90)}<span class="mono">per runaway-resource incident</span></div>
+      <p class="margin-note">The glitch kept making buckets in the dark. Every one had to be found by a person, by hand, on the on-call path:</p>
+      ${check(f.before, true)}`,
+    after: f => `<div class="note-row"><div class="paint-col">${paint("< 2 min", C.sapWash, 92)}<span class="mono">and 0 manual steps, down from 7</span></div>
+      ${note(2, `<div class="bar">cloud custodian · aws + azure</div><pre>resource  security-group\nfilter    <b>22 · 0.0.0.0/0</b>\naction    <em>revoke</em>, then log\naudit     powerpipe</pre>`)}</div>
+      ${sweepWay()}
+      <p class="body">${esc(f.body)}</p>
+      <ol class="steps sap">${f.after.map(x => `<li><span><b>${x[0].toUpperCase() + x.slice(1)}.</b> ${{ detect: "A CloudTrail event wakes a rule through EventBridge.", mark: "Anything without an owner tag is tagged and given a grace period.", sweep: "What is still unowned gets removed, with an audit trail." }[x] || ""}</span></li>`).join("")}</ol>` },
+  { id: "heal", n: "IV", ill: [beforeHeal, () => afterHeal(fl("heal").steps.map(x => x[0]))], afterHead: "The agent keeps watch",
+    before: () => `<div class="paint-row">${paint("504", C.vermWash, 96)}<span class="mono">fraud-detection-api · p99 latency · SLO breach</span></div>
+      <p class="margin-note">A pod goes overboard in the middle watch. Somewhere a phone rings, and a person gets up to read logs by lamplight.</p>`,
+    after: f => `<div class="paint-row">${paint("1st", C.ochreWash, 96)}<span class="mono">Agents of SigNoz hackathon</span></div>
+      ${healWay()}
+      <p class="body">${esc(f.body)}</p>
+      <ol class="steps">${f.steps.map(([a, b]) => `<li><span><b>${a}.</b> ${b}</span></li>`).join("")}</ol>` },
+];
+let folio = 3;
+$("#plates").innerHTML = PLATES.map(p => {
+  const f = fl(p.id), l = folio, r = folio + 1; folio += 2;
+  return `<p class="cap mono">Plate ${p.n} · ${f.verb}</p>
+  <section class="book" id="${p.id}" aria-label="Plate ${p.n}: ${f.verb}, ${esc(f.name)}">
+    <div class="page l">
+      <div class="plate-head mono"><span>Plate ${p.n} · ${f.verb}</span><span>${esc(f.name)}</span></div>
+      <h2 class="plate-title">${esc(f.line)}</h2>
+      ${badge("before", -3)}
+      <div class="draw" data-ill="${p.id}-b"></div>
+      ${p.before(f)}
+      <span class="folio">${l}</span>
+    </div>
+    <div class="page r">
+      <div class="plate-head mono"><span>${p.afterHead}</span><span>${f.stack.join(" · ")}</span></div>
+      ${badge("after", 2)}
+      <div class="draw" data-ill="${p.id}-a"></div>
+      ${p.after(f)}
+      ${links(f)}
+      <span class="folio">${r}</span>
+    </div>
+  </section>`;
+}).join("");
+const ILL = {};
+PLATES.forEach(p => { ILL[`${p.id}-b`] = p.ill[0]; ILL[`${p.id}-a`] = p.ill[1]; });
+document.querySelectorAll("[data-ill]").forEach(n => n.innerHTML = ILL[n.dataset.ill]());
+$("#ill-cover").innerHTML = coverShip();
+
+const TOC = [...PLATES.map((p, i) => [`#${p.id}`, `Plate ${p.n}, ${fl(p.id).verb.toLowerCase()}: ${{ provision: "a ticket becomes a form", ship: "five checks on one belt", govern: "mark, then sweep", heal: "the cluster opens its own PRs" }[p.id]}`, 3 + i * 2]),
+  ["#ports", "Ports of call, open source", 11], ["#studies", "Studies", 13], ["#log", "Log book and materials", 15], ["#letter", "A letter", 17]];
+$("#contents").innerHTML = TOC.map(([h, t, n]) => `<a href="${h}"><span>${t}</span><span class="dots"></span><span>p. ${n}</span></a>`).join("");
+const _sw = document.createElement("div"); _sw.innerHTML = [[C.sapWash, "Sap green", "healthy"], [C.ochreWash, "Yellow ochre", "pending"], [C.vermWash, "Vermilion", "paging"], [C.ultraWash, "Ultramarine", "desired state"]]
+  .map(([c, n, m], i) => `<div>${swatch(c, i * 3)}<b>${n}</b><span>${m}</span></div>`).join("");
+
+/* passport: every harbour I've contributed to, one stamp each */
+const portName = c => { const [o, r] = c.repo.split("/"); return ["server", "website"].includes(r) ? `${o} ${r}` : r; };
+const ports = [...new Map(S.oss.filter(c => c.status !== "closed").map(c => [c.repo, c])).values()].sort((a, b) => b.stars - a.stars);
+const portHref = c => S.oss.filter(o => o.repo === c.repo && o.status !== "closed").length > 1 ? `https://github.com/${c.repo}/pulls?q=author%3AShrinet82` : S.prHref(c);
+$("#tally").innerHTML = [[ports.length, "ports of call", C.ultra], [new Set(ports.map(c => c.repo.split("/")[0])).size, "crews sailed with", C.verm]]
+  .map(([n, l, col]) => `<div>${paint(String(n), col, 64)}<span>${l}</span></div>`).join("");
+$("#portlist").innerHTML = ports.map(c => `<li><a href="${portHref(c)}" style="text-decoration:none">${esc(portName(c))}</a><span>${esc(c.repo.split("/")[0])}</span></li>`).join("");
+$("#stamps").innerHTML = ports.map((c, i) => `<a class="stamp" href="${portHref(c)}" style="--r:${r1((hash(i + 3) - .5) * 18)}deg;--dx:${r1((hash(i + 9) - .5) * 10)}px;--dy:${r1((hash(i + 15) - .5) * 10)}px">${stamp(c, i)}</a>`).join("");
+
+/* studies */
+const studyCard = st => `<article class="study"><div class="draw" data-study="${esc(st.name)}"></div><span class="mono">${esc(st.tag)}</span><h3>${esc(st.name)}</h3><p>${esc(st.line)}</p>
+  <div class="links">${[...(STUDY_EXTRA[st.name] || []), [st.href.includes("vercel") ? "Live" : "Repo", st.href]].map(([t, h]) => `<a href="${S.url(h)}">${t} ↗</a>`).join("")}</div></article>`;
+$("#studies-l").innerHTML = S.studies.slice(0, 2).map(studyCard).join("");
+$("#studies-r").innerHTML = S.studies.slice(2).map(studyCard).join("");
+document.querySelectorAll("[data-study]").forEach(n => n.innerHTML = studySketch(n.dataset.study));
+
+/* log */
+const ROSETTE = col => `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M10 18 L6 29 L11 26 L14 30 L15 19 M20 18 L24 29 L19 26 L16 30 L15 19" fill="${col}" stroke="${C.ink}" stroke-width=".8"/><circle cx="15" cy="12" r="9" fill="${col}" fill-opacity=".85" stroke="${C.ink}" stroke-width="1" filter="url(#wc)"/></svg>`;
+$("#honours").innerHTML = S.honours.map(([a, b], i) => `<li>${ROSETTE([C.ochreWash, C.ultraWash, C.vermWash, C.sapWash, C.ochreSoft, C.ultraSoft][i % 6])}<div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join("");
+$("#certs").innerHTML = S.training.map((t, i) => `<li style="--r:${r1((hash(i + 30) - .5) * 4)}deg">${esc(t)}</li>`).join("");
+const MATERIALS = [["Cloud", "OCI, GKE, AKS, AWS", C.ultraWash], ["Platform", "Kubernetes, Helm, ArgoCD, Backstage", C.hull], ["IaC", "Terraform, Cloud Custodian, OPA Gatekeeper", C.sapWash], ["CI/CD", "GitHub Actions, GitLab CI, Azure Pipelines, Jenkins", C.ochreWash],
+  ["Signals", "OpenTelemetry, SigNoz, Prometheus, Grafana, Loki", C.vermWash], ["Security", "Trivy, Checkov, Gitleaks, OWASP ZAP", C.verm], ["MLOps", "Kubeflow, KServe, MLflow, DVC", C.sap], ["Code", "Python, Bash", C.ochre]];
+$("#pans").innerHTML = MATERIALS.map(([n, items, col], i) => `<div class="pan"><svg viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="4" width="192" height="42" rx="6" fill="${col}" fill-opacity=".9" filter="url(#wc)"/><ellipse cx="${70 + hash(i) * 60}" cy="25" rx="34" ry="11" fill="#fff" fill-opacity=".22"/></svg><b>${n}</b><span>${items}</span></div>`).join("");
+
+/* cover key board, linked both ways to the callouts */
+$("#cover-key").innerHTML = COVER_KEY.map(([t, d], i) => `<li data-n="${i + 1}"><span>${i + 1}</span><div><b>${esc(t)}.</b> ${esc(d)}</div></li>`).join("");
+const coverFig = $("#ill-cover");
+const lightKey = (n, on) => document.querySelectorAll(`#cover-key li[data-n="${n}"], #ill-cover .callout[data-n="${n}"]`).forEach(el => el.classList.toggle("on", on));
+["mouseover", "mouseout"].forEach(ev => [$("#cover-key"), coverFig].forEach(host => host.addEventListener(ev, e => {
+  const el = e.target.closest("[data-n]"); if (el) lightKey(el.dataset.n, ev === "mouseover");
+})));
+
+/* letter */
+const PSTAMP = { gh: `<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="2" y="2" width="56" height="44" fill="${C.ultraSoft}"/><path d="M8 34 H52 L48 40 H12 Z" fill="${C.hull}"/><rect x="14" y="26" width="8" height="8" fill="${C.ochreWash}"/><rect x="23" y="26" width="8" height="8" fill="${C.vermWash}"/><rect x="32" y="26" width="8" height="8" fill="${C.sapWash}"/><circle cx="46" cy="12" r="5" fill="${C.moon}"/></svg>`,
+  li: `<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="2" y="2" width="56" height="44" fill="${C.night}"/><path d="M20 42 L24 16 H32 L36 42 Z" fill="${C.paper}"/><rect x="24" y="22" width="8" height="4" fill="${C.vermWash}"/><rect x="24" y="30" width="8" height="4" fill="${C.vermWash}"/><path d="M28 14 L4 6 V20 Z" fill="${C.moon}" opacity=".6"/></svg>` };
+$("#postage").innerHTML = `<a class="pstamp" data-li href="#"><span class="in">${PSTAMP.li}<b>LinkedIn</b></span></a><a class="pstamp" data-gh href="#"><span class="in">${PSTAMP.gh}<b>GitHub</b></span></a>`;
+document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + S.email; if (a.hasAttribute("data-mail-text")) a.textContent = S.email; });
+document.querySelectorAll("[data-gh]").forEach(a => a.href = S.github);
+document.querySelectorAll("[data-li]").forEach(a => a.href = S.linkedin);
+$("#copy").addEventListener("click", e => {
+  const b = e.currentTarget;
+  const done = t => { b.textContent = t; setTimeout(() => b.textContent = "Copy address", 1800); };
+  try { navigator.clipboard.writeText(S.email).then(() => done("Copied"), () => done("Select it above")); } catch (err) { done("Select it above"); }
+});
+
+/* ---------- turning the pages ----------
+   Each spread arrives once: the left page turns over the spine onto the desk,
+   then its drawings develop (pencil, ink, wash) and stamps thunk down. While
+   that plays the book holds its place, so nobody scrolls past a half-drawn
+   spread. Nothing is hidden at rest: a spread is only set back the moment it
+   starts to turn, and anything already passed when the page opens stays done. */
+// Desktop reads as a flip-book: one spread at a time, turned sideways like a
+// real book. Phones keep the single-page scroll with its page peel.
+const FLIP = matchMedia("(min-width: 861px)").matches;
+if (FLIP) document.body.classList.add("flip");
+
+if (!reduce && window.gsap) {
+  const develop = svg => {
+    const pencils = [...svg.querySelectorAll(".L-pencil")], inks = [...svg.querySelectorAll(".L-ink")];
+    const filters = [...pencils, ...inks].map(g => [g, g.getAttribute("filter")]);
+    const pp = pencils.flatMap(g => [...g.querySelectorAll("path")]), ip = inks.flatMap(g => [...g.querySelectorAll("path")]);
+    filters.forEach(([g]) => g.removeAttribute("filter"));
+    gsap.set([...pp, ...ip], { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(svg.querySelectorAll(".L-paint, .L-detail, .L-label"), { opacity: 0 });
+    gsap.set(pencils, { opacity: .6 });
+    const tl = gsap.timeline({ onComplete: () => { filters.forEach(([g, f]) => f && g.setAttribute("filter", f)); gsap.set([...pp, ...ip], { clearProps: "strokeDasharray,strokeDashoffset" }); } });
+    tl.to(pp, { strokeDashoffset: 0, duration: .7, stagger: { amount: .5 }, ease: "power1.inOut" })
+      .to(ip, { strokeDashoffset: 0, duration: .9, stagger: { amount: 1 }, ease: "power2.inOut" }, "-=.5")
+      .to(svg.querySelectorAll(".L-paint"), { opacity: 1, duration: 1.1, ease: "power2.out" }, "-=.7")
+      .to(pencils, { opacity: .38, duration: .8 }, "<")
+      .to(svg.querySelectorAll(".L-detail, .L-label"), { opacity: 1, duration: .6 }, "-=.6");
+    // callouts: each badge pops on, then its leader line draws to the part it names
+    const cos = svg.querySelectorAll(".callout");
+    if (cos.length) {
+      gsap.set(svg.querySelector(".L-label"), { opacity: 1 });
+      cos.forEach(c => gsap.set([c.querySelector(".badge"), c.querySelector(".tip"), c.querySelector(".cl-text")], { opacity: 0 }));
+      gsap.set(svg.querySelectorAll(".lead"), { strokeDashoffset: 1 });
+      const at = tl.duration() - .3;
+      cos.forEach((c, i) => tl
+        .fromTo(c.querySelector(".badge"), { opacity: 0, scale: .4, transformOrigin: "50% 50%", transformBox: "fill-box" }, { opacity: 1, scale: 1, duration: .32, ease: "back.out(2.4)" }, at + i * .16)
+        .to(c.querySelector(".lead"), { strokeDashoffset: 0, duration: .4, ease: "power2.out" }, at + i * .16 + .12)
+        .to([c.querySelector(".tip"), c.querySelector(".cl-text")], { opacity: 1, duration: .25 }, at + i * .16 + .45));
+      const key = svg.closest(".book")?.querySelectorAll(".key li");
+      if (key?.length) tl.fromTo(key, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35, stagger: .16, ease: "power2.out" }, at + .1);
+    }
+    return tl;
+  };
+
+  // the scroll hold: wheel, touch and paging keys wait while a spread is being drawn
+  let held = false, release = null;
+  const block = e => { if (held) e.preventDefault(); };
+  addEventListener("wheel", block, { passive: false });
+  addEventListener("touchmove", block, { passive: false });
+  addEventListener("keydown", e => {
+    if (!held) return;
+    if (e.key === "Escape") return release && release();
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key)) e.preventDefault();
+  });
+  const hold = (book, seconds) => {
+    held = true;
+    const top = book.getBoundingClientRect().top + scrollY - Math.max(16, (innerHeight - book.offsetHeight) / 2);
+    scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    const t = setTimeout(() => release(), Math.min(seconds, 4.2) * 1000);
+    release = () => { clearTimeout(t); held = false; release = null; };
+  };
+
+  const narrow = matchMedia("(max-width: 860px)");
+  // A blank paper leaf lifts off the right-hand page and falls over the spine.
+  // The new left page is laid down underneath it as it lands. On a phone the
+  // leaf peels off each single page from its right edge instead.
+  const leafOver = (host, origin) => {
+    const leaf = document.createElement("div");
+    leaf.className = "leaf"; leaf.innerHTML = '<i class="f"></i><i class="b"></i>';
+    leaf.style.transformOrigin = origin;
+    host.appendChild(leaf);
+    return leaf;
+  };
+  const turn = book => {
+    const L = book.querySelector(".page.l"), R = book.querySelector(".page.r");
+    const tl = gsap.timeline();
+    if (!narrow.matches) {
+      const leaf = leafOver(book, "0% 50%");
+      const shade = document.createElement("span");
+      shade.className = "turn-shade"; R.appendChild(shade);
+      gsap.set(L, { opacity: 0 });
+      tl.fromTo(leaf, { rotateY: 0 }, { rotateY: -180, duration: 1.15, ease: "power2.inOut" })
+        .fromTo(leaf.querySelector(".f"), { "--curl": 0 }, { "--curl": .35, duration: .58, ease: "power1.in", yoyo: true, repeat: 1 }, 0)
+        .fromTo(shade, { opacity: .7 }, { opacity: 0, duration: 1.15, ease: "power1.in", onComplete: () => shade.remove() }, 0)
+        .set(L, { opacity: 1 }, 1.1)
+        .to(leaf, { opacity: 0, duration: .22, onComplete: () => leaf.remove() }, 1.12);
+    } else {
+      [L, R].forEach((pg, k) => {
+        const leaf = leafOver(pg, "0% 50%");
+        tl.fromTo(leaf, { rotateY: 0 }, { rotateY: -120, opacity: 0, duration: .85, ease: "power2.in", onComplete: () => leaf.remove() }, k * .3);
+      });
+    }
+    return tl;
+  };
+
+  // Everything else on a plate arrives as if drawn by the same hand: the
+  // before/after rings are pencilled round, big numbers are brushed on left to
+  // right, bars fill with wash, the slow checklist gets struck through, taped
+  // notes are dropped on, and the steps tick in one by one.
+  const dress = book => {
+    const tl = gsap.timeline(), q = sel => [...book.querySelectorAll(sel)];
+    q(".side ellipse").forEach((e, i) => {
+      const len = e.getTotalLength();
+      tl.fromTo(e, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: .55, ease: "power1.inOut", clearProps: "strokeDasharray,strokeDashoffset" }, i * .25);
+    });
+    q("svg.paint").forEach((p, i) => tl.fromTo(p, { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)", duration: .75, ease: "power2.inOut", clearProps: "clipPath" }, .3 + i * .45));
+    const fills = q(".bars rect:last-child");
+    if (fills.length) tl.fromTo(fills, { scaleX: 0, transformOrigin: "0% 50%", transformBox: "fill-box" }, { scaleX: 1, duration: .6, ease: "power2.out", stagger: .15 }, .8);
+    q(".checklist").forEach(list => {
+      const items = list.querySelectorAll("li");
+      tl.fromTo(items, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .25, stagger: .08, ease: "power1.out" }, .4);
+      if (list.classList.contains("slow")) {
+        list.classList.add("pre");
+        items.forEach((li, i) => tl.call(() => li.classList.add("go"), null, 1.1 + i * .14));
+        tl.call(() => { list.classList.remove("pre"); items.forEach(li => li.classList.remove("go")); }, null, 1.1 + items.length * .14 + .35);
+      }
+    });
+    q(".note").forEach((n, i) => {
+      tl.fromTo(n, { opacity: 0, y: -26, rotate: -9 }, { opacity: 1, y: 0, rotate: 0, duration: .45, ease: "back.out(1.6)", clearProps: "transform,opacity" }, .9 + i * .3);
+      const tape = n.querySelector(".tape");
+      if (tape) tl.fromTo(tape, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: .2, clearProps: "transform,opacity" }, 1.25 + i * .3);
+    });
+    const ticks = q(".gates li, .steps li, .cve li");
+    if (ticks.length) tl.fromTo(ticks, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .28, stagger: .1, ease: "power1.out" }, 1);
+    const marks = q(".gates li i");
+    if (marks.length) tl.fromTo(marks, { scale: 0 }, { scale: 1, duration: .3, stagger: .1, ease: "back.out(2.5)" }, 1.05);
+    return tl;
+  };
+
+  const play = book => {
+    const tl = gsap.timeline();
+    tl.add(turn(book));
+    book.querySelectorAll("svg.ill").forEach((svg, i) => tl.add(develop(svg), .75 + i * .35));
+    tl.add(dress(book), .95);
+    const stamps = book.querySelectorAll(".stamp svg");
+    if (stamps.length) tl.fromTo(stamps, { scale: 1.35, rotate: -4, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .3, ease: "power4.in", stagger: .07, transformOrigin: "50% 50%" }, .9);
+    hold(book, tl.duration());
+  };
+
+  /* ---------- living drawings ----------
+     Once drawn, the parts that would move keep moving, slowly: ships rock on
+     the swell, paper boats bob, water drifts, smoke leaves the funnels and the
+     clock hand keeps going. Each drawing only moves while it is on screen. */
+  const lifeOf = g => {
+    const [ox, oy] = g.dataset.o.split(" ").map(Number), seed = hash(ox * .37 + oy * .11), dir = +(g.dataset.dir || 1);
+    const loop = { repeat: -1, yoyo: true, ease: "sine.inOut" };
+    switch (g.dataset.life) {
+      case "rock": return gsap.timeline({ repeat: -1, delay: -seed * 3 })
+        .to(g, { rotation: .9, y: -2, svgOrigin: `${ox} ${oy}`, duration: 1.7, ease: "sine.inOut" })
+        .to(g, { rotation: -.9, y: 1.5, svgOrigin: `${ox} ${oy}`, duration: 1.9, ease: "sine.inOut" })
+        .to(g, { rotation: 0, y: 0, svgOrigin: `${ox} ${oy}`, duration: 1.6, ease: "sine.inOut" });
+      case "bob": return gsap.fromTo(g, { y: -1.5, rotation: -2.2, svgOrigin: `${ox} ${oy}` }, { y: 2, rotation: 2.2, svgOrigin: `${ox} ${oy}`, duration: 1.6 + seed * .9, delay: -seed * 2, ...loop });
+      case "drift": return gsap.fromTo(g, { x: -7 * dir }, { x: 7 * dir, duration: 3.4 + seed, delay: -seed * 3, ...loop });
+      case "spin": return gsap.to(g, { rotation: 360, svgOrigin: `${ox} ${oy}`, duration: 9, ease: "none", repeat: -1 });
+      case "slide": return gsap.fromTo(g, { x: 0, y: 0 }, { x: +g.dataset.dx, y: +g.dataset.dy, duration: 2.6, ...loop });
+      case "smoke": return gsap.fromTo(g.children, { x: 0, y: 0, scale: .6, opacity: .9, svgOrigin: `${ox} ${oy}` },
+        { x: i => 14 + i * 6, y: i => -34 - i * 10, scale: 2.1, opacity: 0, svgOrigin: `${ox} ${oy}`, duration: 2.6, ease: "power1.out", stagger: { each: .87, repeat: -1 } });
+    }
+  };
+  // Washes are SVG images full of watercolour filters. Flatten each one to a
+  // bitmap once, so nothing re-renders them while the drawings move. A moving
+  // part's wash is also cropped to the part itself first.
+  const flatten = (im, box) => {
+    let src = decodeURIComponent(im.getAttribute("href").split(",").slice(1).join(","));
+    if (box) {
+      const [x, y, w, h] = box;
+      src = src.replace(/viewBox='[^']*' width='[^']*' height='[^']*'/, `viewBox='${x} ${y} ${w} ${h}' width='${w}' height='${h}'`);
+      ["x", "y", "width", "height"].forEach((k, i) => im.setAttribute(k, box[i]));
+      im.setAttribute("href", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src));
+    }
+    const w = +im.getAttribute("width"), h = +im.getAttribute("height"), k = Math.min(2, devicePixelRatio || 1) * (im.closest("#ill-cover") ? 2.6 : 1.25);
+    const pic = new Image();
+    pic.onload = () => {
+      const cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      cv.getContext("2d").drawImage(pic, 0, 0, cv.width, cv.height);
+      try { im.setAttribute("href", cv.toDataURL("image/png")); } catch (err) { /* keep the SVG */ }
+    };
+    pic.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+  };
+  document.querySelectorAll(".G > image").forEach(im => {
+    const b = im.parentNode.querySelector(".L-ink").getBBox(), pad = 26;
+    flatten(im, [Math.floor(b.x - pad), Math.floor(b.y - pad), Math.ceil(b.width + 2 * pad), Math.ceil(b.height + 2 * pad)]);
+  });
+  document.querySelectorAll("svg.ill > image.L-paint").forEach(im => flatten(im));
+  const lives = new Map();
+  document.querySelectorAll("svg.ill").forEach(svg => lives.set(svg, [...svg.querySelectorAll(".G")].map(lifeOf).filter(Boolean)));
+  const lio = new IntersectionObserver(es => es.forEach(e => lives.get(e.target).forEach(t => e.isIntersecting ? t.play() : t.pause())));
+  lives.forEach((tls, svg) => { tls.forEach(t => t.pause()); lio.observe(svg); });
+
+  /* ---------- Plate I stories, looping while on screen ---------- */
+  const oldLoop = root => {
+    const cards = root.querySelectorAll(".tix-card"), items = root.querySelectorAll(".ticks li"), t = root.querySelector(".clock .t");
+    const hand = root.querySelector(".hand"), sweep = root.querySelector(".sweep"), clock = { m: 0 };
+    const tick = () => { const m = Math.round(clock.m); t.textContent = `${String(m).padStart(2, "0")}:00`;
+      const a = m / 60 * 2 * Math.PI, x = Math.sin(a) * 30, y = -Math.cos(a) * 30;
+      hand.setAttribute("x2", r1(Math.sin(a) * 26)); hand.setAttribute("y2", r1(-Math.cos(a) * 26));
+      sweep.setAttribute("d", m ? `M0 0 L0 -30 A30 30 0 ${m > 30 ? 1 : 0} 1 ${r1(x)} ${r1(y)} Z` : "M0 0"); };
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .6, onRepeat: () => {}, paused: true });
+    tl.call(() => { items.forEach(li => li.classList.remove("done")); clock.m = 0; tick(); })
+      .fromTo(cards, { opacity: 0, y: -30, rotate: 0 }, { opacity: 1, y: 0, rotate: (i, el) => el.style.getPropertyValue("--r"), duration: .4, stagger: .45, ease: "back.out(1.4)" })
+      .to(clock, { m: 45, duration: 8, ease: "none", onUpdate: tick }, .4);
+    items.forEach((li, i) => tl.call(() => li.classList.add("done"), null, 1.2 + i * 1.25));
+    tl.to(root.querySelector(".clock .t"), { scale: 1.25, duration: .25, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, 8.4)
+      .to({}, { duration: 1.6 })
+      .to(cards, { opacity: 0, x: 30, duration: .35, stagger: .05 });
+    return tl;
+  };
+  const newLoop = root => {
+    const portal = root.querySelector(".portal"), fields = root.querySelectorAll(".field"), go = root.querySelector(".go"), cursor = root.querySelector(".cursor");
+    const st = root.querySelectorAll(".stations li"), token = root.querySelector(".token"), cat = root.querySelector(".cat"), t = root.querySelector(".lane-h .t");
+    const clock = { m: 0 }, show = () => t.textContent = `${String(Math.round(clock.m)).padStart(2, "0")}:00`;
+    const at = el => { const a = el.getBoundingClientRect(), b = portal.getBoundingClientRect(); return { x: a.left - b.left + a.width * .6, y: a.top - b.top + a.height * .55 }; };
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .4, paused: true });
+    tl.call(() => { fields.forEach(f => f.textContent = ""); st.forEach(li => li.classList.remove("ok")); clock.m = 0; show(); })
+      .set(cat, { opacity: 0, y: 12 }).set(token, { opacity: 0, left: "10%" })
+      .fromTo(cursor, { opacity: 0, x: () => at(fields[0]).x + 40, y: () => at(fields[0]).y + 30 }, { opacity: 1, x: () => at(fields[0]).x, y: () => at(fields[0]).y, duration: .5 });
+    fields.forEach((f, i) => {
+      const word = f.dataset.type, o = { n: 0 };
+      if (i) tl.to(cursor, { x: () => at(f).x, y: () => at(f).y, duration: .3 });
+      tl.to(o, { n: word.length, duration: word.length * .06, ease: "none", onUpdate: () => f.textContent = word.slice(0, Math.round(o.n)) });
+    });
+    tl.to(cursor, { x: () => at(go).x, y: () => at(go).y, duration: .35 })
+      .to(go, { scale: .92, duration: .1, yoyo: true, repeat: 1 })
+      .to(cursor, { opacity: 0, duration: .2 })
+      .set(token, { opacity: 1 });
+    const t0 = tl.duration();
+    tl.to(clock, { m: 8, duration: 4.6, ease: "none", onUpdate: show }, t0);
+    st.forEach((li, i) => tl.to(token, { left: `${10 + i * 20}%`, duration: i ? .7 : .2, ease: "power1.inOut" }, t0 + i * .9).call(() => li.classList.add("ok"), null, t0 + i * .9 + (i ? .7 : .2)));
+    tl.to(token, { opacity: 0, duration: .2 }, t0 + 4.4)
+      .to(cat, { opacity: 1, y: 0, duration: .45, ease: "back.out(1.6)" }, t0 + 4.5)
+      .to({}, { duration: 2.2 });
+    return tl;
+  };
+
+  /* ---------- Plates II to IV stories, looping while on screen ---------- */
+  const gatesLoop = root => {
+    const q = s => [...root.querySelectorAll(s)];
+    const [A, B, D] = q(".box"), beams = q(".beam"), lamps = q(".lamp"), ship = root.querySelector(".ship");
+    const say = root.querySelector(".say"), sayK = say.querySelector("b"), sayT = say.querySelector("span");
+    const tell = (k, t, tone = "") => () => { sayK.textContent = k; sayT.textContent = t; say.className = "say " + tone; };
+    const lampsOff = () => lamps.forEach(l => l.setAttribute("fill", C.paper));
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true });
+    tl.call(lampsOff).set([A, B, D], { x: -30, y: 140, rotation: 0, opacity: 1 }).set(ship, { x: 0, opacity: 1 })
+      .call(tell("dock", "Images queue for the belt. Nothing boards without all five checks.")).to({}, { duration: 1 });
+    const ride = (box, upto, fail) => {
+      tl.call(lampsOff);
+      for (let i = 0; i <= upto; i++) {
+        const bad = fail && i === upto;
+        tl.to(box, { x: GX[i], duration: i ? .55 : .9, ease: "power1.inOut" })
+          .call(tell(`gate ${i + 1}`, bad ? FAIL_SAY : GATE_SAY[i], bad ? "bad" : ""))
+          .to(beams[i], { opacity: bad ? .9 : .6, duration: .12, yoyo: true, repeat: 3 })
+          .call(() => lamps[i].setAttribute("fill", bad ? C.verm : C.sapWash))
+          .to({}, { duration: bad ? 1.4 : .55 });
+      }
+    };
+    const load = (box, slot) => tl.to(box, { x: 446, duration: .5, ease: "power1.inOut" })
+      .to(box, { y: 100, duration: .35, ease: "power2.out" })
+      .to(box, { x: slot, duration: .55, ease: "power1.inOut" })
+      .to(box, { y: 176, duration: .35, ease: "power2.in" })
+      .call(tell("aboard", "All five gates passed. Lifted onto the ship.", "ok")).to({}, { duration: .9 });
+    ride(A, 4); load(A, 488);
+    ride(B, 2, true);
+    tl.to(B, { x: 230, y: 208, rotation: 8, duration: .6, ease: "bounce.out" })
+      .call(tell("sent back", "Back to the developer with the Trivy report. Bump the dependencies, rebuild.", "bad")).to({}, { duration: 1.6 })
+      .call(tell("rebuilt", "Same worker, rebuilt with patched dependencies. Back on the belt.")).to({}, { duration: .6 });
+    ride(D, 4); load(D, 526);
+    tl.call(tell("verified", "Every container on board passed all five gates. The ship sails.", "ok"))
+      .to([ship, A, D], { x: "+=170", duration: 2.2, ease: "power1.in" })
+      .to([ship, A, D], { opacity: 0, duration: .4 }, "-=.45")
+      .to(B, { opacity: 0, duration: .4 }, "<");
+    return tl;
+  };
+
+  const sweepLoop = root => {
+    const q = s => [...root.querySelectorAll(s)];
+    const gl = q(".bk.glitch"), port = root.querySelector(".port"), pt = port.querySelector(".pt"), pr = port.querySelector("rect");
+    const pulse = root.querySelector(".pulse"), broom = root.querySelector(".broom"), nodes = q(".node rect"), ul = root.querySelector(".log");
+    const log = h => () => { const li = document.createElement("li"); li.innerHTML = h; ul.prepend(li); while (ul.children.length > 4) ul.lastChild.remove(); gsap.from(li, { opacity: 0, x: -10, duration: .3 }); };
+    const portOpen = open => () => { pr.setAttribute("fill", open ? C.vermSoft : C.sapSoft); pr.setAttribute("stroke", open ? C.verm : C.sap); pt.textContent = open ? "22 · 0.0.0.0/0" : "22 · revoked"; };
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true });
+    const flow = (x, y, end) => {
+      tl.set(pulse, { x, y, opacity: 1 })
+        .to(pulse, { x: 507, y: 42, duration: .5, ease: "power1.inOut" }).to(nodes[0], { attr: { fill: C.ochreSoft }, duration: .1, yoyo: true, repeat: 1 })
+        .to(pulse, { y: 112, duration: .3 }).to(nodes[1], { attr: { fill: C.ochreSoft }, duration: .1, yoyo: true, repeat: 1 })
+        .to(pulse, { y: 182, duration: .3 }).to(nodes[2], { attr: { fill: C.ochreSoft }, duration: .1, yoyo: true, repeat: 1 })
+        .to(pulse, { x: end[0], y: end[1], duration: .5, ease: "power1.inOut" }).set(pulse, { opacity: 0 });
+    };
+    tl.call(() => { ul.innerHTML = ""; portOpen(false)(); })
+      .set(gl, { x: 0, y: 0, rotation: 0, opacity: 0 }).set(gl.map(b => b.querySelector(".tag")), { opacity: 0 }).set(port, { opacity: 0 })
+      .to({}, { duration: .5 });
+    gl.forEach(b => {
+      const [x, y] = b.dataset.p.split(" ").map(Number), name = b.dataset.name, tag = b.querySelector(".tag");
+      tl.fromTo(b, { opacity: 0, scale: .3, svgOrigin: `${x} ${y}` }, { opacity: 1, scale: 1, svgOrigin: `${x} ${y}`, duration: .35, ease: "back.out(2)" })
+        .call(log(`<b>CreateBucket</b> · ${name} · no owner tag`));
+      flow(x, y - 20, [x + 36, y - 19]);
+      tl.fromTo(tag, { opacity: 0, scale: 0, svgOrigin: `${x + 19} ${y - 19}` }, { opacity: 1, scale: 1, svgOrigin: `${x + 19} ${y - 19}`, duration: .3, ease: "back.out(2)" })
+        .call(log(`<i>mark</i> · ${name} · tagged, grace period starts`));
+    });
+    tl.to(port, { opacity: 1, duration: .3 }).call(portOpen(true), null, "<")
+      .call(log(`<b>AuthorizeSecurityGroupIngress</b> · 22 from 0.0.0.0/0`));
+    flow(332, 150, [332, 133]);
+    tl.call(portOpen(false)).call(log(`<em>revoke</em> · sg-web · port 22 closed, logged`)).to({}, { duration: .8 })
+      .call(log(`<i>grace period over</i> · 4 buckets still unowned`)).to({}, { duration: .6 });
+    const t0 = tl.duration();
+    tl.fromTo(broom, { x: 0, opacity: .4 }, { x: 480, duration: 1.8, ease: "none" }, t0).to(broom, { opacity: 0, duration: .2 });
+    gl.forEach(b => { const [x, y] = b.dataset.p.split(" ").map(Number);
+      tl.to(b, { y: 22, rotation: 14, opacity: 0, svgOrigin: `${x} ${y}`, duration: .45, ease: "power2.in" }, t0 + (x + 40) / 480 * 1.8); });
+    tl.call(log(`<em>sweep</em> · 4 unowned buckets removed · audit in powerpipe`), null, t0 + 1.9).to({}, { duration: 2.6 });
+    return tl;
+  };
+
+  const healLoop = root => {
+    const q = s => [...root.querySelectorAll(s)];
+    const cards = q(".hcard"), steps = q(".hsteps li"), zone = root.querySelector(".zone"), b504 = root.querySelector(".b504"), lat = root.querySelector(".lat");
+    const meter = root.querySelector(".meter i"), pick = root.querySelector(".pick"), sync = root.querySelector(".sync"), cursor = root.querySelector(".cursor"), hc = root.querySelector(".hcards");
+    const lv = { base: 92 }, pts = calm.slice();
+    const at = el => { const a = el.getBoundingClientRect(), b = hc.getBoundingClientRect(); return { x: a.left - b.left + a.width * .5, y: a.top - b.top + a.height * .5 }; };
+    const stage = i => () => { cards.forEach((c, k) => c.classList.toggle("on", k === i)); steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); }); };
+    const tl = gsap.timeline({ repeat: -1, paused: true });
+    // the latency line scrolls on while the story plays
+    let acc = 0;
+    gsap.ticker.add((time, dt) => {
+      if (tl.paused()) return;
+      if ((acc += dt) < 85) return;
+      acc = 0; pts.shift(); pts.push(lv.base + (Math.random() - .5) * (lv.base < 60 ? 14 : 9));
+      lat.setAttribute("d", latPath(pts));
+    });
+    tl.call(() => { cards.forEach(c => c.classList.remove("on")); steps.forEach(s => s.className = ""); sync.textContent = "argocd · syncing…"; pick.classList.remove("hit"); })
+      .set(meter, { scaleX: 0 }).set([zone, b504, cursor], { opacity: 0 })
+      .to({}, { duration: 2.2 })
+      .to(lv, { base: 24, duration: 1.1, ease: "power2.in" })
+      .to(zone, { opacity: .6, duration: .4 }).to(b504, { opacity: 1, duration: .3 }, "<")
+      .call(stage(0)).to({}, { duration: 2.4 })
+      .call(stage(1)).to(meter, { scaleX: .86, duration: 1.4, ease: "power2.out" }).to({}, { duration: 1.2 })
+      .call(stage(2)).to({}, { duration: .9 })
+      .fromTo(cursor, { opacity: 0, x: () => at(pick).x + 50, y: () => at(pick).y + 34 }, { opacity: 1, x: () => at(pick).x, y: () => at(pick).y, duration: .6 })
+      .call(() => pick.classList.add("hit")).to(pick, { scale: .9, duration: .1, yoyo: true, repeat: 1 })
+      .to(cursor, { opacity: 0, duration: .3, delay: .4 })
+      .call(stage(3)).to({}, { duration: 1.5 }).call(() => sync.textContent = "argocd · synced ✓").to({}, { duration: .9 })
+      .to(lv, { base: 92, duration: 1.5, ease: "power2.out" })
+      .to([zone, b504], { opacity: 0, duration: .5 }, "-=.6")
+      .call(stage(4)).to({}, { duration: 2.8 })
+      .call(() => steps.forEach(s => { s.classList.remove("on"); s.classList.add("done"); })).to({}, { duration: .8 });
+    return tl;
+  };
+
+  /* ---------- studies, each sketch keeps doing its one thing ---------- */
+  const along = (a, b, p) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p];
+  const STUDY_LIFE = {
+    "Credit Risk MLOps": (svg, add) => {
+      add(`<path class="roc" d="M30 130 C 44 70, 86 36, 220 14" fill="none" stroke="${C.ultra}" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="dot" r="4.5" fill="${C.verm}" stroke="${C.ink}"/>${mono(36, 24, "threshold 1.00", { anchor: "start", cls: "th" })}`);
+      const roc = svg.querySelector(".roc"), dot = svg.querySelector(".dot"), th = svg.querySelector(".th"), L = roc.getTotalLength(), o = { p: 0 };
+      return gsap.timeline({ repeat: -1, repeatDelay: .5 })
+        .fromTo(o, { p: 0 }, { p: 1, duration: 3, ease: "power1.inOut", onUpdate: () => {
+          roc.style.strokeDashoffset = 1 - o.p; const pt = roc.getPointAtLength(L * o.p);
+          dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); th.textContent = `threshold ${(1 - o.p).toFixed(2)}`; } })
+        .to({}, { duration: 1.2 }).to([roc, dot], { opacity: 0, duration: .4 }).set([roc, dot], { opacity: 1 });
+    },
+    "RootCause": (svg, add) => {
+      add(`<path class="drop" d="M0 -6 Q5 1 0 4 Q-5 1 0 -6 Z" fill="${C.ultraWash}" stroke="${C.ink}" stroke-width=".8"/><ellipse class="rip" cx="68" cy="92" rx="10" ry="2.5" fill="none" stroke="${C.ultra}"/><line class="now" x1="118" y1="44" x2="118" y2="132" stroke="${C.verm}" stroke-width="1.3"/>`);
+      const drop = svg.querySelector(".drop"), rip = svg.querySelector(".rip"), now = svg.querySelector(".now");
+      return gsap.timeline({ repeat: -1 })
+        .fromTo(drop, { x: 60, y: 6, opacity: 1 }, { y: 90, duration: .9, ease: "power2.in" }, 0).set(drop, { opacity: 0 })
+        .fromTo(rip, { scale: .3, opacity: 1, svgOrigin: "68 92" }, { scale: 1.8, opacity: 0, svgOrigin: "68 92", duration: .8 }, .9)
+        .fromTo(now, { x: 0 }, { x: 92, duration: 2.6, ease: "none" }, .2).to(now, { opacity: 0, duration: .3 }).set(now, { opacity: 1, x: 0 })
+        .to({}, { duration: .4 });
+    },
+    "RepoSentinel": (svg, add) => {
+      add(`${[0, 1, 2, 3].map(() => `<circle class="ev" r="3" fill="${C.ultra}"/>`).join("")}<circle class="ring" cx="182" cy="${r1(70 + Math.sin(5) * 8)}" r="4" fill="none" stroke="${C.verm}" stroke-width="1.4"/>`);
+      const evs = [...svg.querySelectorAll(".ev")], o = { t: 0 };
+      const place = () => evs.forEach((e, k) => { const p = (o.t + k / 4) % 1, x = 112 + p * 118; e.setAttribute("cx", x); e.setAttribute("cy", 70 + Math.sin((x - 122) / 12) * 8); e.setAttribute("opacity", Math.min(1, p * 6, (1 - p) * 6)); });
+      return gsap.timeline({ repeat: -1 })
+        .fromTo(o, { t: 0 }, { t: 1, duration: 4, ease: "none", onUpdate: place }, 0)
+        .fromTo(svg.querySelector(".ring"), { scale: 1, opacity: 1, svgOrigin: `182 ${r1(70 + Math.sin(5) * 8)}` }, { scale: 3.4, opacity: 0, duration: 1.3, repeat: 2, ease: "power1.out" }, 0);
+    },
+    "Fraud Detection MLOps": (svg, add) => {
+      add(`<g class="live"><path d="M64 130 C 100 128, 112 60, 136 60 C 160 60, 172 128, 214 130" fill="none" stroke="${C.verm}" stroke-width="1.7" stroke-dasharray="5 4"/>${mono(200, 112, "drift →", { fill: C.verm })}</g>`);
+      return gsap.fromTo(svg.querySelector(".live"), { x: -10 }, { x: 18, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    },
+    "CaseMind": (svg, add) => {
+      const n = [[50, 50], [120, 34], [190, 60], [80, 112], [160, 120], [120, 80]], E = [[0, 5], [5, 2], [3, 5], [1, 5], [5, 4], [0, 1]];
+      add(`${E.map(() => `<circle class="pk" r="3.2" fill="${C.ochreWash}" stroke="${C.ink}" stroke-width=".8" opacity="0"/>`).join("")}<circle class="hub" cx="120" cy="80" r="13" fill="none" stroke="${C.ochre}" stroke-width="1.4"/>`);
+      const pk = [...svg.querySelectorAll(".pk")], tl = gsap.timeline({ repeat: -1, repeatDelay: .3 });
+      E.forEach(([a, b], k) => { const o = { p: 0 };
+        tl.fromTo(o, { p: 0 }, { p: 1, duration: .9, ease: "power1.inOut", onStart: () => pk[k].setAttribute("opacity", 1), onUpdate: () => { const [x, y] = along(n[a], n[b], o.p); pk[k].setAttribute("cx", x); pk[k].setAttribute("cy", y); }, onComplete: () => pk[k].setAttribute("opacity", 0) }, k * .45); });
+      tl.fromTo(svg.querySelector(".hub"), { scale: 1, opacity: 1, svgOrigin: "120 80" }, { scale: 2, opacity: 0, duration: 1, ease: "power1.out", repeat: 2 }, 0);
+      return tl;
+    },
+    "AI SRE Agent v1": (svg, add) => {
+      add(`${mono(150, 132, "restarts 0", { anchor: "start", fill: C.verm, size: 10, cls: "rc" })}`);
+      const rc = svg.querySelector(".rc"), tl = gsap.timeline({ repeat: -1, repeatDelay: .4 });
+      tl.call(() => { rc.textContent = "restarts 0"; rc.setAttribute("fill", C.verm); });
+      [1, 2, 3, 4].forEach(k => tl.call(() => rc.textContent = `restarts ${k}`, null, .3 + k * .7));
+      tl.call(() => { rc.textContent = "rollout restart ✓"; rc.setAttribute("fill", C.sap); }, null, 3.6).to({}, { duration: 2 });
+      return tl;
+    },
+    "Vendorroll": (svg, add) => {
+      add(`<path class="w1" d="M100 53 H196" stroke="${C.ink}" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="w2" d="M100 97 H180" stroke="${C.ink}" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><text class="ok" x="190" y="104" font-family="Kalam" font-weight="700" font-size="20" fill="${C.sap}" opacity="0">✓</text>`);
+      const w = [svg.querySelector(".w1"), svg.querySelector(".w2")], ok = svg.querySelector(".ok");
+      return gsap.timeline({ repeat: -1, repeatDelay: .4 })
+        .to(w[0], { strokeDashoffset: 0, duration: 1, ease: "none" }).to(w[1], { strokeDashoffset: 0, duration: .9, ease: "none" }, "+=.2")
+        .fromTo(ok, { opacity: 0, scale: 1.6, svgOrigin: "198 97" }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" })
+        .to({}, { duration: 1.4 }).to([...w, ok], { opacity: 0, duration: .4 }).set(w, { strokeDashoffset: 1, opacity: 1 });
+    },
+  };
+  document.querySelectorAll("[data-study]").forEach(n => {
+    const svg = n.querySelector("svg.ill"), make = STUDY_LIFE[n.dataset.study];
+    if (!svg || !make) return;
+    const add = m => svg.insertAdjacentHTML("beforeend", `<g class="S-anim">${m}</g>`);
+    const tl = make(svg, add); tl.pause();
+    new IntersectionObserver(([e]) => e.isIntersecting ? tl.play() : tl.pause(), { threshold: .4 }).observe(svg);
+  });
+
+  const LOOPS = { old: oldLoop, new: newLoop, gates: gatesLoop, sweep: sweepLoop, heal: healLoop };
+  document.querySelectorAll("[data-story]").forEach(root => {
+    const tl = LOOPS[root.dataset.story](root);
+    new IntersectionObserver(([e]) => e.isIntersecting ? tl.play() : tl.pause(), { threshold: .3 }).observe(root);
+  });
+
+  /* ---------- the cover tour ----------
+     The camera moves in on one numbered part of the ship at a time, holds
+     while its caption explains it, then moves to the next. After part 8 it
+     pulls back to the whole ship, rests, and starts again. Pointing at a key
+     row takes the camera there; the tour carries on when the pointer leaves. */
+  (() => {
+    const fig = $("#ill-cover"), svg = fig.querySelector("svg.ill");
+    const FULL = svg.getAttribute("viewBox").split(" ").map(Number), ar = FULL[2] / FULL[3];
+    const cam = { x: FULL[0], y: FULL[1], w: FULL[2] };
+    const apply = () => svg.setAttribute("viewBox", `${cam.x.toFixed(2)} ${cam.y.toFixed(2)} ${cam.w.toFixed(2)} ${(cam.w / ar).toFixed(2)}`);
+    const frame = (tx, ty, w = 330) => {
+      const h = w / ar;
+      return { x: Math.min(Math.max(tx - w / 2, FULL[0]), FULL[0] + FULL[2] - w), y: Math.min(Math.max(ty - h / 2, FULL[1]), FULL[1] + FULL[3] - h), w };
+    };
+    const cap = document.createElement("div");
+    cap.className = "tour-cap"; cap.setAttribute("aria-live", "polite");
+    fig.appendChild(cap);
+    const say = i => {
+      if (i < 0) { cap.classList.remove("on"); return; }
+      const [t, d] = COVER_KEY[i];
+      cap.innerHTML = `<span>${i + 1}</span><p><b>${esc(t)}.</b> ${esc(d)}</p>`;
+      cap.classList.add("on");
+    };
+    // while zoomed in, the numbered badges step aside and a ring marks the part
+    const labels = svg.querySelector(".L-label");
+    const spot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    spot.setAttribute("class", "spot"); spot.setAttribute("r", "30");
+    svg.appendChild(spot);
+    const spin = gsap.to(spot, { strokeDashoffset: -44, duration: 2, ease: "none", repeat: -1, paused: true });
+    let lit = 0;
+    const focus = i => {
+      if (lit) lightKey(lit, false); lit = i + 1; lightKey(lit, true); say(i);
+      const [, , , , tx, ty] = COVER_KEY[i];
+      gsap.set(spot, { attr: { cx: tx, cy: ty } });
+      gsap.fromTo(spot, { opacity: 0, attr: { r: 46 } }, { opacity: .95, attr: { r: 28 }, duration: .5, ease: "back.out(1.8)", overwrite: true });
+      spin.play();
+    };
+    const unfocus = () => { if (lit) lightKey(lit, false); lit = 0; say(-1); gsap.to(spot, { opacity: 0, duration: .25, overwrite: true }); spin.pause(); };
+    const zoomed = on => {
+      if (on) fig.classList.add("zoom");
+      gsap.to(labels, { opacity: on ? 0 : 1, duration: .4, overwrite: true, onComplete: () => { if (!on) fig.classList.remove("zoom"); } });
+    };
+    const tour = gsap.timeline({ repeat: -1, paused: true, delay: .2 });
+    COVER_KEY.forEach(([, , , , tx, ty], i) => {
+      tour.to(cam, { ...frame(tx, ty), duration: 1.15, ease: "power2.inOut", onUpdate: apply, onStart: () => { unfocus(); zoomed(true); } })
+        .call(() => focus(i))
+        .to({}, { duration: 2.7 });
+    });
+    tour.to(cam, { x: FULL[0], y: FULL[1], w: FULL[2], duration: 1.3, ease: "power2.inOut", onUpdate: apply, onStart: () => { unfocus(); zoomed(false); } })
+      .to({}, { duration: 2.4 });
+
+    // start once the ship has finished drawing itself; only run while it is on screen
+    let ready = false, onScreen = true, steering = false;
+    const run = () => { if (ready && onScreen && !steering) tour.play(); else tour.pause(); };
+    setTimeout(() => { ready = true; run(); }, 4800);
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }, { threshold: .35 }).observe(svg);
+
+    // pointing at a key row steers the camera there
+    let back;
+    $("#cover-key").addEventListener("mouseover", e => {
+      const li = e.target.closest("li[data-n]"); if (!li || !ready) return;
+      clearTimeout(back); steering = true; run();
+      const i = +li.dataset.n - 1, [, , , , tx, ty] = COVER_KEY[i];
+      zoomed(true);
+      gsap.to(cam, { ...frame(tx, ty), duration: .8, ease: "power2.inOut", onUpdate: apply, overwrite: true });
+      focus(i);
+    });
+    $("#cover-key").addEventListener("mouseleave", () => {
+      back = setTimeout(() => {
+        gsap.to(cam, { x: FULL[0], y: FULL[1], w: FULL[2], duration: 1, ease: "power2.inOut", onUpdate: apply, overwrite: true, onStart: () => { unfocus(); zoomed(false); },
+          onComplete: () => { steering = false; tour.restart(true); run(); } });
+      }, 900);
+    });
+  })();
+
+  // in the flip-book a spread's drawings develop, and its notes and stamps
+  // arrive, the first time it is opened
+  window.ANIM = { arrive: book => {
+    const tl = gsap.timeline();
+    book.querySelectorAll("svg.ill").forEach((svg, i) => tl.add(develop(svg), i * .35));
+    tl.add(dress(book), .2);
+    const st = book.querySelectorAll(".stamp svg");
+    if (st.length) tl.fromTo(st, { scale: 1.35, rotate: -4, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .3, ease: "power4.in", stagger: .07, transformOrigin: "50% 50%" }, .3);
+    return tl;
+  } };
+
+  const books = [...document.querySelectorAll("main .book")];
+  if (!FLIP) {
+  // the cover develops on arrival without a turn; it is the first page anyway
+  books[0].querySelectorAll("svg.ill").forEach(develop);
+  const bio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    bio.unobserve(e.target);
+    if (e.boundingClientRect.top < innerHeight * .2) return; // already passed when the page opened
+    play(e.target);
+  }), { rootMargin: "0px 0px -42% 0px" });
+  books.slice(1).forEach(b => bio.observe(b));
+  }
+}
+
+/* ---------- the flip-book ----------
+   One spread fills the screen. Moving on turns the right-hand leaf over the
+   spine to the left; going back turns the left-hand leaf to the right. The
+   leaf carries a copy of the page it leaves on its front and the page it
+   reveals on its back. A spread you have not opened yet draws itself after
+   the turn, and the book waits for it before the next turn. */
+if (FLIP) {
+  const books = [...document.querySelectorAll("main .book")];
+  const caps = books.map(b => { const p = b.previousElementSibling; return p && p.classList.contains("cap") ? p.textContent.trim() : "Cover"; });
+  const bar = document.createElement("nav");
+  bar.className = "flipbar"; bar.setAttribute("aria-label", "Turn the pages");
+  bar.innerHTML = `<button class="fb" data-step="-1" aria-label="Previous spread">‹</button><div class="fmid"><span class="fcap mono"></span><span class="dots">${books.map((b, i) => `<button data-i="${i}" aria-label="${esc(caps[i])}"></button>`).join("")}</span></div><button class="fb" data-step="1" aria-label="Next spread">›</button>`;
+  document.body.appendChild(bar);
+  const fcap = bar.querySelector(".fcap"), dots = [...bar.querySelectorAll(".dots button")], [prevB, nextB] = bar.querySelectorAll(".fb");
+  let cur = 0, busy = false, lastTurn = 0;
+  const seen = new Set();
+
+  const show = i => {
+    books.forEach((b, k) => { b.classList.toggle("current", k === i); b.toggleAttribute("inert", k !== i); });
+    cur = i;
+    fcap.textContent = `${caps[i]} · ${i + 1} of ${books.length}`;
+    dots.forEach((d, k) => d.toggleAttribute("aria-current", k === i));
+    prevB.disabled = i === 0; nextB.disabled = i === books.length - 1;
+  };
+  const arrive = i => {
+    if (seen.has(i) || !window.ANIM) { seen.add(i); return Promise.resolve(); }
+    seen.add(i);
+    const tl = window.ANIM.arrive(books[i]);
+    return new Promise(res => setTimeout(res, Math.min(tl.duration(), 4.2) * 1000));
+  };
+  const face = (page, scroll, back, w, h) => {
+    const f = document.createElement("div");
+    f.className = "fface" + (back ? " back" : "");
+    const c = page.cloneNode(true);
+    c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+    c.style.cssText = `width:${w}px;min-height:${h}px;transform:translateY(${-scroll}px)`;
+    f.append(c, Object.assign(document.createElement("i"), { className: "fshade" }));
+    return f;
+  };
+  const turnTo = (from, to) => {
+    if (reduce || !window.gsap) return Promise.resolve();
+    const A = books[from], B = books[to], fwd = to > from;
+    B.classList.add("under"); B.scrollTop = 0;
+    const r = A.getBoundingClientRect(), half = r.width / 2, h = A.clientHeight;
+    const leaf = document.createElement("div");
+    leaf.className = "fleaf";
+    leaf.style.cssText = `left:${r.left + (fwd ? half : 0)}px;top:${r.top}px;width:${half}px;height:${h}px;transform-origin:${fwd ? "0% 50%" : "100% 50%"}`;
+    leaf.append(face(A.querySelector(fwd ? ".page.r" : ".page.l"), A.scrollTop, false, half, h), face(B.querySelector(fwd ? ".page.l" : ".page.r"), 0, true, half, h));
+    document.body.appendChild(leaf);
+    A.style.clipPath = fwd ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)";
+    return new Promise(res => gsap.timeline({ onComplete: () => { leaf.remove(); A.style.clipPath = ""; B.classList.remove("under"); res(); } })
+      .fromTo(leaf, { rotateY: 0, transformPerspective: 2600 }, { rotateY: fwd ? -180 : 180, duration: 1.1, ease: "power2.inOut" })
+      .fromTo(leaf.querySelectorAll(".fshade"), { opacity: 0 }, { opacity: .42, duration: .55, ease: "sine.in", yoyo: true, repeat: 1 }, 0));
+  };
+  const go = async i => {
+    if (busy || i === cur || i < 0 || i >= books.length) return;
+    busy = true; bar.classList.add("busy");
+    await turnTo(cur, i);
+    show(i);
+    await arrive(i);
+    busy = false; bar.classList.remove("busy"); lastTurn = performance.now();
+  };
+
+  // wheel and trackpad: scroll down a long spread first, then turn; a sideways swipe turns at once
+  let acc = 0, accT;
+  addEventListener("wheel", e => {
+    e.preventDefault();
+    if (busy || performance.now() - lastTurn < 450) return;
+    const b = books[cur];
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (Math.abs(e.deltaX) > 14) go(cur + (e.deltaX > 0 ? 1 : -1)); return; }
+    const atEnd = b.scrollTop + b.clientHeight >= b.scrollHeight - 2, atTop = b.scrollTop <= 0;
+    if ((e.deltaY > 0 && atEnd) || (e.deltaY < 0 && atTop)) {
+      acc += e.deltaY; clearTimeout(accT); accT = setTimeout(() => acc = 0, 260);
+      if (Math.abs(acc) > 80) { go(cur + (acc > 0 ? 1 : -1)); acc = 0; }
+    } else b.scrollTop += e.deltaY;
+  }, { passive: false });
+  addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea")) return;
+    const b = books[cur], atEnd = b.scrollTop + b.clientHeight >= b.scrollHeight - 2;
+    const k = e.key;
+    if (k === "ArrowRight") go(cur + 1);
+    else if (k === "ArrowLeft") go(cur - 1);
+    else if (k === "PageDown" || k === " " || k === "ArrowDown") { if (atEnd) go(cur + 1); else b.scrollBy({ top: k === "ArrowDown" ? 80 : b.clientHeight * .85, behavior: "smooth" }); }
+    else if (k === "PageUp" || k === "ArrowUp") { if (b.scrollTop <= 0) go(cur - 1); else b.scrollBy({ top: k === "ArrowUp" ? -80 : -b.clientHeight * .85, behavior: "smooth" }); }
+    else if (k === "Home") go(0);
+    else if (k === "End") go(books.length - 1);
+    else return;
+    e.preventDefault();
+  });
+  let tx = 0, ty = 0;
+  addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+  bar.addEventListener("click", e => { const t = e.target.closest("button"); if (!t) return; if (t.dataset.step) go(cur + +t.dataset.step); else go(+t.dataset.i); });
+  // links to a spread (contents, header) turn to it instead of jumping
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const i = books.findIndex(b => "#" + b.id === a.getAttribute("href"));
+    if (i >= 0) { e.preventDefault(); go(i); }
+  });
+
+  const start = Math.max(0, books.findIndex(b => "#" + b.id === location.hash));
+  show(start);
+  arrive(start);
+}
+</script>
+</body>
 </html>
