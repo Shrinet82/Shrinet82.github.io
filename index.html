@@ -912,6 +912,8 @@ function afterShip(stages) {
     `<g class="bx" transform="translate(540 350)"><g class="sw">${podRaw(C.sapSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g>` +
     // house fronts over the belt: a container goes in at the door and out the far side
     stages.map((_, i) => { const x = 26 + i * 94; return `<g class="front"><path d="M${x} 330 V268 H${x + 58} V330 Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/><rect class="win" x="${x + 8}" y="280" width="18" height="14" fill="${C.moon}" stroke="${C.ink}"/><path d="M${x + 34} 330 V292 H${x + 50} V330" fill="${C.paper2}" stroke="${C.ink}" stroke-width="1.1"/></g>`; }).join("") +
+    // the crane mast stands in front of the cargo it swings
+    `<path d="M496 344 L500 238 M508 344 L506 238" stroke="${C.ink}" stroke-width="1.5" fill="none"/><path d="M497 330 L507 316 L498 302 L507 288 L499 274 L507 260 L500 246" stroke="${C.ink}" stroke-width=".8" fill="none"/>` +
     `<g class="rat" opacity="0">${ratRaw}</g>` +
     hand(22, 182, "every container passes all five gates", { size: 18, cls: "pcap" }));
   return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
