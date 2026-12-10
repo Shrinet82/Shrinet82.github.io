@@ -7,7 +7,7 @@ export const profile = {
   name: 'Shashwat Pratap Singh',
   short: 'Shashwat',
   role: 'DevOps & Platform Engineer',
-  location: 'Gorakhpur, India',
+  location: 'Kalpa, India',
   email: 'shashwat.pratap94550@gmail.com',
   github: GH,
   linkedin: 'https://www.linkedin.com/in/shashwat-pratap-singh-a2b984230',
