@@ -352,13 +352,15 @@ svg.ill{display:block;width:100%;height:auto;overflow:visible}
 body.flip{height:100vh;overflow:hidden}
 body.flip .cap,body.flip .end{display:none}
 body.flip main{position:fixed;left:0;right:0;top:calc(68px + env(safe-area-inset-top, 0px));bottom:62px;padding:0}
-body.flip .book{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;width:min(1360px,calc(100vw - 2 * clamp(16px,3vw,40px)));display:none;
-  grid-auto-rows:auto;align-content:start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;border-radius:10px}
+body.flip .book{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;width:calc(100vw - 2 * clamp(16px,2.4vw,40px));max-width:1880px;display:none;overflow:hidden;border-radius:10px}
+body.flip.measuring .book{display:flex !important;visibility:hidden}
 body.flip .book.current{display:flex;z-index:2}
 body.flip .book.under{display:flex;z-index:1}
 body.flip .book::after{display:none}
-body.flip .book{flex-wrap:wrap;align-content:flex-start;align-items:stretch}
-body.flip .book > .page{flex:0 0 50%;min-width:0;min-height:calc(100vh - 130px - env(safe-area-inset-top, 0px))}
+body.flip .book{flex-wrap:nowrap;align-items:stretch}
+body.flip .book > .page{flex:1 1 50%;min-width:0;min-height:0;height:100%}
+body.flip .page .draw svg.ill{max-height:max(240px,calc(100vh - 480px))}
+body.flip .page .cont-head{margin-bottom:14px}
 body.flip .ribbon{height:100%}
 .fleaf{position:fixed;z-index:30;pointer-events:none;transform-style:preserve-3d}
 .fface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
@@ -1348,7 +1350,7 @@ $("#copy").addEventListener("click", e => {
 // Desktop reads as a flip-book: one spread at a time, turned sideways like a
 // real book. Phones keep the single-page scroll with its page peel.
 const FLIP = matchMedia("(min-width: 861px)").matches;
-if (FLIP) document.body.classList.add("flip");
+if (FLIP) document.body.classList.add("flip", "measuring");
 
 if (!reduce && window.gsap) {
   const develop = svg => {
@@ -1863,9 +1865,60 @@ if (!reduce && window.gsap) {
    leaf carries a copy of the page it leaves on its front and the page it
    reveals on its back. A spread you have not opened yet draws itself after
    the turn, and the book waits for it before the next turn. */
-if (FLIP) {
+/* Every spread fits the screen; nothing scrolls down. Each page keeps the
+   blocks that fit, and the rest flow on to new spreads that follow it, the
+   left page's leftovers first, then the right's. A block too tall for a page
+   on its own is shrunk to fit. Page numbers and the contents follow. */
+const paginate = () => {
+  const blocks = pg => [...pg.children].filter(c => !c.classList.contains("folio"));
+  const over = pg => pg.scrollHeight > pg.clientHeight + 1;
+  const fill = (pg, list) => {
+    const folio = pg.querySelector(".folio");
+    let i = 0;
+    for (; i < list.length; i++) {
+      pg.insertBefore(list[i], folio);
+      if (!over(pg)) continue;
+      if (blocks(pg).length > 1 + pg.querySelectorAll(":scope > .cont-head").length) { list[i].remove(); break; }
+      const el = list[i], h = el.offsetHeight;
+      el.style.zoom = Math.max(.4, (h - (pg.scrollHeight - pg.clientHeight) - 4) / h);
+      i++; break;
+    }
+    return list.slice(i);
+  };
+  [...document.querySelectorAll("main .book")].forEach(book => {
+    const L = book.querySelector(".page.l"), R = book.querySelector(".page.r");
+    const name = (L.querySelector(".plate-head span") || {}).textContent || book.getAttribute("aria-label") || "";
+    const lb = blocks(L), rb = blocks(R);
+    [...lb, ...rb].forEach(b => b.remove());
+    let rest = [...fill(L, lb), ...fill(R, rb)], last = book;
+    while (rest.length) {
+      const nb = document.createElement("section");
+      nb.className = "book"; nb.dataset.cont = "1"; nb.setAttribute("aria-label", `${name}, continued`);
+      nb.innerHTML = ["l", "r"].map(k => `<div class="page ${k}"><div class="plate-head mono cont-head"><span>${esc(name)} · continued</span></div><span class="folio"></span></div>`).join("");
+      last.after(nb); last = nb;
+      const [nl, nr] = nb.querySelectorAll(".page");
+      rest = fill(nl, rest);
+      if (rest.length) rest = fill(nr, rest);
+    }
+  });
+  const all = [...document.querySelectorAll("main .book")];
+  all.forEach((b, i) => b.querySelectorAll(".page > .folio").forEach((f, k) => f.textContent = i * 2 + k + 1));
+  document.querySelectorAll("#contents a").forEach(a => {
+    const i = all.findIndex(b => "#" + b.id === a.getAttribute("href"));
+    if (i >= 0) a.lastElementChild.textContent = `p. ${i * 2 + 1}`;
+  });
+};
+
+if (FLIP) (async () => {
+  try { await document.fonts.ready; } catch (err) { /* lay out with what we have */ }
+  paginate();
+  document.body.classList.remove("measuring");
+  // a new window height means new page breaks
+  const h0 = innerHeight;
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerHeight - h0) > 80 || innerWidth < 861) location.reload(); }, 500); });
   const books = [...document.querySelectorAll("main .book")];
-  const caps = books.map(b => { const p = b.previousElementSibling; return p && p.classList.contains("cap") ? p.textContent.trim() : "Cover"; });
+  const caps = [];
+  books.forEach((b, i) => { const p = b.previousElementSibling; caps[i] = p && p.classList.contains("cap") ? p.textContent.trim() : b.dataset.cont ? caps[i - 1] : "Cover"; });
   const bar = document.createElement("nav");
   bar.className = "flipbar"; bar.setAttribute("aria-label", "Turn the pages");
   bar.innerHTML = `<button class="fb" data-step="-1" aria-label="Previous spread">‹</button><div class="fmid"><span class="fcap mono"></span><span class="dots">${books.map((b, i) => `<button data-i="${i}" aria-label="${esc(caps[i])}"></button>`).join("")}</span></div><button class="fb" data-step="1" aria-label="Next spread">›</button>`;
@@ -1960,7 +2013,7 @@ if (FLIP) {
   const start = Math.max(0, books.findIndex(b => "#" + b.id === location.hash));
   show(start);
   arrive(start);
-}
+})();
 </script>
 </body>
 </html>
