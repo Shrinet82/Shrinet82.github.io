@@ -1872,33 +1872,63 @@ if (!reduce && window.gsap) {
 const paginate = () => {
   const blocks = pg => [...pg.children].filter(c => !c.classList.contains("folio"));
   const over = pg => pg.scrollHeight > pg.clientHeight + 1;
+  // grids of cards may break between cards; everything else moves whole
+  const SPLIT = ".study-grid, .stamps, .portlist";
+  const own = pg => blocks(pg).filter(c => !c.classList.contains("cont-head"));
+  const zoomFit = (pg, el) => { const h = el.offsetHeight; el.style.zoom = Math.max(.4, (h - (pg.scrollHeight - pg.clientHeight) - 4) / h); };
   const fill = (pg, list) => {
     const folio = pg.querySelector(".folio");
-    let i = 0;
-    for (; i < list.length; i++) {
-      pg.insertBefore(list[i], folio);
+    for (let i = 0; i < list.length; i++) {
+      const el = list[i];
+      pg.insertBefore(el, folio);
       if (!over(pg)) continue;
-      if (blocks(pg).length > 1 + pg.querySelectorAll(":scope > .cont-head").length) { list[i].remove(); break; }
-      const el = list[i], h = el.offsetHeight;
-      el.style.zoom = Math.max(.4, (h - (pg.scrollHeight - pg.clientHeight) - 4) / h);
-      i++; break;
+      const alone = own(pg).length === 1;
+      if (el.matches(SPLIT) && el.children.length > 1) {
+        const tail = el.cloneNode(false); tail.removeAttribute("id");
+        while (over(pg) && el.children.length > 1) tail.prepend(el.lastElementChild);
+        if (!over(pg) || alone) {
+          if (over(pg)) zoomFit(pg, el);
+          if (tail.children.length) list.splice(i + 1, 0, tail);
+          return list.slice(i + 1);
+        }
+        while (tail.children.length) el.append(tail.firstElementChild);
+      }
+      if (!alone) { el.remove(); return list.slice(i); }
+      zoomFit(pg, el);
+      return list.slice(i + 1);
     }
-    return list.slice(i);
+    return [];
+  };
+  // a small remainder is set a little smaller on this page rather than
+  // turning over to a nearly empty spread
+  const squeeze = (pg, rest) => {
+    if (!rest.length) return rest;
+    const folio = pg.querySelector(".folio");
+    rest.forEach(el => pg.insertBefore(el, folio));
+    const els = own(pg).filter(c => !c.classList.contains("plate-head"));
+    els.forEach(el => el.dataset.z = el.style.zoom || 1);
+    for (const k of [.94, .88, .82]) {
+      els.forEach(el => el.style.zoom = el.dataset.z * k);
+      if (!over(pg)) return [];
+    }
+    els.forEach(el => el.style.zoom = el.dataset.z == 1 ? "" : el.dataset.z);
+    rest.forEach(el => el.remove());
+    return rest;
   };
   [...document.querySelectorAll("main .book")].forEach(book => {
     const L = book.querySelector(".page.l"), R = book.querySelector(".page.r");
     const name = (L.querySelector(".plate-head span") || {}).textContent || book.getAttribute("aria-label") || "";
     const lb = blocks(L), rb = blocks(R);
     [...lb, ...rb].forEach(b => b.remove());
-    let rest = [...fill(L, lb), ...fill(R, rb)], last = book;
+    let rest = [...squeeze(L, fill(L, lb)), ...squeeze(R, fill(R, rb))], last = book;
     while (rest.length) {
       const nb = document.createElement("section");
       nb.className = "book"; nb.dataset.cont = "1"; nb.setAttribute("aria-label", `${name}, continued`);
       nb.innerHTML = ["l", "r"].map(k => `<div class="page ${k}"><div class="plate-head mono cont-head"><span>${esc(name)} · continued</span></div><span class="folio"></span></div>`).join("");
       last.after(nb); last = nb;
       const [nl, nr] = nb.querySelectorAll(".page");
-      rest = fill(nl, rest);
-      if (rest.length) rest = fill(nr, rest);
+      rest = squeeze(nl, fill(nl, rest));
+      if (rest.length) rest = squeeze(nr, fill(nr, rest));
     }
   });
   const all = [...document.querySelectorAll("main .book")];
