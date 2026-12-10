@@ -807,7 +807,7 @@ function afterProvision() {
   s.act("golden", STATION_AT.map(([x, y], i) => `<circle class="st" cx="${x}" cy="${y}" r="6" fill="${C.sapWash}" stroke="${C.ink}" stroke-width="1.2"/>${hand(x + 4, y + 22, STATIONS_P[i], { size: 15, weight: 700, rot: 16.4, cls: "stl", fill: C.ink })}`).join("") +
     `<circle class="tok" cx="${STATION_AT[0][0]}" cy="${STATION_AT[0][1]}" r="7" fill="${C.moon}" stroke="${C.ochre}" stroke-width="2" opacity="0"/>` +
     [0, 1, 2].map(i => `<circle class="splash" cx="440" cy="404" r="${10 + i * 8}" fill="none" stroke="${C.paper}" stroke-width="2" opacity="0"/>`).join("") +
-    hand(40, 72, "the golden path: one form to the catalog", { size: 19, weight: 700, fill: C.ochre, cls: "cap" }));
+    hand(40, 72, "the golden path: one form to the catalog", { size: 19, weight: 700, fill: C.ochre, cls: "pcap" }));
   return s.svg("0 0 600 480", "After: a new ship slides down a slipway painted gold, the golden path, from a shipyard gantry into calm water.");
 }
 
@@ -883,7 +883,7 @@ function afterShip(stages) {
   s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>`).join("") +
     `<path class="scan" d="M228 300 L268 300 L292 330 L204 330 Z" fill="${C.ochreWash}" opacity="0"/>` +
     `<g class="bx" transform="translate(540 350)">${podRaw(C.sapSoft)}</g><g class="bx" opacity="0">${podRaw(C.ochreSoft)}</g><g class="bx" opacity="0">${podRaw(C.ultraSoft)}</g>` +
-    hand(22, 186, "every container passes all five gates", { size: 17, cls: "cap" }));
+    hand(22, 186, "every container passes all five gates", { size: 17, cls: "pcap" }));
   s.label(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
   return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
 }
@@ -928,7 +928,7 @@ function afterGovern() {
   });
   s.act("sweep", `<path class="beam" d="M508 176 L40 300 L40 420 Z" fill="${C.moon}" opacity="0"/><circle class="flare" cx="520" cy="196" r="24" fill="${C.moon}" opacity="0"/>` +
     SWEEP_AT.map(([x, y, r]) => `<circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g transform="translate(${x} ${y}) rotate(${r})"><g class="bi">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g>`).join("") +
-    `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 292, "", { size: 16, fill: C.paper, cls: "cap" })));
+    `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 292, "", { size: 16, fill: C.paper, cls: "pcap" })));
   waves(s, [380, 410, 448, 470], 0, 600, 2.4, C.ultraSoft);
   s.label(halo(hand(40, 236, "1. detect", { size: 18, fill: C.moon, weight: 700, cls: "step1" })) + halo(hand(40, 258, "CloudTrail → EventBridge → λ", { size: 15, fill: C.paper })));
   s.label(halo(hand(150, 320, "2. mark: no owner tag", { size: 17, fill: C.moon, weight: 700, cls: "step2" })));
@@ -1396,7 +1396,7 @@ if (!reduce && window.gsap) {
   const ACTS = {
     golden: (svg, g) => {
       const ship = svg.querySelector('.G[data-life="launch"]'), pod = svg.querySelector(".drop-pod");
-      const lamps = [...g.querySelectorAll(".st")], labels = [...g.querySelectorAll(".stl")], tok = g.querySelector(".tok"), cap = g.querySelector(".cap"), splash = g.querySelectorAll(".splash");
+      const lamps = [...g.querySelectorAll(".st")], labels = [...g.querySelectorAll(".stl")], tok = g.querySelector(".tok"), cap = g.querySelector(".pcap"), splash = g.querySelectorAll(".splash");
       const say = t => () => cap.textContent = t;
       const tl = gsap.timeline({ repeat: -1, paused: true });
       tl.set(ship, { x: 0, y: 0, opacity: 1 }).set(pod, { y: -320, opacity: 0 }).set(tok, { opacity: 0, x: 0, y: 0 }).set(splash, { opacity: 0 })
@@ -1418,7 +1418,7 @@ if (!reduce && window.gsap) {
     },
     gates: (svg, g) => {
       const q = s => [...g.querySelectorAll(s)];
-      const [A, B, D] = q(".bx"), lamps = q(".lamp"), scan = g.querySelector(".scan"), cap = g.querySelector(".cap");
+      const [A, B, D] = q(".bx"), lamps = q(".lamp"), scan = g.querySelector(".scan"), cap = g.querySelector(".pcap");
       const say = (t, col = C.graphite) => () => { cap.textContent = t; cap.setAttribute("fill", col); };
       const tl = gsap.timeline({ repeat: -1, paused: true });
       tl.set([A, B, D], { x: -60, y: 305, scale: 1, rotation: 0, opacity: 1 }).set(lamps, { opacity: 0 }).set(scan, { opacity: 0 })
@@ -1450,7 +1450,7 @@ if (!reduce && window.gsap) {
     sweep: (svg, g) => {
       const q = s => [...g.querySelectorAll(s)];
       const bins = q(".bi"), tags = q(".tg"), rings = q(".ring"), sig = g.querySelector(".sig"), flare = g.querySelector(".flare"), beam = g.querySelector(".beam");
-      const sweeper = svg.querySelector('.G[data-life="sweeper"]'), steps = [1, 2, 3].map(n => svg.querySelector(`.step${n}`)), cap = g.querySelector(".cap");
+      const sweeper = svg.querySelector('.G[data-life="sweeper"]'), steps = [1, 2, 3].map(n => svg.querySelector(`.step${n}`)), cap = g.querySelector(".pcap");
       const say = t => () => cap.textContent = t;
       const tl = gsap.timeline({ repeat: -1, paused: true });
       tl.set(bins, { y: -50, opacity: 0, scale: 1 }).set(tags, { opacity: 0 }).set(rings, { opacity: 0, strokeDashoffset: 1 }).set([sig, flare, beam], { opacity: 0 })
