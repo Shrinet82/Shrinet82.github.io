@@ -756,6 +756,8 @@ function coverShip() {
 }
 
 /* ---------- plate I, provision ---------- */
+// the 45-minute shading on the clock face, from twelve round to m minutes
+const clockSector = m => { const a = m / 60 * 2 * Math.PI; return m <= 0 ? "M108 96" : `M108 96 L108 66 A30 30 0 ${m > 30 ? 1 : 0} 1 ${r1(108 + Math.sin(a) * 30)} ${r1(96 - Math.cos(a) * 30)} Z`; };
 function beforeProvision() {
   const s = Scene();
   s.bgRaw(`<ellipse cx="300" cy="140" rx="330" ry="140" fill="${C.ultraSoft}" opacity=".7"/>`);
@@ -763,14 +765,13 @@ function beforeProvision() {
   s.bgRaw(`<ellipse cx="300" cy="430" rx="360" ry="110" fill="url(#gSea)" opacity=".6"/>`);
   s.shape(circ(108, 96, 40), { fill: C.moon, op: .95, w: 1.6 });
   s.shape("M100 54 h16 v-8 h-16 Z", { fill: C.ochreWash, w: 1.2 });
-  s.detail(`<g stroke="${C.ink}" stroke-linecap="round"><path d="M108 96 L78 96 A30 30 0 1 1 108 66 Z" fill="${C.vermWash}" opacity=".28" stroke="none"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${r1(108 + Math.cos(a) * 32)}" y1="${r1(96 + Math.sin(a) * 32)}" x2="${r1(108 + Math.cos(a) * 36)}" y2="${r1(96 + Math.sin(a) * 36)}" stroke-width="1"/>`; }).join("")}<line x1="108" y1="96" x2="112" y2="78" stroke-width="2.4"/><circle cx="108" cy="96" r="2.6" fill="${C.ink}"/></g>`);
-  s.group("spin", "108 96", () => s.live(`<line x1="108" y1="96" x2="80" y2="96" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/>`));
+  s.detail(`<g stroke="${C.ink}" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${r1(108 + Math.cos(a) * 32)}" y1="${r1(96 + Math.sin(a) * 32)}" x2="${r1(108 + Math.cos(a) * 36)}" y2="${r1(96 + Math.sin(a) * 36)}" stroke-width="1"/>`; }).join("")}<line x1="108" y1="96" x2="112" y2="78" stroke-width="2.4"/></g>`);
+  s.act("clock", `<path class="sweep" d="${clockSector(45)}" fill="${C.vermWash}" opacity=".38"/><line class="mh" x1="108" y1="96" x2="78" y2="96" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/><circle cx="108" cy="96" r="2.6" fill="${C.ink}"/>`);
   s.shape("M300 92 q-6 -26 22 -28 q10 -24 40 -14 q18 -18 44 -2 q30 -4 30 24 q22 8 6 26 Z", { fill: C.ultraWash, op: .6, w: 1.3 });
-  s.detail(`<g stroke="${C.ultra}" stroke-width=".9" opacity=".7">${Array.from({ length: 14 }, (_, i) => `<line x1="${306 + i * 9}" y1="${108 + (i % 3) * 6}" x2="${298 + i * 9}" y2="${132 + (i % 3) * 6}"/>`).join("")}</g>`);
+  s.act("drizzle", `<g stroke="${C.ultra}" stroke-width=".9">${Array.from({ length: 14 }, (_, i) => `<line class="dz" x1="${306 + i * 9}" y1="${108 + (i % 3) * 6}" x2="${300 + i * 9}" y2="${126 + (i % 3) * 6}" opacity=".7"/>`).join("")}</g>`);
   const q = [[312, 368, 1, -5, 485], [246, 352, .9, 6, 484], [190, 340, .82, -4, 483], [142, 330, .74, 24, 482, 7], [100, 322, .66, -6, 481], [64, 315, .58, 5, 480]];
   s.line(q.map(([x, y], i) => `${i ? "L" : "M"}${x + 20} ${y + 6}`).join(" ") + " L 392 360", .9, C.graphite);
   q.forEach(([x, y, k, rot, n, sink]) => s.group("bob", `${x} ${y + 10}`, () => paperBoat(s, x, y, k, rot, n, sink || 0)));
-  [[490, 248, 16], [462, 224, 21], [428, 202, 25]].forEach(([x, y, r]) => s.shape(circ(x, y, r), { fill: C.graphite, op: .14, ink: false }));
   s.group("rock", "486 380", () => { tug(s, 486, 352, 1, false); s.live(puffs(516, 282)); });
   s.fg(`<ellipse cx="300" cy="392" rx="300" ry="14" fill="${C.ultraWash}" opacity=".55"/>`);
   s.group("drift", "300 420", () => waves(s, [380, 416, 458], 10, 590, 3));
@@ -781,22 +782,23 @@ function beforeProvision() {
   return s.svg("0 0 600 480", "Before: a tired tug tows a queue of tickets folded into paper boats under a rain cloud, while the sun, a pocket watch, sits at forty-five minutes.");
 }
 const STATIONS_P = ["oidc", "plan", "infracost", "apply", "catalog"];
-const STATION_AT = [.14, .32, .5, .68, .86].map(t => [r1(20 + 394 * t + 2), r1(290 + 116 * t + 10)]);
+const BUNT = [[282, 128], [400, 160], [560, 300]];
+const bunt = t => [0, 1].map(k => r1((1 - t) * (1 - t) * BUNT[0][k] + 2 * (1 - t) * t * BUNT[1][k] + t * t * BUNT[2][k]));
+const PENNANT_T = [.14, .31, .48, .65, .82];
+const pennant = (x, y) => `M${r1(x - 7)} ${r1(y - 1)} L${r1(x + 7)} ${r1(y + 1)} L${r1(x)} ${r1(y + 15)} Z`;
 const STATION_SAY = ["oidc: GitHub Actions signs in, no stored keys", "plan: Terraform shows exactly what changes", "infracost: $0.023 per GB-month, before it exists", "apply: an encrypted bucket in prod, tagged", "catalog: it lands in Backstage by itself"];
 function afterProvision() {
   const s = Scene();
   s.bgRaw(`<ellipse cx="320" cy="140" rx="330" ry="140" fill="${C.ochreSoft}" opacity=".7"/>`);
   s.bg(500, 90, 90, 70, C.moon, .6);
   s.bgRaw(`<ellipse cx="450" cy="440" rx="280" ry="80" fill="url(#gSea)" opacity=".58"/>`);
-  s.shape(circ(512, 86, 28), { fill: C.moon, op: .95, w: 1.3 });
+  s.shape(circ(512, 86, 28), { fill: C.ochreWash, op: .7, w: 1.3 });
   s.shape("M48 118 H282 V134 H48 Z", { fill: C.ochreWash, op: .9, w: 1.7 });
   [70, 254].forEach(x => {
     s.line(`M${x - 8} 134 L${x - 12} 300 M${x + 8} 134 L${x + 12} 300`, 1.6);
     let z = `M${x - 9} 140`; for (let y = 150, k = 0; y < 296; y += 14, k++) z += ` L${k % 2 ? x - 11 : x + 11} ${y}`;
     s.line(z, .8);
   });
-  s.shape("M150 134 V146 H178 V134 Z", { fill: C.paper, w: 1.2 });
-  s.line("M164 146 V196 M156 202 L164 196 L172 202", 1);
   s.shape("M20 290 L58 282 L452 392 L414 406 Z", { fill: C.paper2, op: .9, w: 1.7 });
   s.detail(`<path d="M20 290 L58 282 L452 392 L414 406 Z" fill="url(#hatchL)"/>`);
   s.shape("M33 288 L47 285 L438 396 L424 400 Z", { fill: C.ochreWash, op: .9, w: .9 });
@@ -810,15 +812,18 @@ function afterProvision() {
   s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${[[408, 392, 3.4], [398, 384, 2.6], [420, 386, 2.4], [430, 394, 3], [392, 396, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`);
   s.group("drift", "460 440", () => waves(s, [412, 446], 330, 600, 2.4));
   s.group("drift", "460 440", () => waves(s, [428, 466], 330, 600, 2.4), ' data-dir="-1"');
-  s.line("M282 128 Q 380 170 470 290", .8, C.graphite);
-  s.detail([0, 1, 2, 3, 4, 5].map(i => { const t = (i + .6) / 7, x = (1 - t) * (1 - t) * 282 + 2 * (1 - t) * t * 380 + t * t * 470, y = (1 - t) * (1 - t) * 128 + 2 * (1 - t) * t * 170 + t * t * 290; return `<path d="M${r1(x - 6)} ${r1(y)} L${r1(x + 6)} ${r1(y + 2)} L${r1(x)} ${r1(y + 13)} Z" fill="${[C.verm, C.ochreWash, C.ultraWash, C.sapWash][i % 4]}" stroke="${C.ink}" stroke-width=".7"/>`; }).join(""));
-  s.label(hand(330, 236, "orders-archive", { size: 18 }) + hand(330, 256, "encrypted · tagged", { size: 16 }) + arrow("M352 264 C 352 290, 340 304, 326 318", "M323 309 L325 319 L333 312"));
-  // five stations under the slipway: the pipeline the request rides down
-  s.act("golden", STATION_AT.map(([x, y], i) => `<circle class="st" cx="${x}" cy="${y}" r="6" fill="${C.sapWash}" stroke="${C.ink}" stroke-width="1.2"/>${hand(x + 4, y + 22, STATIONS_P[i], { size: 15, weight: 700, rot: 16.4, cls: "stl", fill: C.ink })}`).join("") +
+  // the bunting is the pipeline: five pennants from the gantry to a marker pole
+  s.line(`M${BUNT[0].join(" ")} Q ${BUNT[1].join(" ")} ${BUNT[2].join(" ")}`, .8, C.graphite);
+  s.line("M560 296 V384", 1.6);
+  s.shape(circ(560, 293, 3.5), { fill: C.verm, w: 1 });
+  s.shape("M551 382 h18 v7 h-18 Z", { fill: C.vermWash, op: .9, w: 1.1 });
+  s.detail(PENNANT_T.map(t => { const [x, y] = bunt(t); return `<path d="${pennant(x, y)}" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>`; }).join(""));
+  s.label(PENNANT_T.map((t, i) => { const [x, y] = bunt(t); return hand(x - 8, y + 19, STATIONS_P[i], { size: 14, weight: 700, anchor: "end", fill: C.ink, cls: "penl" }); }).join(""));
+  s.act("golden", PENNANT_T.map(t => { const [x, y] = bunt(t); return `<path class="pen" d="${pennant(x, y)}" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>`; }).join("") +
     `<path class="wake" d="M372 420 q12 -4 24 0 t24 0 t24 0 M386 432 q12 -4 24 0 t24 0 t24 0" fill="none" stroke="${C.paper}" stroke-width="1.6" stroke-linecap="round" opacity="0"/>` +
     sprayRaw("splash", 452, 404, 14).replace(/splash-drop/g, "drop") + trailRaw(3, C.moon) +
-    `<circle class="tok" r="7" fill="${C.moon}" stroke="${C.ochre}" stroke-width="2" opacity="0"/>` +
-    `<line class="cab" x1="0" y1="134" x2="0" y2="134" stroke="${C.ink}" stroke-width="1.2" opacity="0"/><rect class="trolley" x="-10" y="128" width="20" height="10" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2" opacity="0"/>` +
+    `<circle class="tok" r="6" fill="${C.moon}" stroke="${C.ochre}" stroke-width="2" opacity="0"/>` +
+    `<line class="cab" x1="273" y1="138" x2="273" y2="138" stroke="${C.ink}" stroke-width="1.2" opacity="0"/><g class="trolley" transform="translate(273 0)"><rect x="-10" y="128" width="20" height="10" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/><path d="M-4 138 V143 M4 138 V143" stroke="${C.ink}" stroke-width="1"/></g>` +
     hand(40, 72, "the golden path: one form to the catalog", { size: 19, weight: 700, fill: C.ochre, cls: "pcap" }));
   return s.svg("0 0 600 480", "After: a new ship slides down a slipway painted gold, the golden path, from a shipyard gantry into calm water.");
 }
@@ -886,12 +891,15 @@ function afterShip(stages) {
   s.shape("M228 300 L268 300 L292 330 L204 330 Z", { fill: C.moon, op: .45, ink: false, pencil: false });
   s.detail(`<g stroke="${C.ochre}" stroke-width=".8" stroke-dasharray="3 3"><line x1="210" y1="312" x2="286" y2="312"/><line x1="214" y1="320" x2="290" y2="320"/></g>`);
   // the clean image goes aboard
-  s.group("liner", "548 462", () => shipAt(s, 548, 462, .3, 0, { smoke: false, cranePod: false }));
+  s.group("liner", "548 462", () => {
+    shipAt(s, 548, 462, .3, 0, { smoke: false, cranePod: false });
+    // her mooring line and its rat guard leave with her
+    s.line("M500 344 Q 520 380 506 420", .9);
+    s.shape("M496 372 L516 366 L520 384 Z", { fill: C.ink, op: .6, w: 1 });
+    s.live(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
+  });
   s.line("M500 300 L560 250", 1.2);
   s.shape(circ(560, 252, 3.5), { fill: C.paper, w: 1 });
-  // rat guards on the mooring line
-  s.line("M500 344 Q 520 380 506 420", .9);
-  s.shape("M496 372 L516 366 L520 384 Z", { fill: C.ink, op: .6, w: 1 });
   s.label(hand(560, 232, "verified", { size: 16, anchor: "middle", fill: C.sap, weight: 700 }));
   s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>${hand(26 + i * 94 + 29, 212, "✓", { size: 22, weight: 700, fill: C.sap, anchor: "middle", cls: "mk" })}`).join("") +
     `<path class="belt" d="M14 332 H496" stroke="${C.paper}" stroke-width="1.6" stroke-dasharray="6 10" opacity=".85"/>` +
@@ -900,7 +908,6 @@ function afterShip(stages) {
     `<g class="bx" transform="translate(540 350)"><g class="sw">${podRaw(C.sapSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g>` +
     `<rect class="xray" width="52" height="2.5" fill="${C.ochre}" opacity="0"/><g class="rat" opacity="0">${ratRaw}</g>` +
     hand(22, 182, "every container passes all five gates", { size: 18, cls: "pcap" }));
-  s.label(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
   return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
 }
 
@@ -1006,7 +1013,7 @@ function afterHeal(steps) {
   s.act("watch", `<path class="course" d="M66 396 C 90 440, 200 466, 300 464 C 400 466, 510 440, 536 396" fill="none" stroke="none"/>` +
     BUOYS.map(([x, y]) => `<circle class="bring" cx="${x}" cy="${y - 26}" r="10" fill="none" stroke="${C.moon}" stroke-width="1.4" opacity="0"/><circle class="bf" cx="${x}" cy="${y - 26}" r="10" fill="${C.moon}" opacity="0"/>`).join("") +
     `<g transform="translate(300 352) scale(.6) translate(-400 -394)"><line class="cable" x1="482" y1="184" x2="482" y2="238" stroke="${C.ink}" stroke-width="1.8" opacity="0"/><g class="hp" transform="translate(414 238)"><g class="hpb">${podRaw(C.sapSoft)}</g></g></g>` +
-    sprayRaw("wspl", 444, 428, 12).replace(/wspl-drop/g, "wdrop") +
+    sprayRaw("wspl", 404, 432, 12).replace(/wspl-drop/g, "wdrop") +
     `<g transform="translate(234 386)"><g class="slack" opacity="0"><rect width="136" height="50" rx="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>${mono(8, 12, "#incidents · aegis", { anchor: "start", fill: C.graphite, size: 8.5 })}<g class="typing">${[0, 1, 2].map(i => `<circle cx="${112 + i * 7}" cy="9" r="2" fill="${C.faint}" opacity="0"/>`).join("")}</g>${mono(8, 24, "504s · 1 fix proposed · locked", { anchor: "start", fill: C.ink, size: 7.5, cls: "msg" })}<rect x="8" y="30" width="38" height="13" rx="2" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>${mono(27, 39.5, "Approve", { size: 7, fill: C.ink })}<circle class="rip" cx="64" cy="36.5" r="7" fill="none" stroke="${C.ultra}" stroke-width="1.4" opacity="0"/><rect class="pr" x="51" y="30" width="26" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(64, 39.5, "PR", { size: 7, fill: C.ink })}<rect x="82" y="30" width="44" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(104, 39.5, "Reject", { size: 7, fill: C.verm })}</g></g>` +
     trailRaw(3, C.moon) + `<circle class="sig" r="5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(36, 124, "", { size: 17, fill: C.moon, weight: 700, cls: "watch-cap" })));
   return s.svg("0 0 600 480", "After: a calm night, the ship upright, its crane returning the container, while five buoys mark the agent's course: detect, decide, ask, fix, verify.");
@@ -1436,34 +1443,40 @@ if (!reduce && window.gsap) {
     golden: (svg, g) => {
       const q = s => [...g.querySelectorAll(s)];
       const ship = svg.querySelector('.G[data-life="launch"]'), pod = svg.querySelector(".drop-pod");
-      const lamps = q(".st"), labels = q(".stl"), tok = g.querySelector(".tok"), tail = q(".trail"), cab = g.querySelector(".cab"), trolley = g.querySelector(".trolley"), wake = g.querySelector(".wake");
+      const pens = q(".pen"), labels = [...svg.querySelectorAll(".penl")], tok = g.querySelector(".tok"), tail = q(".trail");
+      const cab = g.querySelector(".cab"), trolley = g.querySelector(".trolley"), wake = g.querySelector(".wake");
       const say = captioner(g.querySelector(".pcap"));
-      // the trolley rides the gantry above the container and pays out its cable
-      const hook = () => { const p = inSvg(svg, pod, 20, 0); cab.setAttribute("x1", p.x); cab.setAttribute("x2", p.x); cab.setAttribute("y2", p.y); gsap.set(trolley, { x: p.x }); };
+      // where the container sits once it is aboard: the trolley parks above it
+      gsap.set(pod, { y: 0 });
+      const P = inSvg(svg, pod, 20, 0);
+      const drop = () => { const p = inSvg(svg, pod, 20, 0); cab.setAttribute("x2", p.x); cab.setAttribute("y2", p.y); };
+      // the light runs along the bunting, its tail a little behind
+      const o = { t: 0 }, ride = () => [tok, ...tail].forEach((el, k) => { const [x, y] = bunt(Math.max(0, o.t - k * .025)); gsap.set(el, { x, y }); });
       const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(ship, { x: 0, y: 0, rotation: 0 }).set(pod, { y: -300, opacity: 0 }).set([tok, ...tail], { x: STATION_AT[0][0], y: STATION_AT[0][1], opacity: 0 })
-        .set([cab, trolley, wake, ...q(".splash, .drop")], { opacity: 0 }).set(labels, { opacity: .42 })
-        .call(() => lamps.forEach(l => l.setAttribute("fill", C.paper)))
-        .fromTo(ship, { x: -114, y: -32, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power2.out" })
-        .call(say("a new request: one form, name, environment, owner"), null, "<").to({}, { duration: .4 })
-        .set(pod, { opacity: 1 }).call(hook).to([cab, trolley], { opacity: 1, duration: .2 })
-        .to(pod, { y: -22, duration: 1.3, ease: "power1.inOut", onUpdate: hook })
-        .to(pod, { y: 0, duration: .55, ease: "bounce.out", onUpdate: hook })
-        .call(say("Create: the bucket goes aboard"), null, "<")
-        .to(cab, { attr: { y2: 134 }, duration: .4, ease: "power2.in" }).to([cab, trolley], { opacity: 0, duration: .25 })
-        .to([tok, ...tail], { opacity: i => [1, .55, .35, .2][i], duration: .2 });
-      STATION_SAY.forEach((t, i) => {
-        const [x, y] = STATION_AT[i], d = i ? .75 : .25, s = `s${i}`;
-        tl.addLabel(s, i === 4 ? "splash+=.9" : ">")
-          .to(tok, { x, y, duration: d, ease: "power1.inOut" }, s);
-        tail.forEach((tt, k) => tl.to(tt, { x, y, duration: d, ease: "power1.inOut" }, `${s}+=${(k + 1) * .07}`));
-        tl.call(() => lamps[i].setAttribute("fill", C.sapWash), null, `${s}+=${d}`)
-          .fromTo(lamps[i], { scale: 1.9, transformOrigin: "50% 50%" }, { scale: 1, duration: .6, ease: "elastic.out(1,.45)" }, `${s}+=${d}`)
-          .to(labels[i], { opacity: 1, duration: .25 }, `${s}+=${d}`)
-          .call(say(t), null, `${s}+=${d}`);
+      tl.set(ship, { x: -114, y: -32, rotation: 0, opacity: 0 }).set(pod, { y: -300, opacity: 0 }).set(o, { t: 0 }).call(ride)
+        .set([tok, ...tail, cab, wake, ...pens, ...q(".splash, .drop")], { opacity: 0 }).set(labels, { opacity: .45 })
+        .to(trolley, { x: 164, duration: .7, ease: "power1.inOut" })
+        // a new ship rolls down onto the slip
+        .to(ship, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power2.out" }, "<")
+        .call(say("a new request: one form, name, environment, owner"), null, "<")
+        // the trolley runs out over her free slot and lowers the container
+        .to(trolley, { x: P.x, duration: .9, ease: "power1.inOut" })
+        .set(cab, { attr: { x1: P.x, x2: P.x, y2: 138 }, opacity: 1 })
+        .call(drop).to(pod, { opacity: 1, duration: .25 })
+        .to(pod, { y: -22, duration: 1.3, ease: "power1.inOut", onUpdate: drop })
+        .to(pod, { y: 0, duration: .55, ease: "bounce.out", onUpdate: drop })
+        .call(say("Create: orders-archive goes aboard, encrypted and tagged"), null, "<")
+        .to(cab, { attr: { y2: 138 }, duration: .45, ease: "power2.in" }).set(cab, { opacity: 0 })
+        .to([tok, ...tail], { opacity: i => [1, .55, .35, .2][i], duration: .25 });
+      PENNANT_T.forEach((t, i) => {
+        tl.to(o, { t, duration: i ? .85 : .5, ease: "power1.inOut", onUpdate: ride }, i === 4 ? "splash+=.9" : ">")
+          .to(pens[i], { opacity: 1, duration: .25 })
+          .fromTo(pens[i], { scale: 1.5, transformOrigin: "50% 0%" }, { scale: 1, duration: .6, ease: "elastic.out(1,.4)" }, "<")
+          .to(labels[i], { opacity: 1, duration: .25 }, "<")
+          .call(say(STATION_SAY[i]), null, "<");
         if (i === 3) {
           // knocked off the chocks, she rocks back, then runs down the slip
-          tl.to(ship, { x: -3, y: -1, duration: .3, ease: "power1.out" }, `${s}+=${d + .5}`)
+          tl.to(ship, { x: -3, y: -1, duration: .3, ease: "power1.out" }, "+=.5")
             .to(ship, { x: 123, y: 34, duration: 1.7, ease: "power3.in" })
             .addLabel("splash");
           splash(tl, q(".splash"), q(".drop"), 452, 404, "splash");
@@ -1472,11 +1485,12 @@ if (!reduce && window.gsap) {
             .to(ship, { y: "+=3", duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut" }, "splash+=.6");
         }
       });
-      tl.to([tok, ...tail], { opacity: 0, duration: .4 }, "+=.6").to({}, { duration: 1 })
+      tl.to([tok, ...tail], { opacity: 0, duration: .4 }, "+=.6").to({}, { duration: .8 })
         .call(say("in the catalog, she sails; the slip is free for the next"))
-        .to(ship, { x: 330, y: 42, duration: 3.4, ease: "power1.in" })
-        .to(wake, { x: 120, opacity: 0, duration: 1.6 }, "<")
-        .to(ship, { opacity: 0, duration: .7 }, "-=.8").set(wake, { x: 0 });
+        .to(ship, { x: 200, y: 40, duration: 3.4, ease: "power1.in" })
+        .to(wake, { x: 90, opacity: 0, duration: 1.8 }, "<")
+        .to(ship, { opacity: 0, duration: 1.8 }, "-=2").set(wake, { x: 0 })
+        .to(pens, { opacity: 0, duration: .6 }, "<").to(labels, { opacity: .45, duration: .6 }, "<");
       return tl;
     },
     gates: (svg, g) => {
@@ -1540,8 +1554,8 @@ if (!reduce && window.gsap) {
         .to(lamps, { opacity: 0, duration: .3 }).call(say("rebuilt with patched dependencies, it rides again"));
       ride(D, 4); load(D, 498.2);
       tl.call(say("only verified cargo aboard: she sails", C.sap))
-        .to(liner, { x: 170, duration: 3.2, ease: "power1.in" })
-        .to([liner, A, D], { opacity: 0, duration: .6 }, "-=.7");
+        .to(liner, { x: 120, duration: 3.4, ease: "power1.in" })
+        .to([liner, A, D], { opacity: 0, duration: 1.8 }, "-=2");
       return tl;
     },
     sweep: (svg, g) => {
@@ -1635,9 +1649,9 @@ if (!reduce && window.gsap) {
         .call(say("03:00, all quiet")).to({}, { duration: 1.2 })
         // a sea lifts the pod off the deck and over the side
         .to(hp, { x: 452, y: 206, rotation: 14, duration: .45, ease: "power2.out" })
-        .to(hp, { x: 640, y: 520, rotation: 392, duration: 1, ease: "power2.in" })
+        .to(hp, { x: 558, y: 499, rotation: 392, duration: 1, ease: "power2.in" })
         .addLabel("plunge");
-      splash(tl, q(".wspl"), q(".wdrop"), 444, 428, "plunge");
+      splash(tl, q(".wspl"), q(".wdrop"), 404, 432, "plunge");
       tl.call(() => { adrift = true; }, null, "plunge").call(say("a pod goes overboard: 504s on fraud-detection-api"), null, "plunge").to({}, { duration: 1.2 });
       tl.set(o, { l: 0 }).call(move); flare(0); tl.call(say("detect: SigNoz signals and a known log signature"), null, "<");
       travel(1); flare(1); tl.call(say("decide: an LLM picks exactly one tool"), null, "<");
@@ -1652,7 +1666,7 @@ if (!reduce && window.gsap) {
       tl.call(say("fix: a pull request, synced by ArgoCD"), null, "<").to(slack, { opacity: 0, y: -6, duration: .35 }, "<")
         // the crane lowers its hook to the pod and fishes it out, swinging
         .set(cable, { opacity: 1, attr: { x2: 482, y2: 184 } })
-        .to(cable, { attr: { x2: 660, y2: 520 }, duration: .8, ease: "power1.in" })
+        .to(cable, { attr: { x2: 578, y2: 499 }, duration: .8, ease: "power1.in" })
         .call(() => { adrift = false; swing = true; })
         .to(hp, { x: 462, y: 196, rotation: 0, duration: 1.6, ease: "power2.inOut", onUpdate: hook })
         .call(() => { swing = false; gsap.to(hpb, { rotation: 0, y: 0, duration: .4 }); })
@@ -1676,17 +1690,32 @@ if (!reduce && window.gsap) {
       return tl;
     },
     queue: (svg, g) => {
-      // tickets keep arriving and none leave: the queue only grows
+      // tickets keep arriving at the back and none leave: the count only grows
       const boats = [...g.querySelectorAll(".nb")], qn = g.querySelector(".qn"), say = captioner(qn);
       const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(boats, { opacity: 0, x: -50, y: 312 }).call(() => { qn.textContent = "6 waiting"; });
+      tl.set(boats, { opacity: 0, x: -40, y: 313, rotation: 0 }).call(() => { qn.textContent = "6 waiting"; }).to({}, { duration: .6 });
       boats.forEach((b, i) => {
-        tl.to(b, { x: 28, opacity: 1, duration: 1.8, ease: "power2.out" }, "+=.8")
-          .to(b, { y: 309, rotation: -4, duration: .5, yoyo: true, repeat: 3, ease: "sine.inOut" }, "<.6")
-          .call(say(`${7 + i} waiting`), null, "<.2")
-          .to(b, { x: 40, y: 300 - i * 4, scale: .9, opacity: 0, duration: .8, ease: "power1.in" }, "+=.3");
+        tl.to(b, { x: 22, opacity: 1, duration: 1.8, ease: "power2.out" })
+          .call(say(`${7 + i} waiting`), null, "-=.4")
+          .to(b, { y: 310, rotation: -4, duration: .55, yoyo: true, repeat: 3, ease: "sine.inOut" })
+          .to(b, { opacity: 0, duration: .5 });
       });
-      return tl.to({}, { duration: .8 });
+      return tl.to({}, { duration: .6 });
+    },
+    clock: (svg, g) => {
+      // the minute hand runs from twelve to forty-five, shading the time spent behind it
+      const sweep = g.querySelector(".sweep"), mh = g.querySelector(".mh"), o = { m: 0 };
+      const set = () => { const a = o.m / 60 * 2 * Math.PI; sweep.setAttribute("d", clockSector(o.m)); mh.setAttribute("x2", r1(108 + Math.sin(a) * 26)); mh.setAttribute("y2", r1(96 - Math.cos(a) * 26)); };
+      return gsap.timeline({ repeat: -1, paused: true })
+        .set(o, { m: 0 }).call(set).set(sweep, { opacity: .38 })
+        .to(o, { m: 45, duration: 6, ease: "none", onUpdate: set })
+        .to(sweep, { opacity: .7, duration: .25, yoyo: true, repeat: 3 })
+        .to({}, { duration: 1 }).to(sweep, { opacity: 0, duration: .5 });
+    },
+    drizzle: (svg, g) => {
+      const tl = gsap.timeline({ repeat: -1, paused: true });
+      g.querySelectorAll(".dz").forEach((l, i) => tl.fromTo(l, { y: -6, opacity: 0 }, { keyframes: [{ y: 0, opacity: .8, duration: .15 }, { y: 16, opacity: 0, duration: .55, ease: "none" }] }, (i * .41) % 1.2));
+      return tl.to({}, { duration: .3 });
     },
     board: (svg, g) => {
       // the rats run up the mooring line and slip aboard, one after another
