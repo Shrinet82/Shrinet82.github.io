@@ -361,6 +361,8 @@ body.flip .book{flex-wrap:nowrap;align-items:stretch}
 body.flip .book > .page{flex:1 1 50%;min-width:0;min-height:0;height:100%}
 body.flip .page .draw svg.ill{max-height:max(240px,calc(100vh - 480px))}
 body.flip .page .cont-head{margin-bottom:14px}
+.endmark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--faint);font:400 21px var(--hand);pointer-events:none}
+.endmark svg{width:120px;height:20px;color:var(--ultraWash)}
 body.flip .ribbon{height:100%}
 .fleaf{position:fixed;z-index:30;pointer-events:none;transform-style:preserve-3d}
 .fface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
@@ -1901,19 +1903,41 @@ const paginate = () => {
   };
   // a small remainder is set a little smaller on this page rather than
   // turning over to a nearly empty spread
+  const shrink = pg => {
+    const els = own(pg).filter(c => !c.classList.contains("plate-head"));
+    els.forEach(el => el.dataset.z = el.dataset.z || el.style.zoom || 1);
+    for (const k of [1, .94, .88, .82]) {
+      els.forEach(el => el.style.zoom = el.dataset.z * k == 1 ? "" : el.dataset.z * k);
+      if (!over(pg)) return true;
+    }
+    return false;
+  };
   const squeeze = (pg, rest) => {
     if (!rest.length) return rest;
     const folio = pg.querySelector(".folio");
     rest.forEach(el => pg.insertBefore(el, folio));
-    const els = own(pg).filter(c => !c.classList.contains("plate-head"));
-    els.forEach(el => el.dataset.z = el.style.zoom || 1);
-    for (const k of [.94, .88, .82]) {
-      els.forEach(el => el.style.zoom = el.dataset.z * k);
-      if (!over(pg)) return [];
-    }
-    els.forEach(el => el.style.zoom = el.dataset.z == 1 ? "" : el.dataset.z);
+    if (shrink(pg)) return [];
     rest.forEach(el => el.remove());
+    shrink(pg);
     return rest;
+  };
+  // The last spread of a section often has everything on its left page.
+  // Share it out: trailing blocks move right while the left stays the
+  // fuller page. Links stay with what they follow, headings with what they
+  // head. A page left with nothing says where the section ends.
+  const H = u => u.reduce((t, el) => t + el.offsetHeight, 0), sum = us => us.reduce((t, u) => t + H(u), 0);
+  const balance = (nl, nr, name) => {
+    if (!own(nr).length) {
+      const units = [];
+      own(nl).forEach(el => { const prev = units[units.length - 1]; if (prev && (el.matches(".links") || prev[prev.length - 1].matches(".sub-h, .h-hand"))) prev.push(el); else units.push([el]); });
+      if (units.length > 1) {
+        const moved = [units.pop()];
+        while (units.length > 1 && sum(units) - H(units[units.length - 1]) >= sum(moved) + H(units[units.length - 1])) moved.unshift(units.pop());
+        moved.flat().forEach(el => nr.insertBefore(el, nr.querySelector(".folio")));
+        [nl, nr].forEach(shrink);
+      }
+    }
+    [nl, nr].forEach(pg => { if (!own(pg).length) pg.insertAdjacentHTML("beforeend", `<div class="endmark" aria-hidden="true"><svg viewBox="0 0 120 20"><path d="M2 10 q7 -7 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>end of ${esc(name.split(" · ")[0])}</span></div>`); });
   };
   [...document.querySelectorAll("main .book")].forEach(book => {
     const L = book.querySelector(".page.l"), R = book.querySelector(".page.r");
@@ -1930,6 +1954,7 @@ const paginate = () => {
       rest = squeeze(nl, fill(nl, rest));
       if (rest.length) rest = squeeze(nr, fill(nr, rest));
     }
+    if (last !== book) balance(...last.querySelectorAll(".page"), name);
   });
   const all = [...document.querySelectorAll("main .book")];
   all.forEach((b, i) => b.querySelectorAll(".page > .folio").forEach((f, k) => f.textContent = i * 2 + k + 1));
