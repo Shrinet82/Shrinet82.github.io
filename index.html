@@ -803,7 +803,7 @@ function afterProvision() {
   s.detail(`<path d="M20 290 L58 282 L452 392 L414 406 Z" fill="url(#hatchL)"/>`);
   s.shape("M33 288 L47 285 L438 396 L424 400 Z", { fill: C.ochreWash, op: .9, w: .9 });
   s.detail(`<g stroke="${C.ink}" stroke-width=".8">${Array.from({ length: 13 }, (_, i) => { const x = 50 + i * 29, y = 286 + i * 8.1; return `<line x1="${x - 16}" y1="${y + 8}" x2="${x + 14}" y2="${y + .5}"/>`; }).join("")}</g>`);
-  s.label(hand(44, 266, "golden path", { size: 20, rot: 15.6, fill: C.ochre, weight: 700 }));
+  s.label(hand(34, 322, "golden path", { size: 20, rot: 15.6, fill: C.ochre, weight: 700 }));
   s.group("launch", "242 332", () => {
     shipAt(s, 242, 332, .42, 15.6, { smoke: false, cranePod: false, missing: true });
     s.at("translate(242 332) rotate(15.6) scale(.42) translate(-400 -394)", () => s.detail(`<g transform="translate(414 238)"><g class="drop-pod">${podRaw(C.ochreWash)}</g></g>`));
