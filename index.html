@@ -883,7 +883,7 @@ function afterShip(stages) {
   s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>`).join("") +
     `<path class="scan" d="M228 300 L268 300 L292 330 L204 330 Z" fill="${C.ochreWash}" opacity="0"/>` +
     `<g class="bx" transform="translate(540 350)">${podRaw(C.sapSoft)}</g><g class="bx" opacity="0">${podRaw(C.ochreSoft)}</g><g class="bx" opacity="0">${podRaw(C.ultraSoft)}</g>` +
-    hand(22, 186, "every container passes all five gates", { size: 17, cls: "pcap" }));
+    hand(22, 168, "every container passes all five gates", { size: 17, cls: "pcap" }));
   s.label(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
   return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
 }
@@ -928,7 +928,7 @@ function afterGovern() {
   });
   s.act("sweep", `<path class="beam" d="M508 176 L40 300 L40 420 Z" fill="${C.moon}" opacity="0"/><circle class="flare" cx="520" cy="196" r="24" fill="${C.moon}" opacity="0"/>` +
     SWEEP_AT.map(([x, y, r]) => `<circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g transform="translate(${x} ${y}) rotate(${r})"><g class="bi">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g>`).join("") +
-    `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 292, "", { size: 16, fill: C.paper, cls: "pcap" })));
+    `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 200, "", { size: 16, fill: C.paper, cls: "pcap" })));
   waves(s, [380, 410, 448, 470], 0, 600, 2.4, C.ultraSoft);
   s.label(halo(hand(40, 236, "1. detect", { size: 18, fill: C.moon, weight: 700, cls: "step1" })) + halo(hand(40, 258, "CloudTrail → EventBridge → λ", { size: 15, fill: C.paper })));
   s.label(halo(hand(150, 320, "2. mark: no owner tag", { size: 17, fill: C.moon, weight: 700, cls: "step2" })));
@@ -983,7 +983,7 @@ function afterHeal(steps) {
   s.act("watch", `<path class="course" d="M66 396 C 90 440, 200 466, 300 464 C 400 466, 510 440, 536 396" fill="none" stroke="none"/>` +
     BUOYS.map(([x, y]) => `<circle class="bf" cx="${x}" cy="${y - 26}" r="10" fill="${C.moon}" opacity="0"/>`).join("") +
     `<g transform="translate(300 352) scale(.6) translate(-400 -394)"><line class="cable" x1="482" y1="184" x2="482" y2="238" stroke="${C.ink}" stroke-width="1.6" opacity="0"/><g class="hp" transform="translate(414 238)">${podRaw(C.sapSoft)}</g></g>` +
-    `<g class="slack" opacity="0" transform="translate(236 396)"><rect width="132" height="40" rx="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>${mono(8, 13, "#incidents · aegis", { anchor: "start", fill: C.graphite, size: 8.5 })}<rect x="8" y="20" width="38" height="13" rx="2" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>${mono(27, 29.5, "Approve", { size: 7, fill: C.ink })}<rect class="pr" x="51" y="20" width="26" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(64, 29.5, "PR", { size: 7, fill: C.ink })}<rect x="82" y="20" width="40" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(102, 29.5, "Reject", { size: 7, fill: C.verm })}</g>` +
+    `<g transform="translate(236 396)"><g class="slack" opacity="0"><rect width="132" height="40" rx="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>${mono(8, 13, "#incidents · aegis", { anchor: "start", fill: C.graphite, size: 8.5 })}<rect x="8" y="20" width="38" height="13" rx="2" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>${mono(27, 29.5, "Approve", { size: 7, fill: C.ink })}<rect class="pr" x="51" y="20" width="26" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(64, 29.5, "PR", { size: 7, fill: C.ink })}<rect x="82" y="20" width="40" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(102, 29.5, "Reject", { size: 7, fill: C.verm })}</g></g>` +
     `<circle class="sig" r="5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(36, 124, "", { size: 17, fill: C.moon, weight: 700, cls: "watch-cap" })));
   return s.svg("0 0 600 480", "After: a calm night, the ship upright, its crane returning the container, while five buoys mark the agent's course: detect, decide, ask, fix, verify.");
 }
@@ -1421,12 +1421,12 @@ if (!reduce && window.gsap) {
       const [A, B, D] = q(".bx"), lamps = q(".lamp"), scan = g.querySelector(".scan"), cap = g.querySelector(".pcap");
       const say = (t, col = C.graphite) => () => { cap.textContent = t; cap.setAttribute("fill", col); };
       const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set([A, B, D], { x: -60, y: 305, scale: 1, rotation: 0, opacity: 1 }).set(lamps, { opacity: 0 }).set(scan, { opacity: 0 })
+      tl.set([A, B, D], { x: -60, y: 305, scale: 1, rotation: 0, opacity: 0 }).set(lamps, { opacity: 0 }).set(scan, { opacity: 0 })
         .call(() => B.querySelector("rect").setAttribute("fill", C.ochreSoft)).call(say("every container passes all five gates")).to({}, { duration: .6 });
       const ride = (box, upto, fail) => {
         for (let i = 0; i <= upto; i++) {
           const bad = fail && i === upto;
-          tl.to(box, { x: 35 + i * 94, duration: i ? .6 : .9, ease: "power1.inOut" })
+          tl.to(box, { x: 35 + i * 94, opacity: 1, duration: i ? .6 : .9, ease: "power1.inOut" })
             .call(() => lamps[i].setAttribute("fill", bad ? C.verm : C.sapWash))
             .to(lamps[i], { opacity: .95, duration: .15, yoyo: true, repeat: 1 })
             .call(say(bad ? FAIL_SAY : GATE_SAY[i], bad ? C.verm : C.graphite), null, "<");
