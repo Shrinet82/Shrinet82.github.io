@@ -1895,6 +1895,8 @@ const paginate = () => {
         }
         while (tail.children.length) el.append(tail.firstElementChild);
       }
+      // a row of links never turns over on its own
+      if (el.matches(".links") && shrink(pg, [1, .94, .88, .82, .76, .7])) continue;
       if (!alone) { el.remove(); return list.slice(i); }
       zoomFit(pg, el);
       return list.slice(i + 1);
@@ -1903,10 +1905,10 @@ const paginate = () => {
   };
   // a small remainder is set a little smaller on this page rather than
   // turning over to a nearly empty spread
-  const shrink = pg => {
+  const shrink = (pg, ks = [1, .94, .88, .82]) => {
     const els = own(pg).filter(c => !c.classList.contains("plate-head"));
     els.forEach(el => el.dataset.z = el.dataset.z || el.style.zoom || 1);
-    for (const k of [1, .94, .88, .82]) {
+    for (const k of ks) {
       els.forEach(el => el.style.zoom = el.dataset.z * k == 1 ? "" : el.dataset.z * k);
       if (!over(pg)) return true;
     }
