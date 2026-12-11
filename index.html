@@ -467,6 +467,10 @@ const circ = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} 
    take their wobble filter after they finish drawing. */
 const WASH_DEFS =
   "<linearGradient id='gSea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7b95cf'/><stop offset='1' stop-color='#26448f'/></linearGradient>" +
+  "<linearGradient id='gHill' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#9fb1dc'/><stop offset='1' stop-color='#e6ebf6'/></linearGradient>" +
+  "<linearGradient id='gHillFar' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c3cdea'/><stop offset='1' stop-color='#eef0f6'/></linearGradient>" +
+  "<linearGradient id='gHillN' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#41558d'/><stop offset='1' stop-color='#1f2f5e'/></linearGradient>" +
+  "<linearGradient id='gHillD' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a99cc4'/><stop offset='1' stop-color='#f0d9d0'/></linearGradient>" +
   "<linearGradient id='gNight' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1d2c58'/><stop offset='1' stop-color='#3a4f86'/></linearGradient>" +
   "<linearGradient id='gDay' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c9d3ec'/><stop offset='1' stop-color='#eed3a0'/></linearGradient>" +
   "<filter id='wc' x='-8%' y='-8%' width='116%' height='116%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='4' result='n1'/><feDisplacementMap in='SourceGraphic' in2='n1' scale='7' xChannelSelector='R' yChannelSelector='G' result='d'/><feMorphology in='d' operator='erode' radius='1.6' result='er'/><feComposite in='d' in2='er' operator='out' result='edge'/><feGaussianBlur in='edge' stdDeviation='.7' result='edgeB'/><feTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='2' seed='9' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .38' result='ga'/><feComposite in='d' in2='ga' operator='in' result='gran'/><feMerge><feMergeNode in='gran'/><feMergeNode in='edgeB'/><feMergeNode in='edgeB'/></feMerge></filter>" +
@@ -737,19 +741,85 @@ function stamp(c, i) {
 const mono = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${o.size ?? 9}" fill="${o.fill ?? C.faint}" text-anchor="${o.anchor ?? "middle"}"${o.cls ? ` class="${o.cls}"` : ""}>${t}</text>`;
 const PLATE_N = ["I", "II", "III", "IV"];
 
+/* ---------- painterly landscape ----------
+   Hills, clouds, water and reflections are washes only: no ink outline, soft
+   ragged edges, the far range paler and melting into the sky. Built things
+   keep their ink, as in a sketchbook. */
+const ell = (cx, cy, rx, ry) => `M${r1(cx - rx)} ${r1(cy)} a${r1(rx)} ${r1(ry)} 0 1 0 ${r1(2 * rx)} 0 a${r1(rx)} ${r1(ry)} 0 1 0 ${r1(-2 * rx)} 0`;
+const washOnly = (s, d, fill, op) => s.shape(d, { fill, op, ink: false, pencil: false });
+// a mountain range through summit and saddle points: a jagged ridge, a shaded
+// face below each summit, and snow down to a ragged line
+function range(s, pts, base, o = {}) {
+  const { fill, shade, op = .9, snow = 0, snowFill = C.paper, bg = false, jit = 6, seed = 1 } = o;
+  const P = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1], n = Math.max(2, Math.round(Math.abs(bx - ax) / 8));
+    for (let k = 0; k < n; k++) { const t = k / n; P.push([ax + (bx - ax) * t, ay + (by - ay) * t + (k ? (hash(seed * 7 + i * 13 + k) - .5) * jit : 0)]); }
+  }
+  P.push(pts[pts.length - 1]);
+  const d = "M" + P.map(([x, y]) => `${r1(x)} ${r1(y)}`).join(" L") + ` V${base} H${r1(P[0][0])} Z`;
+  if (bg) s.bgRaw(`<path d="${d}" fill="${fill}" opacity="${op}"/>`); else washOnly(s, d, fill, op);
+  pts.forEach(([px, py], i) => {
+    const prev = pts[i - 1], next = pts[i + 1];
+    if (!prev || !next || py > prev[1] || py > next[1]) return;
+    if (shade) washOnly(s, `M${px} ${py} L${next[0]} ${next[1]} L${r1(px + (next[0] - px) * .45)} ${r1(py + (base - py) * .8)} L${r1(px + (next[0] - px) * .1)} ${base} Z`, shade, .32);
+    if (!snow || py >= snow) return;
+    const dep = Math.min(34, snow - py), at = (q, f) => [px + (q[0] - px) * f, py + (q[1] - py) * f];
+    const L = at(prev, Math.min(1, dep / Math.max(1, prev[1] - py))), R = at(next, Math.min(1, dep / Math.max(1, next[1] - py)));
+    let sd = `M${r1(L[0])} ${r1(L[1])} L${px} ${py} L${r1(R[0])} ${r1(R[1])}`;
+    for (let k = 1; k < 6; k++) { const x = R[0] + (L[0] - R[0]) * k / 6; sd += ` L${r1(x)} ${r1(py + dep * (k % 2 ? .45 : .8) + (hash(seed + k + i) - .5) * 4)}`; }
+    washOnly(s, sd + " Z", snowFill, .95);
+    washOnly(s, `M${px} ${py} L${r1(R[0])} ${r1(R[1])} L${r1(px + (R[0] - px) * .3)} ${r1(py + dep * .6)} Z`, C.ultraSoft, .7);
+  });
+}
+const clouds = (s, list) => list.forEach(([cx, cy, rx, ry, c, op]) => s.bgRaw(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${op}"/>`));
+// light lying on the water: short streaks that grow as they come nearer
+function shimmer(s, y0, y1, x0, x1, color, n, seed, op = .45) {
+  for (let i = 0; i < n; i++) {
+    const y = y0 + hash(seed + i * 1.7) * (y1 - y0), near = .5 + (y - y0) / (y1 - y0);
+    washOnly(s, ell(x0 + hash(seed + i) * (x1 - x0), y, (10 + hash(seed + i * 2.3) * 26) * near, 1.3 * near), color, op);
+  }
+}
+// an object's reflection: broken bands under its waterline, thinning with depth
+function reflect(s, x0, x1, y, color, rows = 6, op = .32, seed = 1) {
+  for (let k = 0; k < rows; k++) {
+    const w = (x1 - x0) / 2 * (1 - k * .11), cx = (x0 + x1) / 2 + (hash(seed + k) - .5) * 8;
+    washOnly(s, ell(cx, y + 3 + k * 4.6, w, 1.5), color, op * (1 - k * .13));
+  }
+}
+// a deodar, the Himalayan cedar round Kalpa: tiers of drooping boughs
+function deodar(s, x, y, h, fill = C.sap) {
+  s.line(`M${x} ${y} V${r1(y - h * .25)}`, 1.4, C.ochre);
+  for (let k = 0; k < 6; k++) {
+    const ty = y - h + k * h / 6.4, w = h * .07 + h * .065 * k;
+    washOnly(s, `M${x} ${r1(ty)} Q${r1(x + w * .5)} ${r1(ty + h * .1)} ${r1(x + w)} ${r1(ty + h * .2)} Q${x} ${r1(ty + h * .15)} ${r1(x - w)} ${r1(ty + h * .2)} Q${r1(x - w * .5)} ${r1(ty + h * .1)} ${x} ${r1(ty)} Z`, k % 2 ? fill : C.sapWash, .92);
+  }
+  washOnly(s, `M${x} ${y - h} L${r1(x + h * .4)} ${r1(y - h * .15)} L${x} ${r1(y - h * .22)} Z`, C.ink, .12);
+}
+const birds = (s, list) => list.forEach(([x, y, k]) => s.line(`M${r1(x - 6 * k)} ${y} q${r1(3 * k)} ${r1(-4 * k)} ${r1(6 * k)} 0 q${r1(3 * k)} ${r1(-4 * k)} ${r1(6 * k)} 0`, .9, C.graphite));
+
 // a small yard vessel, drawn round its keel: hull, cabin with mast, and a bucket of cargo
+// a vessel's reflection, drawn round its keel so it travels with it
+function keelReflection(s) {
+  for (let k = 0; k < 5; k++) washOnly(s, ell(2 + (hash(k + 3) - .5) * 6, 4 + k * 4.6, 50 * (1 - k * .12), 1.6), C.hull, .3 * (1 - k * .14));
+}
 function vessel(s, part = "all") {
   const all = part === "all";
   if (all || part === "hull") {
     s.shape("M-50 -26 H54 L44 0 H-40 Q-49 -8 -50 -26 Z", { fill: C.hull, op: .88, w: 1.6 });
     s.shape("M-47 -9 H48.6 L44 0 H-40 Q-45 -3 -47 -9 Z", { fill: C.vermWash, op: .9, w: 1.1 });
     s.detail(`<path d="M-49 -21 H52" stroke="${C.paper}" stroke-width="1.4" fill="none"/>`);
+    [-34, -22, -10, 2].forEach(x => s.shape(circ(x, -14.5, 2.1), { fill: C.moon, w: .8 }));
+    s.line("M-48 -31 H52 M-44 -26 V-31 M-28 -26 V-31 M-12 -26 V-31 M4 -26 V-31 M20 -26 V-31 M36 -26 V-31 M50 -26 V-31", .7);
+    s.line("M38 -19 l4 4 M42 -19 l-4 4", .8, C.paper);
   }
   if (all || part === "cabin") {
     s.shape(rect(-36, -50, 40, 24), { fill: C.paper, op: .95, w: 1.4 });
     s.shape(rect(-39, -54, 46, 4), { fill: C.ink, op: .8, w: 1 });
     [-31, -21, -11].forEach(x => s.shape(rect(x, -44, 6, 6), { fill: C.moon, w: .9 }));
-    s.line("M-16 -54 V-80", 1.3);
+    s.line("M-16 -54 V-80 M-23 -68 H-9", 1.3);
+    s.shape(circ(0, -36, 3.6), { fill: C.vermWash, op: .95, w: .9 });
+    s.detail(`<circle cx="0" cy="-36" r="1.5" fill="${C.paper}"/>`);
     s.shape("M-16 -80 L2 -75.5 L-16 -71 Z", { fill: C.verm, op: .9, w: 1 });
   }
   if (all || part === "pail") {
@@ -765,38 +835,53 @@ const KEEL = [360, 472];
 function plateProvision() {
   const s = Scene();
   s.bgRaw(`<ellipse cx="400" cy="190" rx="470" ry="230" fill="url(#gDay)" opacity=".8"/>`);
-  s.bg(690, 110, 70, 56, C.moon, .5);
-  s.shape(circ(690, 104, 24), { fill: C.moon, op: .9, w: 1.2 });
-  // Kalpa's peaks across the water
-  s.shape("M0 352 L70 290 L118 318 L196 236 L262 300 L318 268 L404 196 L478 282 L540 250 L610 304 L690 262 L800 330 V362 H0 Z", { fill: C.ultraSoft, op: .8, w: 1.1 });
-  s.shape("M180 254 L196 236 L214 256 L204 252 L197 260 L189 251 Z", { fill: C.paper, op: .95, w: .9 });
-  s.shape("M386 216 L404 196 L426 222 L414 216 L405 226 L396 215 Z", { fill: C.paper, op: .95, w: .9 });
-  s.shape("M526 262 L540 250 L556 264 L547 261 L540 268 L533 260 Z", { fill: C.paper, op: .95, w: .9 });
+  clouds(s, [[150, 118, 120, 20, "#ffffff", .8], [520, 76, 150, 24, "#ffffff", .75], [430, 150, 90, 14, C.ultraSoft, .55], [730, 176, 80, 12, "#ffffff", .6]]);
+  s.bg(690, 106, 84, 64, C.moon, .55);
+  washOnly(s, circ(690, 104, 22), C.moon, .95);
+  // Kalpa's ranges across the water: the far one in haze, the near one snow-capped
+  range(s, [[-40, 300], [40, 272], [110, 286], [170, 250], [236, 274], [300, 238], [372, 266], [446, 230], [520, 262], [600, 240], [680, 268], [760, 244], [840, 280]], 362, { fill: "url(#gHillFar)", op: .85, bg: true, seed: 3 });
+  range(s, [[-40, 352], [70, 292], [118, 318], [196, 238], [262, 300], [318, 270], [404, 198], [478, 284], [540, 252], [610, 304], [690, 264], [840, 336]], 362, { fill: "url(#gHill)", shade: C.ultraWash, snow: 270, seed: 7 });
+  s.fg(`<ellipse cx="400" cy="354" rx="520" ry="11" fill="#ffffff" opacity=".5"/>`);
+  birds(s, [[300, 150, 1], [322, 160, .8], [610, 196, .9]]);
   s.bgRaw(`<rect x="-30" y="358" width="860" height="300" fill="url(#gSea)" opacity=".72"/>`);
-  s.shape("M0 360 H800 V620 H0 Z", { fill: C.ultraWash, op: .45, ink: false });
-  s.line("M0 361 H800", .9);
-  waves(s, [384, 410, 446], 490, 800, 2);
+  washOnly(s, "M0 360 H800 V620 H0 Z", C.ultraWash, .4);
+  washOnly(s, "M0 358 H800 V364 H0 Z", "#ffffff", .55);
+  shimmer(s, 368, 470, 470, 800, "#ffffff", 16, 5);
+  waves(s, [384, 410, 446], 490, 800, 2, "#e9eef9");
   // the yard, and the golden path running down into the sea
   s.shape("M0 440 H220 L640 620 H0 Z", { fill: C.ochreSoft, op: .9, w: 1.6 });
   s.detail(`<path d="M0 446 H214 L620 620 H0 Z" fill="url(#hatchL)" opacity=".6"/>`);
+  [[30, 470], [92, 528], [150, 482], [58, 584], [196, 566], [258, 604], [120, 600]].forEach(([x, y]) => s.line(`M${x} ${y} l2 -7 M${x + 3} ${y} l1 -9 M${x + 6} ${y} l-1 -6`, .8, C.sap));
   s.shape("M220 440 L640 620 L606 620 L214 452 Z", { fill: C.ochreWash, op: .92, w: 1.4 });
+  s.line("M217 446 L626 621", .8, C.ochre);
   for (let x = 236; x < 600; x += 24) s.line(`M${x} ${ramp(x)} L${x - 4} ${r1(ramp(x) + 11)}`, .8);
   s.label(hand(262, 502, "the golden path", { size: 17, weight: 700, fill: C.ochre, rot: 23.2 }));
-  // the yard office, where the order comes in
+  // the yard office, where the order comes in, under two deodars
+  deodar(s, 14, 392, 76); deodar(s, 136, 386, 58);
+  s.shape(rect(116, 352, 9, 22), { fill: C.graphite, op: .85, w: 1.1 });
   s.shape("M6 386 L79 356 L152 386 Z", { fill: C.vermWash, op: .9, w: 1.5 });
+  s.line([7, 14, 21].map(k => `M${r1(6 + k * 73 / 30)} ${386 - k} H${r1(152 - k * 73 / 30)}`).join(" "), .6, C.verm);
   s.shape(rect(14, 384, 130, 56), { fill: C.paper, op: .95, w: 1.6 });
   s.shape(rect(24, 389, 62, 13), { fill: C.ultra, op: .9, w: 1.1 });
   s.label(mono(55, 398.5, "BACKSTAGE", { size: 8, fill: C.paper }));
   s.shape(rect(24, 406, 62, 30), { fill: C.ultraSoft, op: .8, w: 1.3 });
+  s.line("M55 406 V436 M24 421 H86", .8);
   s.shape(rect(100, 396, 30, 44), { fill: C.hull, op: .85, w: 1.3 });
+  s.line("M104 400 H126 V418 H104 Z M104 422 H126 V436 H104 Z", .6, C.paper);
+  s.detail(`<circle cx="124" cy="419" r="1.4" fill="${C.ochreWash}"/>`);
+  s.shape(rect(94, 438, 42, 3), { fill: C.paper2, op: .95, w: .8 });
   // the gantry over the slip, its operator's cab and the cost gauge on its leg
   s.shape(rect(-10, 250, 492, 12), { fill: C.ochreWash, op: .95, w: 1.6 });
   let truss = "M-10 262";
   for (let x = -10; x < 476; x += 16) truss += ` L${x + 8} 250 L${x + 16} 262`;
   s.line(truss, .7);
+  s.detail(Array.from({ length: 16 }, (_, k) => `<circle cx="${k * 32 + 6}" cy="256" r="1" fill="${C.ochre}"/>`).join(""));
   s.shape(`M244 262 H256 V${ramp(256)} H244 Z`, { fill: C.ochreWash, op: .95, w: 1.4 });
+  washOnly(s, `M252 263 H256 V${ramp(256)} H252 Z`, C.ochre, .35);
+  s.line(Array.from({ length: 18 }, (_, k) => `M244 ${272 + k * 10} H256`).join(" "), .5);
   s.line("M250 250 V212 L482 250 M250 212 L-10 250 M250 212 L376 250 M250 212 L120 250", .9);
   s.shape(rect(212, 262, 30, 24), { fill: C.paper, op: .95, w: 1.3 });
+  s.shape(rect(209, 259, 36, 4), { fill: C.verm, op: .85, w: 1 });
   s.shape(rect(218, 267, 18, 10), { fill: C.ultraSoft, op: .9, w: .9 });
   s.line("M180 434 V440", 1.4);
   s.shape(rect(158, 382, 44, 52), { fill: C.paper, op: .97, w: 1.3 });
@@ -804,12 +889,14 @@ function plateProvision() {
   s.detail(`<path d="M167 394.5 A15 15 0 0 1 180 387" stroke="${C.sapWash}" stroke-width="4.5" fill="none"/><path d="M180 387 A15 15 0 0 1 193 394.5" stroke="${C.vermWash}" stroke-width="4.5" fill="none"/>`);
   s.label(mono(176, 428, "COST", { size: 8 }));
   // the catalog jetty, two vessels already in
+  reflect(s, 540, 800, 490, C.ochreWash, 4, .3, 3);
   s.shape("M540 478 H800 V486 H540 Z", { fill: C.ochreWash, op: .85, w: 1.3 });
-  [548, 624, 704, 784].forEach(x => s.line(`M${x} 486 V504`, 1.2));
+  s.line(Array.from({ length: 26 }, (_, k) => `M${546 + k * 10} 478 V486`).join(" "), .5, C.ochre);
+  [548, 624, 704, 784].forEach(x => s.shape(rect(x - 2.5, 486, 5, 18), { fill: C.hull, op: .85, w: 1 }));
   s.line("M790 478 V414", 1.3);
   s.shape(rect(734, 398, 62, 18), { fill: C.paper, op: .97, w: 1.2 });
   s.label(mono(765, 410.5, "CATALOG", { size: 8.5, fill: C.ink }));
-  const berth = (name, x) => s.part(name, () => s.at(`translate(${x} 488) scale(.7)`, () => vessel(s)));
+  const berth = (name, x) => s.part(name, () => s.at(`translate(${x} 488) scale(.7)`, () => { keelReflection(s); vessel(s); }));
   berth("boatB", 678); berth("boatC", 758);
   // the order's plan, the cradle, and the new vessel's three blocks
   s.part("plan", () => s.detail(`<g transform="translate(${KEEL})" fill="none" stroke="${C.ultra}" stroke-width="1.3" stroke-dasharray="5 4"><path d="M-50 -26 H54 L44 0 H-40 Q-49 -8 -50 -26 Z"/><path d="M-36 -26 V-54 H7 V-26 M14 -44 H38 L35 -26 M-16 -54 V-80"/></g>`), ' opacity="0"');
@@ -817,11 +904,12 @@ function plateProvision() {
     s.shape(`M306 472 H418 V${ramp(418)} L306 ${ramp(306)} Z`, { fill: C.ochreSoft, op: .9, w: 1.3 });
     s.line([330, 354, 378, 402].map(x => `M${x} 472 V${ramp(x)}`).join(" ") + ` M306 ${ramp(306)} L330 472 M354 ${ramp(354)} L378 472 M378 ${ramp(378)} L402 472`, .8);
   });
+  s.part("n-refl", () => s.at(`translate(${KEEL})`, () => keelReflection(s)), ' opacity="0"');
   ["hull", "cabin", "pail"].forEach(p => s.part("n-" + p, () => s.at(`translate(${KEEL})`, () => vessel(s, p)), ' opacity="0"'));
   // the sea closes over the foot of the slip, in front of whatever floats there
   s.part("front", () => {
     s.shape("M470 602 Q 540 572 620 578 T 800 572 V620 H470 Z", { fill: C.ultraWash, op: .78, w: 1 });
-    waves(s, [592, 608], 500, 800, 2);
+    waves(s, [592, 608], 500, 800, 2, "#e9eef9");
   });
   return s.svg("0 0 800 620", "The shipyard: an order at the Backstage office is planned, priced and built on the golden path, launched, and moored in the catalog.");
 }
@@ -831,32 +919,68 @@ function plateProvision() {
    cluster's ship, which sails while the next one comes in. */
 const GATES = [[70, "SECRETS"], [150, "IaC"], [230, "CVE"], [310, "SBOM"], [390, "DAST"]];
 const SLOT = [586, 483];  // the empty slot on the ship, where the new image ends up
+// what each gate looks for, drawn on the medallion over it
+const ICON_INK = `fill="none" stroke="${C.ink}" stroke-linecap="round" stroke-linejoin="round"`;
+const GATE_ICON = [
+  (x, y) => `<g ${ICON_INK} stroke-width="1.6"><circle cx="${x - 4.5}" cy="${y}" r="3.8"/><path d="M${x - .7} ${y} H${x + 7.5} M${x + 4} ${y} v3.4 M${x + 7.5} ${y} v4"/></g>`,
+  (x, y) => `<g ${ICON_INK} stroke-width="1.3"><path d="M${x - 6} ${y - 8} H${x + 3} L${x + 6} ${y - 5} V${y + 8} H${x - 6} Z"/><path d="M${x - 1} ${y - 3.5} q-2 0 -2 2 v1 q0 1 -1.3 1 q1.3 0 1.3 1 v1 q0 2 2 2 M${x + 1.8} ${y - 3.5} q2 0 2 2 v1 q0 1 1.3 1 q-1.3 0 -1.3 1 v1 q0 2 -2 2" stroke-width="1"/></g>`,
+  (x, y) => `<g fill="none" stroke="${C.verm}" stroke-linecap="round" stroke-width="1.2"><ellipse cx="${x}" cy="${y + 1}" rx="3.6" ry="5" fill="${C.vermSoft}"/><path d="M${x} ${y - 4} V${y + 6} M${x - 3.6} ${y - 1} l-3 -2 M${x - 3.6} ${y + 2} h-3.4 M${x - 3.6} ${y + 4.5} l-3 2 M${x + 3.6} ${y - 1} l3 -2 M${x + 3.6} ${y + 2} h3.4 M${x + 3.6} ${y + 4.5} l3 2 M${x - 1.5} ${y - 4} l-2 -3 M${x + 1.5} ${y - 4} l2 -3"/></g>`,
+  (x, y) => `<g ${ICON_INK} stroke-width="1.2"><rect x="${x - 6}" y="${y - 8}" width="12" height="16" rx="1"/><path d="M${x - 3.6} ${y - 3} l1.3 1.3 l2.2 -2.6 M${x + 1.2} ${y - 2.6} h3 M${x - 3.6} ${y + 2.4} l1.3 1.3 l2.2 -2.6 M${x + 1.2} ${y + 2.8} h3" stroke="${C.sap}"/></g>`,
+  (x, y) => `<g fill="none" stroke="${C.verm}" stroke-width="1.4"><circle cx="${x}" cy="${y}" r="7.5"/><circle cx="${x}" cy="${y}" r="3.2"/><path d="M${x} ${y - 10.5} V${y - 5} M${x} ${y + 5} V${y + 10.5} M${x - 10.5} ${y} H${x - 5} M${x + 5} ${y} H${x + 10.5}"/></g>`,
+];
 function plateShip() {
   const s = Scene();
   s.bgRaw(`<ellipse cx="400" cy="170" rx="470" ry="200" fill="url(#gDay)" opacity=".8"/>`);
-  s.shape("M0 272 L60 236 L120 252 L210 192 L280 244 L360 212 L450 250 L520 220 L600 252 L700 206 L800 248 V276 H0 Z", { fill: C.ultraSoft, op: .8, w: 1.1 });
-  s.shape("M194 204 L210 192 L228 208 L218 205 L210 212 L202 204 Z", { fill: C.paper, op: .95, w: .9 });
-  s.shape("M684 218 L700 206 L716 220 L707 217 L700 224 L692 216 Z", { fill: C.paper, op: .95, w: .9 });
+  clouds(s, [[170, 92, 130, 22, "#ffffff", .8], [560, 122, 160, 22, "#ffffff", .7], [380, 150, 90, 13, C.ultraSoft, .55], [720, 70, 90, 14, "#ffffff", .6]]);
+  range(s, [[-40, 236], [60, 214], [150, 228], [240, 198], [330, 222], [420, 194], [520, 216], [620, 200], [720, 222], [840, 206]], 276, { fill: "url(#gHillFar)", op: .85, bg: true, seed: 5 });
+  range(s, [[-40, 272], [60, 238], [120, 254], [210, 194], [280, 246], [360, 214], [450, 252], [520, 222], [600, 254], [700, 208], [840, 254]], 276, { fill: "url(#gHill)", shade: C.ultraWash, snow: 230, seed: 11 });
+  s.fg(`<ellipse cx="400" cy="270" rx="520" ry="10" fill="#ffffff" opacity=".5"/>`);
+  birds(s, [[120, 150, 1], [140, 158, .8], [660, 150, .9]]);
   s.bgRaw(`<rect x="-30" y="272" width="860" height="380" fill="url(#gSea)" opacity=".72"/>`);
-  s.shape("M0 274 H800 V620 H0 Z", { fill: C.ultraWash, op: .45, ink: false });
-  s.line("M0 275 H800", .9);
-  waves(s, [300, 324, 350], 30, 800, 2);
-  // the quay, its rails, and the five gates every image passes through
+  washOnly(s, "M0 274 H800 V620 H0 Z", C.ultraWash, .4);
+  washOnly(s, "M0 272 H800 V278 H0 Z", "#ffffff", .55);
+  shimmer(s, 282, 372, 0, 800, "#ffffff", 18, 9);
+  waves(s, [300, 324, 350], 30, 800, 2, "#e9eef9");
+  // the quay in dressed stone, its rails, and the five gates every image passes through
   s.shape("M-10 380 H640 V432 H-10 Z", { fill: C.paper2, op: .95, w: 1.6 });
-  s.detail(`<path d="M-10 386 H640 V432 H-10 Z" fill="url(#hatchL)"/>`);
+  s.detail(`<path d="M-10 398 H640 M-10 415 H640" stroke="${C.graphite}" stroke-width=".7" opacity=".55"/>` + Array.from({ length: 40 }, (_, k) => `<path d="M${k * 32 + (k % 2 ? 16 : 0) - 10} ${k % 2 ? 398 : 381} v17" stroke="${C.graphite}" stroke-width=".6" opacity=".45"/>`).join("") + Array.from({ length: 20 }, (_, k) => `<path d="M${k * 32 + 6} 415 v17" stroke="${C.graphite}" stroke-width=".6" opacity=".45"/>`).join(""));
+  washOnly(s, "M-10 380 H640 V386 H-10 Z", C.ink, .12);
   s.line("M-10 381 H620 M612 372 H620 V381", 1.3);
   for (let x = 0; x < 620; x += 14) s.line(`M${x} 382 v4`, .6);
+  [[624, 380]].forEach(([x, y]) => { s.shape(`M${x - 4} ${y} V${y - 9} H${x + 4} V${y} Z`, { fill: C.graphite, op: .9, w: 1 }); s.shape(ell(x, y - 9, 6, 2.4), { fill: C.graphite, op: .9, w: 1 }); });
+  // cargo waiting on the quay
+  s.shape(rect(446, 356, 26, 24), { fill: C.ochreSoft, op: .95, w: 1.2 });
+  s.line("M446 356 L472 380 M472 356 L446 380", .6, C.ochre);
+  s.shape(rect(474, 362, 22, 18), { fill: C.sapSoft, op: .95, w: 1.2 });
+  s.shape(rect(451, 336, 18, 20), { fill: C.vermSoft, op: .95, w: 1.2 });
+  s.shape("M498 380 V362 Q505 358 512 362 V380 Q505 383 498 380 Z", { fill: C.ultraWash, op: .9, w: 1.1 });
+  s.line("M498 368 Q505 371 512 368 M498 375 Q505 378 512 375", .6);
   GATES.forEach(([gx, name], i) => {
     const top = i === 2 ? 304 : 296;
-    s.shape(rect(gx - 25, top + 12, 6, 380 - top - 12), { fill: C.ochreWash, op: .9, w: 1.1 });
-    s.shape(rect(gx + 19, top + 12, 6, 380 - top - 12), { fill: C.ochreWash, op: .9, w: 1.1 });
-    if (i !== 2) {
-      s.shape(rect(gx - 29, top, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
-      s.label(mono(gx - 5, top + 10.5, name, { size: 9, fill: C.ink }));
-    }
+    // posts with a shaded inner face on stone footings
+    [gx - 25, gx + 19].forEach(px => {
+      s.shape(rect(px, top + 12, 6, 380 - top - 12), { fill: C.ochreWash, op: .92, w: 1.1 });
+      washOnly(s, rect(px + 3.6, top + 13, 2.4, 380 - top - 14), C.ochre, .4);
+      s.shape(rect(px - 2, 371, 10, 9), { fill: C.paper2, op: .97, w: 1 });
+    });
+    if (i === 2) return;
+    // a tiled cap, the lintel with its name, and a medallion showing what the gate looks for
+    s.shape(`M${gx - 34} ${top} L${gx - 28} ${top - 7} H${gx + 28} L${gx + 34} ${top} Z`, { fill: C.vermWash, op: .9, w: 1.1 });
+    s.line(`M${gx - 30} ${top - 3.5} H${gx + 30}`, .5, C.verm);
+    s.shape(rect(gx - 29, top, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
+    s.label(mono(gx - 6, top + 10.5, name, { size: 9, fill: C.ink }));
+    s.line(`M${gx} ${top - 7} V${top - 12}`, 1.1);
+    s.shape(circ(gx, top - 25, 13.5), { fill: "#fffdf8", op: .98, w: 1.4 });
+    s.detail(`<circle cx="${gx}" cy="${top - 25}" r="11" fill="none" stroke="${C.ochreWash}" stroke-width="1"/>` + GATE_ICON[i](gx, top - 25));
   });
-  // the quay crane
+  // the quay crane: braced tower, operator's cab, counterweight
   s.shape(rect(532, 214, 14, 166), { fill: C.ochreWash, op: .95, w: 1.4 });
+  let brace = "M532 220";
+  for (let y = 220; y < 372; y += 16) brace += ` L546 ${y + 8} L532 ${y + 16}`;
+  s.line(brace, .6);
+  washOnly(s, rect(541, 215, 5, 164), C.ochre, .35);
+  s.shape(rect(548, 216, 26, 20), { fill: C.paper, op: .96, w: 1.2 });
+  s.shape(rect(552, 220, 18, 9), { fill: C.ultraSoft, op: .9, w: .8 });
   s.shape(rect(516, 206, 230, 10), { fill: C.ochreWash, op: .95, w: 1.4 });
   let truss = "M516 216";
   for (let x = 516; x < 742; x += 14) truss += ` L${x + 7} 206 L${x + 14} 216`;
@@ -864,7 +988,10 @@ function plateShip() {
   s.line("M539 206 V172 L744 206 M539 172 L516 206", 1.1);
   s.shape(rect(518, 216, 14, 18), { fill: C.graphite, op: .7, w: 1 });
   // the cluster's ship, one slot open on its top row
-  s.part("ship", () => { shipAt(s, 575.5, 600, .75, 0, { missing: true, cranePod: false, smoke: false }); s.live(puffs(402.3, 429)); });
+  s.part("ship", () => {
+    for (let k = 0; k < 5; k++) washOnly(s, ell(573 + (hash(k + 9) - .5) * 8, 604 + k * 4.6, 205 * (1 - k * .12), 1.7), C.hull, .3 * (1 - k * .14));
+    shipAt(s, 575.5, 600, .75, 0, { missing: true, cranePod: false, smoke: false }); s.live(puffs(402.3, 429));
+  });
   s.part("car", () => {
     s.shape("M571 362 H609 V368 H571 Z", { fill: C.graphite, op: .85, w: 1.2 });
     s.shape(circ(578, 375, 3.4), { fill: C.ink, op: .8, w: .9 });
@@ -891,12 +1018,15 @@ function plateShip() {
     s.detail(`<path d="M200 236 H260 V304 H200 Z" fill="url(#hatchL)"/>`);
     s.shape(rect(208, 248, 14, 12), { fill: C.ultraSoft, op: .9, w: 1 });
     s.shape(rect(238, 248, 14, 12), { fill: C.ultraSoft, op: .9, w: 1 });
+    s.line("M200 270 H260 M200 286 H260", .5, C.rule);
     s.shape(rect(201, 304, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
-    s.label(mono(224, 314.5, "CVE", { size: 9, fill: C.ink }));
-    s.label(mono(230, 282, "REBUILD", { size: 7.5 }));
+    s.label(mono(223, 314.5, "CVE", { size: 9, fill: C.ink }));
+    s.label(mono(230, 282, "REBUILD", { size: 8.5, fill: C.graphite }));
+    s.shape(circ(230, 228, 8.5), { fill: "#fffdf8", op: .98, w: 1.1 });
+    s.detail(GATE_ICON[2](230, 227.5).replace('stroke-width="1.2"', 'stroke-width="1" transform="translate(230 227.5) scale(.62) translate(-230 -227.5)"'));
   });
   s.fg(`<ellipse cx="575" cy="604" rx="250" ry="12" fill="${C.ultraWash}" opacity=".55"/>`);
-  waves(s, [612], 300, 800, 2);
+  waves(s, [612], 300, 800, 2, "#e9eef9");
   return s.svg("0 0 800 620", "The container quay: an image rides through five gates, is rebuilt when one finds a CVE, and is loaded onto the cluster's ship.");
 }
 
@@ -917,20 +1047,26 @@ function bucketAt(s, x, y) {
 function plateGovern() {
   const s = Scene();
   s.bgRaw(`<rect x="-40" y="-40" width="880" height="420" fill="url(#gNight)"/>`);
-  s.shape(circ(130, 86, 22), { fill: C.moon, op: .95, w: 1.2 });
-  s.shape(circ(141, 80, 19), { fill: C.night, op: 1, ink: false });
-  s.detail([[60, 40], [210, 60], [260, 30], [330, 90], [380, 44], [470, 70], [520, 26], [590, 58], [760, 40], [430, 120], [300, 140], [560, 128]]
-    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.6}" fill="${C.moon}"/>`).join(""));
-  s.shape("M0 318 L80 262 L140 290 L230 214 L300 276 L380 240 L450 282 L520 236 L600 286 L700 250 L800 300 V334 H0 Z", { fill: C.hull, op: .9, w: 1.1 });
-  s.shape("M214 228 L230 214 L248 232 L238 228 L230 236 L222 228 Z", { fill: C.ultraSoft, op: .9, w: .8 });
-  s.shape("M504 250 L520 236 L536 252 L527 248 L520 256 L512 248 Z", { fill: C.ultraSoft, op: .9, w: .8 });
+  s.bg(130, 86, 70, 60, C.moon, .22);
+  clouds(s, [[300, 150, 160, 12, C.ultraWash, .3], [620, 110, 130, 10, C.ultraWash, .25]]);
+  washOnly(s, circ(130, 86, 22), C.moon, .97);
+  washOnly(s, circ(141, 80, 19), "#22346a", 1);
+  s.detail([[60, 40], [210, 60], [260, 30], [330, 90], [380, 44], [470, 70], [520, 26], [590, 58], [760, 40], [430, 120], [300, 140], [560, 128], [30, 150], [640, 30], [720, 110], [180, 190]]
+    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.7}" fill="${C.moon}" opacity="${i % 4 ? .8 : 1}"/>` + (i % 5 ? "" : `<path d="M${x - 4} ${y} H${x + 4} M${x} ${y - 4} V${y + 4}" stroke="${C.moon}" stroke-width=".6" opacity=".8"/>`)).join(""));
+  range(s, [[-40, 290], [60, 262], [150, 276], [250, 240], [340, 266], [440, 236], [540, 262], [640, 244], [740, 268], [840, 250]], 334, { fill: "url(#gHillN)", op: .6, bg: true, seed: 13 });
+  range(s, [[-40, 318], [80, 264], [140, 290], [230, 216], [300, 276], [380, 242], [450, 282], [520, 238], [600, 286], [700, 252], [840, 300]], 334, { fill: "url(#gHillN)", shade: "#17224a", snow: 250, snowFill: C.ultraSoft, seed: 17 });
+  s.fg(`<ellipse cx="400" cy="330" rx="520" ry="9" fill="${C.ultraWash}" opacity=".3"/>`);
   s.bgRaw(`<rect x="-30" y="330" width="860" height="330" fill="url(#gSea)" opacity=".9"/>`);
-  s.shape("M0 332 H800 V620 H0 Z", { fill: C.night, op: .55, ink: false });
-  s.line("M0 333 H800", .9);
-  waves(s, [372, 404, 520, 560, 600], 220, 800, 2, C.ultraSoft);
+  washOnly(s, "M0 332 H800 V620 H0 Z", C.night, .55);
+  washOnly(s, "M0 330 H800 V335 H0 Z", C.ultraWash, .45);
+  shimmer(s, 340, 600, 220, 800, C.ultraWash, 18, 11, .35);
+  waves(s, [372, 404, 520, 560, 600], 220, 800, 2, "#8da0d4");
   // the harbour wall, its SSH gate and the glitching outflow pipe
   s.shape("M0 360 H196 V424 H0 Z", { fill: C.graphite, op: .85, w: 1.5 });
-  s.detail(`<path d="M0 368 H196 M0 384 H196 M0 400 H196 M0 416 H196" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`);
+  s.detail(`<path d="M0 368 H196 M0 384 H196 M0 400 H196 M0 416 H196" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>` + Array.from({ length: 28 }, (_, k) => { const row = k % 4, x = (Math.floor(k / 4) * 30 + (row % 2 ? 15 : 0)) % 196; return `<path d="M${x} ${368 + row * 16} v16" stroke="${C.ink}" stroke-width=".6" opacity=".45"/>`; }).join(""));
+  washOnly(s, "M0 360 H196 V366 H0 Z", C.ultraSoft, .3);
+  [[20, 423], [64, 423], [150, 423]].forEach(([x, y]) => washOnly(s, ell(x, y, 12, 3), C.sapWash, .6));
+  reflect(s, 0, 196, 424, C.graphite, 5, .3, 21);
   s.shape(rect(186, 386, 28, 12), { fill: C.ochre, op: .9, w: 1.3 });
   s.shape(rect(48, 300, 8, 60), { fill: C.graphite, op: .95, w: 1.2 });
   s.shape(rect(124, 300, 8, 60), { fill: C.graphite, op: .95, w: 1.2 });
@@ -944,12 +1080,22 @@ function plateGovern() {
   });
   leaf("leafL", 56, 90); leaf("leafR", 124, 90);
   // the lighthouse on its rock
+  reflect(s, 610, 780, 424, C.graphite, 5, .3, 23);
+  for (let k = 0; k < 9; k++) washOnly(s, ell(690 + (hash(k + 31) - .5) * 10, 432 + k * 7, 16 - k, 1.5), C.moon, .4 * (1 - k * .09));
   s.shape("M600 424 Q640 380 700 382 Q756 384 790 424 Z", { fill: C.graphite, op: .9, w: 1.4 });
+  s.line("M620 414 q10 -6 22 -4 M700 396 q20 0 34 10 M650 404 q8 -3 16 -2", .7, C.ink);
   s.shape("M668 384 L676 200 H704 L712 384 Z", { fill: C.paper, op: .95, w: 1.5 });
+  washOnly(s, "M696 201 H704 L712 383 H702 Z", C.ultraSoft, .55);
   s.shape("M672.6 300 L674.4 260 H705.6 L707.4 300 Z", { fill: C.vermWash, op: .9, w: 1 });
   s.shape("M670.8 350 L671.8 330 H708.2 L709.2 350 Z", { fill: C.vermWash, op: .9, w: 1 });
+  [[686, 228], [686, 314], [685, 356]].forEach(([x, y]) => s.shape(rect(x, y, 8, 10), { fill: C.moon, op: .9, w: .9 }));
+  s.shape(rect(683, 366, 14, 18), { fill: C.hull, op: .9, w: 1 });
+  s.shape(rect(664, 199, 52, 5), { fill: C.ink, op: .85, w: 1 });
+  s.line("M666 199 V191 H714 V199 M674 199 V191 M682 199 V191 M690 199 V191 M698 199 V191 M706 199 V191", .7);
   s.shape(rect(672, 176, 36, 24), { fill: C.moon, op: .95, w: 1.3 });
+  s.line("M684 176 V199 M696 176 V199", .6);
   s.shape("M666 176 L690 158 L714 176 Z", { fill: C.verm, op: .9, w: 1.3 });
+  s.shape(circ(690, 156, 2.4), { fill: C.ink, op: .9, w: .8 });
   s.label(mono(690, 402, "CUSTODIAN", { size: 7.5, fill: C.paper }));
   // the buckets the glitch will spill, each with the tag the light gives it
   BUCKETS.forEach(([x, y], i) => {
@@ -984,26 +1130,41 @@ const SICK = W4(504, 238), PIVOT = W4(613, 270), TIP = W4(482, 184), TENDER_A = 
 function plateHeal() {
   const s = Scene();
   s.bgRaw(`<ellipse cx="400" cy="200" rx="470" ry="230" fill="url(#gDay)" opacity=".85"/>`);
-  s.bg(640, 250, 110, 70, C.vermSoft, .55);
-  s.shape(circ(640, 262, 26), { fill: C.vermWash, op: .85, w: 1.2 });
-  s.shape("M160 330 L230 276 L290 304 L370 246 L440 296 L520 262 L600 300 L690 268 L800 318 V342 H160 Z", { fill: C.ultraSoft, op: .8, w: 1.1 });
-  s.shape("M356 258 L370 246 L386 260 L377 257 L370 264 L362 256 Z", { fill: C.paper, op: .95, w: .9 });
+  s.bg(640, 250, 170, 100, C.vermSoft, .6);
+  clouds(s, [[260, 150, 150, 18, C.vermSoft, .7], [520, 104, 170, 20, "#ffffff", .6], [720, 196, 110, 12, C.ochreSoft, .75], [430, 214, 110, 10, C.vermSoft, .55], [110, 80, 100, 14, "#ffffff", .55]]);
+  washOnly(s, circ(640, 262, 25), C.vermWash, .9);
+  range(s, [[120, 312], [220, 286], [300, 300], [380, 270], [470, 292], [560, 268], [650, 294], [740, 276], [840, 300]], 342, { fill: "url(#gHillD)", op: .7, bg: true, seed: 19 });
+  range(s, [[120, 336], [230, 278], [290, 306], [370, 248], [440, 298], [520, 264], [600, 302], [690, 270], [840, 322]], 342, { fill: "url(#gHillD)", shade: "#8d7fb0", snow: 280, snowFill: "#fdf1ea", seed: 23 });
+  s.fg(`<ellipse cx="460" cy="338" rx="420" ry="9" fill="${C.vermSoft}" opacity=".5"/>`);
+  birds(s, [[330, 190, 1], [350, 198, .8], [740, 120, .9]]);
   s.bgRaw(`<rect x="-30" y="338" width="860" height="320" fill="url(#gSea)" opacity=".75"/>`);
-  s.shape("M0 340 H800 V620 H0 Z", { fill: C.ultraWash, op: .4, ink: false });
-  s.line("M150 341 H800", .9);
-  waves(s, [372, 404, 560, 596], 160, 800, 2);
+  washOnly(s, "M0 340 H800 V620 H0 Z", C.ultraWash, .4);
+  washOnly(s, "M150 338 H800 V344 H150 Z", C.vermSoft, .6);
+  // the low sun lays a road of light across the water
+  for (let k = 0; k < 14; k++) washOnly(s, ell(640 + (hash(k + 41) - .5) * 14, 348 + k * 7.5, 26 - k * 1.2 + hash(k) * 8, 1.6), k % 3 ? C.vermSoft : C.ochreSoft, .7 * (1 - k * .05));
+  shimmer(s, 350, 600, 180, 800, "#fff4ee", 16, 29, .4);
+  waves(s, [372, 404, 560, 596], 160, 800, 2, "#f1e2dc");
   // the cliff, and the on-call office where the human keeps the veto
-  s.shape("M0 300 Q60 296 150 322 Q170 380 160 470 Q150 560 176 620 H0 Z", { fill: C.sapWash, op: .85, w: 1.5 });
-  s.detail(`<path d="M0 310 Q60 306 148 330 Q166 386 156 470 Q146 560 170 620 H0 Z" fill="url(#hatchL)"/>`);
+  s.shape("M0 300 Q60 296 150 322 Q170 380 160 470 Q150 560 176 620 H0 Z", { fill: C.sapWash, op: .85, ink: false });
+  washOnly(s, "M110 316 Q150 322 160 360 Q170 420 160 470 Q150 560 176 620 H120 Q130 520 136 450 Q140 380 110 316 Z", C.sap, .3);
+  s.detail(`<path d="M0 310 Q60 306 148 330 Q166 386 156 470 Q146 560 170 620 H0 Z" fill="url(#hatchL)" opacity=".7"/><path d="M20 420 q40 -8 90 4 M10 480 q50 -6 120 6 M30 540 q40 -6 110 4" stroke="${C.sap}" stroke-width=".8" fill="none" opacity=".6"/>`);
+  [[10, 304], [40, 300], [126, 314], [148, 324]].forEach(([x, y]) => s.line(`M${x} ${y} l2 -7 M${x + 3} ${y} l1 -9 M${x + 6} ${y} l-1 -6`, .8, C.sap));
+  deodar(s, 16, 344, 64); deodar(s, 132, 342, 50);
   s.shape("M24 340 L72 318 L120 340 Z", { fill: C.vermWash, op: .9, w: 1.3 });
+  s.line("M36 334 H108 M48 328 H96", .6, C.verm);
   s.shape(rect(30, 338, 84, 42), { fill: C.paper, op: .96, w: 1.4 });
   s.shape(rect(42, 350, 26, 18), { fill: C.moon, op: .9, w: 1.2 });
+  s.line("M55 350 V368", .6);
   s.shape("M50 368 Q50 358 55 358 Q60 358 60 368 Z", { fill: C.graphite, op: .85, w: .8 });
   s.shape(circ(55, 355.5, 3.2), { fill: C.graphite, op: .85, w: .8 });
   s.shape(rect(86, 352, 18, 28), { fill: C.hull, op: .85, w: 1.2 });
+  s.detail(`<circle cx="101" cy="367" r="1.3" fill="${C.ochreWash}"/>`);
   s.label(mono(95, 348, "ON CALL", { size: 7, fill: C.ink }));
   // the cluster's ship, with its crane boom and one container drawn apart so they can move
-  s.part("ship", () => { s.at(SHIP4, () => drawShip(s, { cranePod: false, smoke: false, boom: false, skip: 6 })); s.live(puffs(...W4(169, 166))); });
+  s.part("ship", () => {
+    for (let k = 0; k < 5; k++) washOnly(s, ell(470 + (hash(k + 51) - .5) * 8, 504 + k * 4.6, 225 * (1 - k * .12), 1.7), C.hull, .3 * (1 - k * .14));
+    s.at(SHIP4, () => drawShip(s, { cranePod: false, smoke: false, boom: false, skip: 6 })); s.live(puffs(...W4(169, 166)));
+  });
   s.part("pod", () => s.at(SHIP4, () => pod(s, 504, 238, POD[2], false)));
   s.part("podRed", () => s.at(SHIP4, () => pod(s, 504, 238, C.vermWash, false)), ' opacity="0"');
   s.part("boom", () => s.at(SHIP4, () => {
@@ -1016,7 +1177,9 @@ function plateHeal() {
   }));
   // the tender that brings the fix, with the fresh container on its deck
   s.part("tender", () => {
+    for (let k = 0; k < 4; k++) washOnly(s, ell(565, 543 + k * 4.4, 50 * (1 - k * .14), 1.5), C.sap, .28 * (1 - k * .15));
     s.shape("M512 522 H618 L610 540 H520 Q512 534 512 522 Z", { fill: C.sapWash, op: .92, w: 1.4 });
+    s.line("M515 528 H614", .6, C.paper);
     s.shape(rect(592, 500, 20, 22), { fill: C.paper, op: .95, w: 1.2 });
     s.shape(rect(596, 505, 12, 7), { fill: C.moon, w: .8 });
     s.line("M602 500 V480", 1.1);
@@ -1371,7 +1534,8 @@ if (!reduce && window.gsap) {
       // the vessel's blocks are placed by their keel: where it is, how big, how tilted
       const setBlock = (el, kx, ky, sc = 1, rot = 0) => el.setAttribute("transform", `translate(${r1(kx)} ${r1(ky)}) rotate(${r1(rot)}) scale(${sc}) translate(${-KEEL[0]} ${-KEEL[1]})`);
       const V = { kx: KEEL[0], ky: KEEL[1], s: 1, r: 0 }, HOME = { ...V };
-      const applyV = () => blocks.forEach(b => setBlock(b, V.kx, V.ky, V.s, V.r));
+      const refl = A("n-refl");
+      const applyV = () => [...blocks, refl].forEach(b => setBlock(b, V.kx, V.ky, V.s, V.r));
       const draw = () => {
         gsap.set(trolley, { x: crane.T }); gsap.set(hook, { x: crane.T, y: crane.H });
         cable.setAttribute("x1", crane.T); cable.setAttribute("x2", crane.T); cable.setAttribute("y2", crane.H);
@@ -1386,7 +1550,7 @@ if (!reduce && window.gsap) {
       };
 
       // the yard at rest: an empty cradle, two vessels in the catalog
-      tl.set(blocks, { opacity: 0 }, 0).call(() => { Object.assign(V, HOME); applyV(); }, null, .005)
+      tl.set([...blocks, A("n-refl")], { opacity: 0 }, 0).call(() => { Object.assign(V, HOME); applyV(); }, null, .005)
         .set([boatB, boatC], { x: 0 }, 0).set(cradle, { x: 0, y: 0 }, 0).set(plan, { opacity: 0 }, 0)
         .set(needle, { rotation: -80, svgOrigin: G }, 0).set([lines, tick], { strokeDashoffset: 1 }, 0)
         .set(crane, { T: OFF, H: CARRY, onComplete: draw }, 0);
@@ -1442,7 +1606,8 @@ if (!reduce && window.gsap) {
         .fromTo(ring, { scale: .3, opacity: 1, svgOrigin: "560 586" }, { scale: 1.7, opacity: 0, duration: .9, ease: "power2.out", immediateRender: false }, L + 1.8)
         .to(V, { ...pose(560, 588, 1, 3), duration: .45, ease: "sine.out" }, L + 1.83)
         .to(V, { ...pose(560, 584), duration: .6, ease: "sine.inOut" }, L + 2.28)
-        .set(splash, { opacity: 0 }, L + 2.7);
+        .set(splash, { opacity: 0 }, L + 2.7)
+        .fromTo(refl, { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, L + 2.0);
 
       // 6. it motors out to the jetty and moors; the cradle is winched home
       const M = L + 2.9;
@@ -1460,7 +1625,7 @@ if (!reduce && window.gsap) {
         .to(needle, { rotation: -80, svgOrigin: G, duration: .6, ease: "power2.inOut" }, N + .4);
       beat(-1, N + 2.4);
       // the newest vessel now sits where the one before it sat: swap them back unseen
-      tl.set(blocks, { opacity: 0 }, N + 3).call(() => { Object.assign(V, HOME); applyV(); }, null, N + 3).set([boatB, boatC], { x: 0 }, N + 3).to({}, { duration: .01 }, N + 3);
+      tl.set([...blocks, refl], { opacity: 0 }, N + 3).call(() => { Object.assign(V, HOME); applyV(); }, null, N + 3).set([boatB, boatC], { x: 0 }, N + 3).to({}, { duration: .01 }, N + 3);
     },
 
     ship(tl, A, q, add, beat) {
