@@ -1047,10 +1047,12 @@ function bucketAt(s, x, y) {
 function plateGovern() {
   const s = Scene();
   s.bgRaw(`<rect x="-40" y="-40" width="880" height="420" fill="url(#gNight)"/>`);
-  s.bg(130, 86, 70, 60, C.moon, .22);
+
   clouds(s, [[300, 150, 160, 12, C.ultraWash, .3], [620, 110, 130, 10, C.ultraWash, .25]]);
   washOnly(s, circ(130, 86, 22), C.moon, .97);
-  washOnly(s, circ(141, 80, 19), "#22346a", 1);
+  washOnly(s, circ(141, 80, 19), "#1f2d5c", 1);
+  // the moon's glow lies over the whole disc, so the shadowed part reads as sky
+  s.fg(`<circle cx="130" cy="86" r="48" fill="${C.moon}" opacity=".16"/>`);
   s.detail([[60, 40], [210, 60], [260, 30], [330, 90], [380, 44], [470, 70], [520, 26], [590, 58], [760, 40], [430, 120], [300, 140], [560, 128], [30, 150], [640, 30], [720, 110], [180, 190]]
     .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.7}" fill="${C.moon}" opacity="${i % 4 ? .8 : 1}"/>` + (i % 5 ? "" : `<path d="M${x - 4} ${y} H${x + 4} M${x} ${y - 4} V${y + 4}" stroke="${C.moon}" stroke-width=".6" opacity=".8"/>`)).join(""));
   range(s, [[-40, 290], [60, 262], [150, 276], [250, 240], [340, 266], [440, 236], [540, 262], [640, 244], [740, 268], [840, 250]], 334, { fill: "url(#gHillN)", op: .6, bg: true, seed: 13 });
