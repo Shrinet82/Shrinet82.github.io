@@ -123,6 +123,18 @@ svg.ill{display:block;width:100%;height:auto;overflow:visible}
 .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .links a{font:700 19px var(--hand);text-decoration:none;color:var(--ultra);background:linear-gradient(var(--ochreSoft),var(--ochreSoft)) 0 88%/100% .35em no-repeat;transition:background-size .25s}
 .links a:hover{background-size:100% 100%}
+/* a plate: the story on the left page, its painting on the right */
+.plate h2{font:700 clamp(28px,2.6vw,40px)/1.1 var(--hand);margin:6px 0 10px}
+.plate .stat{display:flex;align-items:flex-end;gap:14px;margin:8px 0 4px}
+.plate .stat span{font-size:16.5px;line-height:1.3;color:var(--graphite);max-width:20ch;padding-bottom:12px}
+.beats{counter-reset:b;display:grid;gap:2px;margin:10px 0 0;border-top:1px dashed var(--rule);padding-top:10px}
+.beats li{counter-increment:b;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:17px;line-height:1.35;color:var(--graphite);padding:3px 6px;border-radius:4px;transition:background-color .35s,color .35s}
+.beats li::before{content:counter(b);display:grid;place-items:center;width:24px;height:24px;border:1.3px solid var(--ink);border-radius:50%;font:700 14px/1 var(--hand);color:var(--ink);background:var(--paper);margin-top:1px}
+.beats li b{color:var(--ink)}
+.beats li.on{background:var(--ochreSoft);color:var(--ink)}
+.plate .stack{color:var(--faint);margin-top:14px}
+.plate-fig{display:flex;flex-direction:column;gap:8px}
+.plate-fig .draw svg.ill{max-height:100%}
 
 
 /* taped notes */
@@ -249,6 +261,10 @@ body.flip .study .draw svg.ill{max-height:118px}
 body.flip .study p{font-size:15px;line-height:1.35}
 body.flip .study h3{font-size:20px}
 body.flip .ribbon{height:100%}
+body.flip .page > .plate-fig{flex:1 1 auto;min-height:0}
+body.flip .plate-fig .draw{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+body.flip .plate-fig svg.ill{width:100%;height:100%}
+body.flip .plate .beats li{font-size:16px;padding:2px 6px}
 .fleaf{position:fixed;z-index:30;pointer-events:none;transform-style:preserve-3d}
 .fface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
 .fface.back{transform:rotateY(180deg)}
@@ -469,6 +485,8 @@ function Scene() {
       const prev = L; L = { wash: [], pencil: [], ink: [], detail: [], label: [] };
       fn(); groups.push({ life, origin, extra, L }); L = prev;
     },
+    // a part a plate's story moves by name; attrs can start it hidden
+    part(name, fn, attrs = "") { api.group("act", "0 0", fn, ` data-a="${name}"${attrs}`); },
     live(m) { L.detail.push(m); },
     shape(d, o = {}) {
       if (o.fill) L.wash.push(`<path d="${d}" fill="${o.fill}" fill-opacity="${o.op ?? 0.82}"${tr()}/>`);
@@ -707,14 +725,120 @@ function stamp(c, i) {
 }
 
 /* ---------- the plates ----------
-   Plates I to IV are blank pages, waiting to be redrawn. */
+   Each plate is one spread: the story on the left page, a painting on the
+   right that acts it out on a loop. The parts that move are drawn once, in
+   the same washes and ink, and each loop ends exactly where it began. */
 const mono = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${o.size ?? 9}" fill="${o.fill ?? C.faint}" text-anchor="${o.anchor ?? "middle"}"${o.cls ? ` class="${o.cls}"` : ""}>${t}</text>`;
 const PLATE_N = ["I", "II", "III", "IV"];
-$("#plates").innerHTML = PLATE_N.map((n, i) => `<p class="cap mono">Plate ${n}</p>
-  <section class="book" id="plate-${i + 1}" aria-label="Plate ${n}">
-    <div class="page l"><span class="folio">${3 + i * 2}</span></div>
-    <div class="page r"><span class="folio">${4 + i * 2}</span></div>
-  </section>`).join("");
+
+// a small yard vessel, drawn round its keel: hull, cabin with mast, and a bucket of cargo
+function vessel(s, part = "all") {
+  const all = part === "all";
+  if (all || part === "hull") {
+    s.shape("M-50 -26 H54 L44 0 H-40 Q-49 -8 -50 -26 Z", { fill: C.hull, op: .88, w: 1.6 });
+    s.shape("M-47 -9 H48.6 L44 0 H-40 Q-45 -3 -47 -9 Z", { fill: C.vermWash, op: .9, w: 1.1 });
+    s.detail(`<path d="M-49 -21 H52" stroke="${C.paper}" stroke-width="1.4" fill="none"/>`);
+  }
+  if (all || part === "cabin") {
+    s.shape(rect(-36, -50, 40, 24), { fill: C.paper, op: .95, w: 1.4 });
+    s.shape(rect(-39, -54, 46, 4), { fill: C.ink, op: .8, w: 1 });
+    [-31, -21, -11].forEach(x => s.shape(rect(x, -44, 6, 6), { fill: C.moon, w: .9 }));
+    s.line("M-16 -54 V-80", 1.3);
+    s.shape("M-16 -80 L2 -75.5 L-16 -71 Z", { fill: C.verm, op: .9, w: 1 });
+  }
+  if (all || part === "pail") {
+    s.shape("M14 -44 H38 L35 -26 H17 Z", { fill: C.ultraWash, op: .92, w: 1.3 });
+    s.line("M15 -44 Q26 -58 37 -44", 1.1);
+  }
+}
+
+/* Plate I. The shipyard: an order at the yard office becomes a vessel on the
+   golden path, and the vessel moors itself in the catalog. */
+const ramp = x => r1(440 + .4286 * (x - 220));
+const KEEL = [360, 472];
+function plateProvision() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="400" cy="190" rx="470" ry="230" fill="url(#gDay)" opacity=".8"/>`);
+  s.bg(690, 110, 70, 56, C.moon, .5);
+  s.shape(circ(690, 104, 24), { fill: C.moon, op: .9, w: 1.2 });
+  // Kalpa's peaks across the water
+  s.shape("M0 352 L70 290 L118 318 L196 236 L262 300 L318 268 L404 196 L478 282 L540 250 L610 304 L690 262 L800 330 V362 H0 Z", { fill: C.ultraSoft, op: .8, w: 1.1 });
+  s.shape("M180 254 L196 236 L214 256 L204 252 L197 260 L189 251 Z", { fill: C.paper, op: .95, w: .9 });
+  s.shape("M386 216 L404 196 L426 222 L414 216 L405 226 L396 215 Z", { fill: C.paper, op: .95, w: .9 });
+  s.shape("M526 262 L540 250 L556 264 L547 261 L540 268 L533 260 Z", { fill: C.paper, op: .95, w: .9 });
+  s.bgRaw(`<rect x="-30" y="358" width="860" height="300" fill="url(#gSea)" opacity=".72"/>`);
+  s.shape("M0 360 H800 V620 H0 Z", { fill: C.ultraWash, op: .45, ink: false });
+  s.line("M0 361 H800", .9);
+  waves(s, [384, 410, 446], 490, 800, 2);
+  // the yard, and the golden path running down into the sea
+  s.shape("M0 440 H220 L640 620 H0 Z", { fill: C.ochreSoft, op: .9, w: 1.6 });
+  s.detail(`<path d="M0 446 H214 L620 620 H0 Z" fill="url(#hatchL)" opacity=".6"/>`);
+  s.shape("M220 440 L640 620 L606 620 L214 452 Z", { fill: C.ochreWash, op: .92, w: 1.4 });
+  for (let x = 236; x < 600; x += 24) s.line(`M${x} ${ramp(x)} L${x - 4} ${r1(ramp(x) + 11)}`, .8);
+  s.label(hand(262, 502, "the golden path", { size: 17, weight: 700, fill: C.ochre, rot: 23.2 }));
+  // the yard office, where the order comes in
+  s.shape("M6 386 L79 356 L152 386 Z", { fill: C.vermWash, op: .9, w: 1.5 });
+  s.shape(rect(14, 384, 130, 56), { fill: C.paper, op: .95, w: 1.6 });
+  s.shape(rect(24, 389, 62, 13), { fill: C.ultra, op: .9, w: 1.1 });
+  s.label(mono(55, 398.5, "BACKSTAGE", { size: 8, fill: C.paper }));
+  s.shape(rect(24, 406, 62, 30), { fill: C.ultraSoft, op: .8, w: 1.3 });
+  s.shape(rect(100, 396, 30, 44), { fill: C.hull, op: .85, w: 1.3 });
+  // the gantry over the slip, its operator's cab and the cost gauge on its leg
+  s.shape(rect(-10, 250, 492, 12), { fill: C.ochreWash, op: .95, w: 1.6 });
+  let truss = "M-10 262";
+  for (let x = -10; x < 476; x += 16) truss += ` L${x + 8} 250 L${x + 16} 262`;
+  s.line(truss, .7);
+  s.shape(`M244 262 H256 V${ramp(256)} H244 Z`, { fill: C.ochreWash, op: .95, w: 1.4 });
+  s.shape(`M464 262 H476 V${ramp(476)} H464 Z`, { fill: C.ochreWash, op: .95, w: 1.4 });
+  s.line(`M256 276 L464 316 M256 316 L464 276`, .6);
+  s.shape(rect(212, 262, 30, 24), { fill: C.paper, op: .95, w: 1.3 });
+  s.shape(rect(218, 267, 18, 10), { fill: C.ultraSoft, op: .9, w: .9 });
+  s.shape(rect(446, 376, 48, 60), { fill: C.paper, op: .97, w: 1.3 });
+  s.shape(circ(470, 400, 17), { fill: C.paper, w: 1.2 });
+  s.detail(`<path d="M455.3 391.5 A17 17 0 0 1 470 383" stroke="${C.sapWash}" stroke-width="5" fill="none"/><path d="M470 383 A17 17 0 0 1 484.7 391.5" stroke="${C.vermWash}" stroke-width="5" fill="none"/>`);
+  s.label(mono(470, 429, "COST", { size: 8.5 }));
+  // the catalog jetty, two vessels already in
+  s.shape("M540 478 H800 V486 H540 Z", { fill: C.ochreWash, op: .85, w: 1.3 });
+  [548, 624, 704, 784].forEach(x => s.line(`M${x} 486 V504`, 1.2));
+  s.line("M520 478 V440", 1.3);
+  s.shape(rect(490, 424, 62, 18), { fill: C.paper, op: .97, w: 1.2 });
+  s.label(mono(521, 436.5, "CATALOG", { size: 8.5, fill: C.ink }));
+  const berth = (name, x) => s.part(name, () => s.at(`translate(${x} 488) scale(.7)`, () => vessel(s)));
+  berth("boatB", 678); berth("boatC", 758);
+  // the order's plan, the cradle, and the new vessel's three blocks
+  s.part("plan", () => s.detail(`<g transform="translate(${KEEL})" fill="none" stroke="${C.ultra}" stroke-width="1.3" stroke-dasharray="5 4"><path d="M-50 -26 H54 L44 0 H-40 Q-49 -8 -50 -26 Z"/><path d="M-36 -26 V-54 H7 V-26 M14 -44 H38 L35 -26 M-16 -54 V-80"/></g>`), ' opacity="0"');
+  s.part("cradle", () => s.shape(`M306 472 H418 V${ramp(418)} L306 ${ramp(306)} Z`, { fill: C.ochre, op: .8, w: 1.3 }));
+  ["hull", "cabin", "pail"].forEach(p => s.part("n-" + p, () => s.at(`translate(${KEEL})`, () => vessel(s, p))));
+  // the sea closes over the foot of the slip, in front of whatever floats there
+  s.part("front", () => {
+    s.shape("M470 602 Q 540 572 620 578 T 800 572 V620 H470 Z", { fill: C.ultraWash, op: .78, w: 1 });
+    waves(s, [592, 608], 500, 800, 2);
+  });
+  return s.svg("0 0 800 620", "The shipyard: an order at the Backstage office is planned, priced and built on the golden path, launched, and moored in the catalog.");
+}
+
+const PLATES = [
+  { id: "provision", art: plateProvision, stat: ["45 → 8 min", C.ultra, "to provision an S3 bucket, from the form to the catalog"],
+    fig: "The golden path. An order goes in at the yard office; a priced, built and catalogued vessel comes out at the jetty.",
+    beats: [["One form.", "Backstage takes the order. No ticket queue."], ["A plan.", "Terraform draws the outline first."], ["A price.", "Infracost reads the plan before anything is built."],
+      ["The build.", "GitHub Actions applies it, keyless over OIDC."], ["Launch.", "Down the golden path in eight minutes."], ["Moored.", "It lands in the catalog by itself."]] },
+  { id: "ship" }, { id: "govern" }, { id: "heal" },
+];
+const plateLeft = (p, f, n) => `<div class="plate-head mono"><span>Plate ${n} · ${esc(f.verb)}</span><span>${esc(f.name)}</span></div>
+  <h2>${esc(f.line)}</h2>
+  <p class="margin-note">${esc(f.body)}</p>
+  ${p.stat ? `<div class="stat">${paint(p.stat[0], p.stat[1], 60)}<span>${esc(p.stat[2])}</span></div>` : ""}
+  ${p.beats ? `<ol class="beats" aria-label="What happens in the painting">${p.beats.map(([b, t]) => `<li><span><b>${esc(b)}</b> ${esc(t)}</span></li>`).join("")}</ol>` : ""}
+  <p class="stack mono">${f.stack.map(esc).join(" · ")}</p>
+  <div class="links">${f.links.map(([t, h]) => `<a href="${S.url(h)}">${esc(t)} ↗</a>`).join("")}</div>`;
+$("#plates").innerHTML = PLATES.map((p, i) => {
+  const f = S.flagships.find(x => x.id === p.id), n = PLATE_N[i];
+  return `<p class="cap mono">Plate ${n} · ${esc(f.verb)}</p>
+  <section class="book plate" id="plate-${i + 1}" aria-label="Plate ${n}: ${esc(f.name)}">
+    <div class="page l">${plateLeft(p, f, n)}<span class="folio">${3 + i * 2}</span></div>
+    <div class="page r">${p.art ? `<figure class="plate-fig"><div class="draw">${p.art().replace('<svg class="ill"', `<svg class="ill" data-plate="${p.id}"`)}</div><figcaption class="margin-note"><span class="mono" style="color:var(--faint)">Fig. ${3 + i * 2}</span>&nbsp; ${esc(p.fig)}</figcaption></figure>` : ""}<span class="folio">${4 + i * 2}</span></div>
+  </section>`;
+}).join("");
 $("#ill-cover").innerHTML = coverShip();
 
 const TOC = [...PLATE_N.map((n, i) => [`#plate-${i + 1}`, `Plate ${n}`, 3 + i * 2]),
@@ -996,6 +1120,130 @@ if (!reduce && window.gsap) {
     const add = m => svg.insertAdjacentHTML("beforeend", `<g class="S-anim">${m}</g>`);
     const tl = make(svg, add); tl.pause();
     new IntersectionObserver(([e]) => e.isIntersecting ? tl.play() : tl.pause(), { threshold: .4 }).observe(svg);
+  });
+
+  /* ---------- the plates, each painting acting out its story ----------
+     Every loop arrives, acts and leaves, and ends in the state it began in,
+     so the repeat is invisible. Arrivals ease out, moves across the picture
+     ease in and out, machines run steady, and exits are quicker than
+     entrances. The numbered beat on the left page lights as it happens. */
+  const STORY = {
+    provision(tl, A, q, add, beat) {
+      const drops = [[-16, -20], [-7, -30], [4, -32], [13, -24], [22, -14], [-24, -10]];
+      add(`<rect class="glow" x="24" y="406" width="62" height="30" fill="${C.moon}" stroke="${C.ink}" stroke-width="1.2" opacity="0"/>
+        <g class="form" opacity="0"><rect x="44" y="409" width="22" height="24" fill="#fffdf8" stroke="${C.ink}" stroke-width="1"/>${[414, 419, 424].map(y => `<path class="fl" d="M47 ${y} H63" stroke="${C.graphite}" stroke-width="1.1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join("")}<path class="fk" d="M48 428 l2.5 2.5 l5 -5" stroke="${C.sap}" stroke-width="1.7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+        <g class="plane" opacity="0"><path d="M-10 -5 L11 0 L-10 5 L-6 0 Z" fill="#fffdf8" stroke="${C.ink}" stroke-width="1" stroke-linejoin="round"/><path d="M-6 0 H11" stroke="${C.ink}" stroke-width=".7"/></g>
+        <circle class="cablamp" cx="206" cy="274" r="4" fill="${C.faint}" stroke="${C.ink}" stroke-width=".8"/>
+        <line class="needle" x1="470" y1="400" x2="470" y2="386" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/><circle cx="470" cy="400" r="2.4" fill="${C.ink}"/>
+        <circle class="costlamp" cx="485" cy="425" r="3.6" fill="${C.faint}" stroke="${C.ink}" stroke-width=".7"/>
+        <line class="cable" x1="-80" y1="272" x2="-80" y2="280" stroke="${C.ink}" stroke-width="1.1"/>
+        <g class="trolley"><rect x="-15" y="262" width="30" height="10" rx="2" fill="${C.verm}" stroke="${C.ink}" stroke-width="1.1"/><circle cx="-8" cy="262" r="2.4" fill="${C.ink}"/><circle cx="8" cy="262" r="2.4" fill="${C.ink}"/></g>
+        <path class="hook" d="M0 0 V7 Q0 12 -5 11" fill="none" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/>
+        <g class="splash" opacity="0">${drops.map(([dx, dy]) => `<circle class="drop" cx="560" cy="580" r="2.8" fill="#fffdf8" stroke="${C.ultra}" stroke-width=".9" data-dx="${dx}" data-dy="${dy}"/>`).join("")}<ellipse class="ring" cx="560" cy="586" rx="34" ry="5" fill="none" stroke="#fffdf8" stroke-width="1.8"/></g>`);
+      const [glow, form, plane, cab, needle, costLamp, cable, trolley, hook, splash] = [".glow", ".form", ".plane", ".cablamp", ".needle", ".costlamp", ".cable", ".trolley", ".hook", ".splash"].map(q);
+      const lines = form.querySelectorAll(".fl"), tick = form.querySelector(".fk"), dropEls = splash.querySelectorAll(".drop"), ring = splash.querySelector(".ring");
+      const blocks = ["hull", "cabin", "pail"].map(p => A("n-" + p)), plan = A("plan"), cradle = A("cradle"), boatB = A("boatB"), boatC = A("boatC");
+      const GRIP = [[362, 434], [344, 380], [386, 409]], CARRY = 280, OFF = -80, K = `${KEEL[0]} ${KEEL[1]}`, G = "470 400";
+      const crane = { T: OFF, H: CARRY };
+      let load = -1;
+      const draw = () => {
+        gsap.set(trolley, { x: crane.T }); gsap.set(hook, { x: crane.T, y: crane.H });
+        cable.setAttribute("x1", crane.T); cable.setAttribute("x2", crane.T); cable.setAttribute("y2", crane.H);
+        if (load >= 0) gsap.set(blocks[load], { x: crane.T - GRIP[load][0], y: crane.H - GRIP[load][1] });
+      };
+      const fly = { p: 0 };
+      const placePlane = () => {
+        const p = fly.p, u = 1 - p, P = [[55, 418], [150, 300], [226, 274]];
+        const x = u * u * P[0][0] + 2 * u * p * P[1][0] + p * p * P[2][0], y = u * u * P[0][1] + 2 * u * p * P[1][1] + p * p * P[2][1];
+        const dx = 2 * u * (P[1][0] - P[0][0]) + 2 * p * (P[2][0] - P[1][0]), dy = 2 * u * (P[1][1] - P[0][1]) + 2 * p * (P[2][1] - P[1][1]);
+        plane.setAttribute("transform", `translate(${r1(x)} ${r1(y)}) rotate(${r1(Math.atan2(dy, dx) * 180 / Math.PI)})`);
+      };
+
+      // the yard at rest: an empty cradle, two vessels in the catalog
+      tl.set(blocks, { opacity: 0, x: 0, y: 0, scale: 1, rotation: 0 }, 0)
+        .set([boatB, boatC], { x: 0 }, 0).set(cradle, { x: 0, y: 0 }, 0).set(plan, { opacity: 0 }, 0)
+        .set(needle, { rotation: -80, svgOrigin: G }, 0).set([lines, tick], { strokeDashoffset: 1 }, 0)
+        .set(crane, { T: OFF, H: CARRY, onComplete: draw }, 0);
+
+      // 1. an order comes in at the office and flies to the crane cab
+      beat(0, .2);
+      tl.to(glow, { opacity: .8, duration: .4, ease: "power2.out" }, .2)
+        .fromTo(form, { opacity: 0, scale: .9, svgOrigin: "55 421" }, { opacity: 1, scale: 1, duration: .3, ease: "power3.out", immediateRender: false }, .45)
+        .to(lines, { strokeDashoffset: 0, duration: .22, stagger: .18, ease: "power1.inOut" }, .7)
+        .to(tick, { strokeDashoffset: 0, duration: .25, ease: "power2.out" }, 1.35)
+        .to(form, { opacity: 0, scale: .6, svgOrigin: "55 421", duration: .2, ease: "power2.in" }, 1.85)
+        .set(plane, { opacity: 1 }, 1.95)
+        .fromTo(fly, { p: 0 }, { p: 1, duration: 1.1, ease: "power1.inOut", onUpdate: placePlane, immediateRender: false }, 1.95)
+        .to(plane, { opacity: 0, duration: .15 }, 3.0)
+        .to(cab, { attr: { fill: C.ochreWash }, duration: .2 }, 3.0);
+
+      // 2. the plan is drawn on the cradle, 3. the gauge reads its price
+      beat(1, 3.25);
+      tl.to(plan, { opacity: 1, duration: .5, ease: "power2.out" }, 3.25);
+      beat(2, 4.15);
+      tl.to(needle, { rotation: 38, svgOrigin: G, duration: .55, ease: "power2.out" }, 4.15)
+        .to(needle, { rotation: -30, svgOrigin: G, duration: .75, ease: "back.out(2.2)" }, 4.7)
+        .to(costLamp, { attr: { fill: C.sapWash }, duration: .2 }, 5.3);
+
+      // 4. the gantry brings each block in from the yard and sets it into the plan
+      beat(3, 5.6);
+      let t = 5.6;
+      GRIP.forEach(([gx, gy], i) => {
+        tl.call(() => { load = i; }, null, t)
+          .set(blocks[i], { opacity: 1, x: OFF - gx, y: CARRY - gy }, t)
+          .to(crane, { T: gx, duration: .9, ease: "power2.inOut", onUpdate: draw }, t)
+          .to(crane, { H: gy, duration: .45, ease: "power2.out", onUpdate: draw }, t + .9)
+          .call(() => { load = -1; }, null, t + 1.4)
+          .to(crane, { H: CARRY, duration: .3, ease: "power2.in", onUpdate: draw }, t + 1.42)
+          .to(crane, { T: OFF, duration: .55, ease: "power2.in", onUpdate: draw }, t + 1.72);
+        t += 2.3;
+      });
+      tl.to(plan, { opacity: 0, duration: .35 }, t - .9);
+
+      // 5. launch: a nudge back, the slide, the splash, the settle
+      const L = t - .4, ship = [cradle, ...blocks];
+      beat(4, L);
+      tl.to(ship, { x: -4, y: -1.7, duration: .18, ease: "power2.out" }, L)
+        .to(ship, { x: 150, y: 64.3, duration: 1.25, ease: "power2.in" }, L + .18)
+        .to(blocks, { x: 200, y: 112, rotation: -5, svgOrigin: K, duration: .4, ease: "power1.in" }, L + 1.43)
+        .set(splash, { opacity: 1 }, L + 1.78)
+        .fromTo(dropEls, { x: 0, y: 0, opacity: 1, scale: .5, svgOrigin: "560 580" }, { x: (k, el) => +el.dataset.dx * 1.6, y: (k, el) => +el.dataset.dy, scale: 1, duration: .45, ease: "power2.out", immediateRender: false }, L + 1.78)
+        .to(dropEls, { y: (k, el) => +el.dataset.dy + 22, opacity: 0, duration: .4, ease: "power2.in" }, L + 2.23)
+        .fromTo(ring, { scale: .3, opacity: 1, svgOrigin: "560 586" }, { scale: 1.7, opacity: 0, duration: .9, ease: "power2.out", immediateRender: false }, L + 1.8)
+        .to(blocks, { rotation: 3, y: 116, svgOrigin: K, duration: .45, ease: "sine.out" }, L + 1.83)
+        .to(blocks, { rotation: 0, y: 112, svgOrigin: K, duration: .6, ease: "sine.inOut" }, L + 2.28)
+        .set(splash, { opacity: 0 }, L + 2.7);
+
+      // 6. it motors out to the jetty and moors; the cradle is winched home
+      const M = L + 2.9;
+      beat(5, M);
+      tl.to(blocks, { x: 238, y: 16, scale: .7, svgOrigin: K, duration: 2.3, ease: "power2.inOut" }, M)
+        .to(cradle, { x: 0, y: 0, duration: 1.9, ease: "power1.inOut" }, M + .3);
+
+      // the oldest vessel leaves for service and the row moves up a berth
+      const N = M + 2.6;
+      tl.to(boatC, { x: 160, duration: 1.9, ease: "power2.in" }, N)
+        .to(boatB, { x: 80, duration: 1.5, ease: "power2.inOut" }, N + .5)
+        .to(blocks, { x: 318, duration: 1.5, ease: "power2.inOut" }, N + .8)
+        .to(glow, { opacity: 0, duration: .5 }, N + .4)
+        .to([cab, costLamp], { attr: { fill: C.faint }, duration: .3 }, N + .4)
+        .to(needle, { rotation: -80, svgOrigin: G, duration: .6, ease: "power2.inOut" }, N + .4);
+      beat(-1, N + 2.4);
+      // the newest vessel now sits where the one before it sat: swap them back unseen
+      tl.set(blocks, { opacity: 0 }, N + 3).set([boatB, boatC], { x: 0 }, N + 3).to({}, { duration: .01 }, N + 3);
+    },
+  };
+  document.querySelectorAll("svg.ill[data-plate]").forEach(svg => {
+    const run = STORY[svg.dataset.plate];
+    if (!run) return;
+    const lis = [...svg.closest(".book").querySelectorAll(".beats li")];
+    const tl = gsap.timeline({ repeat: -1, delay: 3.4, paused: true });
+    const beat = (i, at) => tl.call(() => lis.forEach((li, k) => li.classList.toggle("on", k === i)), null, at);
+    run(tl, n => svg.querySelector(`[data-a="${n}"]`), s => svg.querySelector(".S-anim " + s), m => svg.insertAdjacentHTML("beforeend", `<g class="S-anim">${m}</g>`), beat);
+    // the story's own props wait until the painting has developed
+    const props = svg.querySelectorAll(".S-anim");
+    gsap.set(props, { opacity: 0 }); tl.to(props, { opacity: 1, duration: .4 }, 0);
+    new IntersectionObserver(([e]) => e.isIntersecting ? tl.play() : tl.pause(), { threshold: .3 }).observe(svg);
   });
 
   /* ---------- the cover tour ----------
