@@ -510,15 +510,18 @@ function Scene() {
         <g class="L-detail">${G.detail.join("")}</g>`;
       // moving parts skip the wobble filters, which would otherwise re-render every frame
       const moving = groups.map(g => `<g class="G" data-life="${g.life}" data-o="${g.origin}"${g.extra}>${g.L.wash.length ? img(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${ix} ${iy} ${iw} ${ih}' width='${iw}' height='${ih}'><defs>${WASH_DEFS}</defs><g filter='url(#wc)' transform='translate(1.8 1.3)'>${g.L.wash.join("")}</g></svg>`) : ""}${lines(g.L, false)}</g>`).join("");
+      const cid = `clip${++Scene.n}`;
       return `<svg class="ill" viewBox="${vb}" role="img" aria-label="${esc(label)}">
+        <defs><clipPath id="${cid}"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}"/></clipPath></defs>
         ${img(paint)}
         ${lines(base, true)}
-        ${moving}
+        <g class="L-moving" clip-path="url(#${cid})">${moving}</g>
         <g class="L-label">${base.label.join("")}</g></svg>`;
     },
   };
   return api;
 }
+Scene.n = 0;
 const hand = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Kalam" font-size="${o.size ?? 17}" font-weight="${o.weight ?? 400}" fill="${o.fill ?? C.graphite}" text-anchor="${o.anchor ?? "start"}"${o.cls ? ` class="${o.cls}"` : ""}${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ""}>${txt}</text>`;
 const arrow = (d, tip, color = C.graphite) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round" filter="url(#pencilF)"/><path d="${tip}" fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round"/>`;
 function waves(s, rows, x0, x1, amp = 3, color) {
@@ -789,26 +792,29 @@ function plateProvision() {
   for (let x = -10; x < 476; x += 16) truss += ` L${x + 8} 250 L${x + 16} 262`;
   s.line(truss, .7);
   s.shape(`M244 262 H256 V${ramp(256)} H244 Z`, { fill: C.ochreWash, op: .95, w: 1.4 });
-  s.shape(`M464 262 H476 V${ramp(476)} H464 Z`, { fill: C.ochreWash, op: .95, w: 1.4 });
-  s.line(`M256 276 L464 316 M256 316 L464 276`, .6);
+  s.line("M250 250 V212 L482 250 M250 212 L-10 250 M250 212 L376 250 M250 212 L120 250", .9);
   s.shape(rect(212, 262, 30, 24), { fill: C.paper, op: .95, w: 1.3 });
   s.shape(rect(218, 267, 18, 10), { fill: C.ultraSoft, op: .9, w: .9 });
-  s.shape(rect(446, 376, 48, 60), { fill: C.paper, op: .97, w: 1.3 });
-  s.shape(circ(470, 400, 17), { fill: C.paper, w: 1.2 });
-  s.detail(`<path d="M455.3 391.5 A17 17 0 0 1 470 383" stroke="${C.sapWash}" stroke-width="5" fill="none"/><path d="M470 383 A17 17 0 0 1 484.7 391.5" stroke="${C.vermWash}" stroke-width="5" fill="none"/>`);
-  s.label(mono(470, 429, "COST", { size: 8.5 }));
+  s.line("M180 434 V440", 1.4);
+  s.shape(rect(158, 382, 44, 52), { fill: C.paper, op: .97, w: 1.3 });
+  s.shape(circ(180, 402, 15), { fill: C.paper, w: 1.2 });
+  s.detail(`<path d="M167 394.5 A15 15 0 0 1 180 387" stroke="${C.sapWash}" stroke-width="4.5" fill="none"/><path d="M180 387 A15 15 0 0 1 193 394.5" stroke="${C.vermWash}" stroke-width="4.5" fill="none"/>`);
+  s.label(mono(176, 428, "COST", { size: 8 }));
   // the catalog jetty, two vessels already in
   s.shape("M540 478 H800 V486 H540 Z", { fill: C.ochreWash, op: .85, w: 1.3 });
   [548, 624, 704, 784].forEach(x => s.line(`M${x} 486 V504`, 1.2));
-  s.line("M520 478 V440", 1.3);
-  s.shape(rect(490, 424, 62, 18), { fill: C.paper, op: .97, w: 1.2 });
-  s.label(mono(521, 436.5, "CATALOG", { size: 8.5, fill: C.ink }));
+  s.line("M790 478 V414", 1.3);
+  s.shape(rect(734, 398, 62, 18), { fill: C.paper, op: .97, w: 1.2 });
+  s.label(mono(765, 410.5, "CATALOG", { size: 8.5, fill: C.ink }));
   const berth = (name, x) => s.part(name, () => s.at(`translate(${x} 488) scale(.7)`, () => vessel(s)));
   berth("boatB", 678); berth("boatC", 758);
   // the order's plan, the cradle, and the new vessel's three blocks
   s.part("plan", () => s.detail(`<g transform="translate(${KEEL})" fill="none" stroke="${C.ultra}" stroke-width="1.3" stroke-dasharray="5 4"><path d="M-50 -26 H54 L44 0 H-40 Q-49 -8 -50 -26 Z"/><path d="M-36 -26 V-54 H7 V-26 M14 -44 H38 L35 -26 M-16 -54 V-80"/></g>`), ' opacity="0"');
-  s.part("cradle", () => s.shape(`M306 472 H418 V${ramp(418)} L306 ${ramp(306)} Z`, { fill: C.ochre, op: .8, w: 1.3 }));
-  ["hull", "cabin", "pail"].forEach(p => s.part("n-" + p, () => s.at(`translate(${KEEL})`, () => vessel(s, p))));
+  s.part("cradle", () => {
+    s.shape(`M306 472 H418 V${ramp(418)} L306 ${ramp(306)} Z`, { fill: C.ochreSoft, op: .9, w: 1.3 });
+    s.line([330, 354, 378, 402].map(x => `M${x} 472 V${ramp(x)}`).join(" ") + ` M306 ${ramp(306)} L330 472 M354 ${ramp(354)} L378 472 M378 ${ramp(378)} L402 472`, .8);
+  });
+  ["hull", "cabin", "pail"].forEach(p => s.part("n-" + p, () => s.at(`translate(${KEEL})`, () => vessel(s, p)), ' opacity="0"'));
   // the sea closes over the foot of the slip, in front of whatever floats there
   s.part("front", () => {
     s.shape("M470 602 Q 540 572 620 578 T 800 572 V620 H470 Z", { fill: C.ultraWash, op: .78, w: 1 });
@@ -817,12 +823,90 @@ function plateProvision() {
   return s.svg("0 0 800 620", "The shipyard: an order at the Backstage office is planned, priced and built on the golden path, launched, and moored in the catalog.");
 }
 
+/* Plate II. The container quay: each image rides a railcar through five
+   gates, is hardened when one of them finds a CVE, and is loaded onto the
+   cluster's ship, which sails while the next one comes in. */
+const GATES = [[70, "SECRETS"], [150, "IaC"], [230, "CVE"], [310, "SBOM"], [390, "DAST"]];
+const SLOT = [586, 483];  // the empty slot on the ship, where the new image ends up
+function plateShip() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="400" cy="170" rx="470" ry="200" fill="url(#gDay)" opacity=".8"/>`);
+  s.shape("M0 272 L60 236 L120 252 L210 192 L280 244 L360 212 L450 250 L520 220 L600 252 L700 206 L800 248 V276 H0 Z", { fill: C.ultraSoft, op: .8, w: 1.1 });
+  s.shape("M194 204 L210 192 L228 208 L218 205 L210 212 L202 204 Z", { fill: C.paper, op: .95, w: .9 });
+  s.shape("M684 218 L700 206 L716 220 L707 217 L700 224 L692 216 Z", { fill: C.paper, op: .95, w: .9 });
+  s.bgRaw(`<rect x="-30" y="272" width="860" height="380" fill="url(#gSea)" opacity=".72"/>`);
+  s.shape("M0 274 H800 V620 H0 Z", { fill: C.ultraWash, op: .45, ink: false });
+  s.line("M0 275 H800", .9);
+  waves(s, [300, 324, 350], 30, 800, 2);
+  // the quay, its rails, and the five gates every image passes through
+  s.shape("M-10 380 H640 V432 H-10 Z", { fill: C.paper2, op: .95, w: 1.6 });
+  s.detail(`<path d="M-10 386 H640 V432 H-10 Z" fill="url(#hatchL)"/>`);
+  s.line("M-10 381 H620 M612 372 H620 V381", 1.3);
+  for (let x = 0; x < 620; x += 14) s.line(`M${x} 382 v4`, .6);
+  GATES.forEach(([gx, name], i) => {
+    const top = i === 2 ? 304 : 296;
+    s.shape(rect(gx - 25, top + 12, 6, 380 - top - 12), { fill: C.ochreWash, op: .9, w: 1.1 });
+    s.shape(rect(gx + 19, top + 12, 6, 380 - top - 12), { fill: C.ochreWash, op: .9, w: 1.1 });
+    if (i !== 2) {
+      s.shape(rect(gx - 29, top, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
+      s.label(mono(gx - 6, top + 10.5, name, { size: 8, fill: C.ink }));
+    }
+  });
+  // the quay crane
+  s.shape(rect(532, 214, 14, 166), { fill: C.ochreWash, op: .95, w: 1.4 });
+  s.shape(rect(516, 206, 230, 10), { fill: C.ochreWash, op: .95, w: 1.4 });
+  let truss = "M516 216";
+  for (let x = 516; x < 742; x += 14) truss += ` L${x + 7} 206 L${x + 14} 216`;
+  s.line(truss, .6);
+  s.line("M539 206 V172 L744 206 M539 172 L516 206", 1.1);
+  s.shape(rect(518, 216, 14, 18), { fill: C.graphite, op: .7, w: 1 });
+  // the cluster's ship, one slot open on its top row
+  s.part("ship", () => { shipAt(s, 575.5, 600, .75, 0, { missing: true, cranePod: false, smoke: false }); s.live(puffs(402.3, 429)); });
+  s.part("car", () => {
+    s.shape("M571 362 H609 V368 H571 Z", { fill: C.graphite, op: .85, w: 1.2 });
+    s.shape(circ(578, 375, 3.4), { fill: C.ink, op: .8, w: .9 });
+    s.shape(circ(602, 375, 3.4), { fill: C.ink, op: .8, w: .9 });
+  });
+  // the image: a container with the whale on it, its two CVEs, the seal it earns and its bill of materials
+  const onBox = fn => s.at(`translate(${SLOT}) scale(.75)`, fn);
+  s.part("box", () => onBox(() => pod(s, 0, 0, C.ultraSoft, true)));
+  s.part("cves", () => onBox(() => [[4, 20], [36, 5]].forEach(([x, y]) => {
+    s.shape(circ(x, y, 4.6), { fill: C.verm, op: .92, w: 1 });
+    s.line(`M${x - 2.2} ${y - 2.2} l4.4 4.4 M${x + 2.2} ${y - 2.2} l-4.4 4.4`, 1, C.paper);
+  })));
+  s.part("seal", () => onBox(() => { s.shape(circ(34, 19, 5.6), { fill: C.sap, op: .9, w: 1 }); s.line("M31.4 19 l2 2 l3.6 -4", 1.2, C.paper); }), ' opacity="0"');
+  s.part("sbom", () => onBox(() => {
+    s.line("M40 3 L46 8", .9);
+    s.shape("M43 8 H55 V24 H43 Z", { fill: "#fffdf8", op: .97, w: 1 });
+    s.line("M45.5 12 H52.5 M45.5 15.5 H52.5 M45.5 19 H50", .7, C.graphite);
+  }), ' opacity="0"');
+  // the rebuild shed over the CVE gate, in front of whatever it lifts inside
+  s.part("shed", () => {
+    s.shape("M196 238 L230 218 L264 238 Z", { fill: C.vermWash, op: .9, w: 1.3 });
+    s.shape(rect(246, 208, 7, 22), { fill: C.graphite, op: .8, w: 1 });
+    s.shape(rect(200, 236, 60, 68), { fill: C.paper, op: .98, w: 1.4 });
+    s.detail(`<path d="M200 236 H260 V304 H200 Z" fill="url(#hatchL)"/>`);
+    s.shape(rect(208, 248, 14, 12), { fill: C.ultraSoft, op: .9, w: 1 });
+    s.shape(rect(238, 248, 14, 12), { fill: C.ultraSoft, op: .9, w: 1 });
+    s.shape(rect(201, 304, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
+    s.label(mono(224, 314.5, "CVE", { size: 8, fill: C.ink }));
+    s.label(mono(230, 282, "REBUILD", { size: 7.5 }));
+  });
+  s.fg(`<ellipse cx="575" cy="604" rx="250" ry="12" fill="${C.ultraWash}" opacity=".55"/>`);
+  waves(s, [612], 300, 800, 2);
+  return s.svg("0 0 800 620", "The container quay: an image rides through five gates, is rebuilt when one finds a CVE, and is loaded onto the cluster's ship.");
+}
+
 const PLATES = [
   { id: "provision", art: plateProvision, stat: ["45 → 8 min", C.ultra, "to provision an S3 bucket, from the form to the catalog"],
     fig: "The golden path. An order goes in at the yard office; a priced, built and catalogued vessel comes out at the jetty.",
     beats: [["One form.", "Backstage takes the order. No ticket queue."], ["A plan.", "Terraform draws the outline first."], ["A price.", "Infracost reads the plan before anything is built."],
       ["The build.", "GitHub Actions applies it, keyless over OIDC."], ["Launch.", "Down the golden path in eight minutes."], ["Moored.", "It lands in the catalog by itself."]] },
-  { id: "ship" }, { id: "govern" }, { id: "heal" },
+  { id: "ship", art: plateShip, stat: ["2 CVEs", C.verm, "critical, caught by Trivy and fixed before anything shipped"],
+    fig: "The container quay. Every image is checked at five gates on its way to the cluster's ship; the one that fails is rebuilt, not waved through.",
+    beats: [["Secrets.", "Gitleaks looks for keys left in the code."], ["Infrastructure.", "Checkov reads the Terraform and Kubernetes files."], ["Image scan.", "Trivy finds two critical CVEs. The gate stays red."],
+      ["Rebuilt.", "Dependencies upgraded, image hardened, gate green."], ["Bill of materials.", "Trivy writes an SBOM, then ZAP attacks the running app."], ["Shipped.", "Loaded onto AKS, secrets from Key Vault through CSI."]] },
+  { id: "govern" }, { id: "heal" },
 ];
 const plateLeft = (p, f, n) => `<div class="plate-head mono"><span>Plate ${n} · ${esc(f.verb)}</span><span>${esc(f.name)}</span></div>
   <h2>${esc(f.line)}</h2>
@@ -1134,8 +1218,8 @@ if (!reduce && window.gsap) {
         <g class="form" opacity="0"><rect x="44" y="409" width="22" height="24" fill="#fffdf8" stroke="${C.ink}" stroke-width="1"/>${[414, 419, 424].map(y => `<path class="fl" d="M47 ${y} H63" stroke="${C.graphite}" stroke-width="1.1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join("")}<path class="fk" d="M48 428 l2.5 2.5 l5 -5" stroke="${C.sap}" stroke-width="1.7" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
         <g class="plane" opacity="0"><path d="M-10 -5 L11 0 L-10 5 L-6 0 Z" fill="#fffdf8" stroke="${C.ink}" stroke-width="1" stroke-linejoin="round"/><path d="M-6 0 H11" stroke="${C.ink}" stroke-width=".7"/></g>
         <circle class="cablamp" cx="206" cy="274" r="4" fill="${C.faint}" stroke="${C.ink}" stroke-width=".8"/>
-        <line class="needle" x1="470" y1="400" x2="470" y2="386" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/><circle cx="470" cy="400" r="2.4" fill="${C.ink}"/>
-        <circle class="costlamp" cx="485" cy="425" r="3.6" fill="${C.faint}" stroke="${C.ink}" stroke-width=".7"/>
+        <line class="needle" x1="180" y1="402" x2="180" y2="390" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/><circle cx="180" cy="402" r="2.4" fill="${C.ink}"/>
+        <circle class="costlamp" cx="195" cy="425" r="3.4" fill="${C.faint}" stroke="${C.ink}" stroke-width=".7"/>
         <line class="cable" x1="-80" y1="272" x2="-80" y2="280" stroke="${C.ink}" stroke-width="1.1"/>
         <g class="trolley"><rect x="-15" y="262" width="30" height="10" rx="2" fill="${C.verm}" stroke="${C.ink}" stroke-width="1.1"/><circle cx="-8" cy="262" r="2.4" fill="${C.ink}"/><circle cx="8" cy="262" r="2.4" fill="${C.ink}"/></g>
         <path class="hook" d="M0 0 V7 Q0 12 -5 11" fill="none" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/>
@@ -1143,7 +1227,7 @@ if (!reduce && window.gsap) {
       const [glow, form, plane, cab, needle, costLamp, cable, trolley, hook, splash] = [".glow", ".form", ".plane", ".cablamp", ".needle", ".costlamp", ".cable", ".trolley", ".hook", ".splash"].map(q);
       const lines = form.querySelectorAll(".fl"), tick = form.querySelector(".fk"), dropEls = splash.querySelectorAll(".drop"), ring = splash.querySelector(".ring");
       const blocks = ["hull", "cabin", "pail"].map(p => A("n-" + p)), plan = A("plan"), cradle = A("cradle"), boatB = A("boatB"), boatC = A("boatC");
-      const GRIP = [[362, 434], [344, 380], [386, 409]], CARRY = 280, OFF = -80, K = `${KEEL[0]} ${KEEL[1]}`, G = "470 400";
+      const GRIP = [[362, 434], [344, 380], [386, 409]], CARRY = 280, OFF = -80, K = `${KEEL[0]} ${KEEL[1]}`, G = "180 402";
       const crane = { T: OFF, H: CARRY };
       let load = -1;
       const draw = () => {
@@ -1232,6 +1316,83 @@ if (!reduce && window.gsap) {
       // the newest vessel now sits where the one before it sat: swap them back unseen
       tl.set(blocks, { opacity: 0 }, N + 3).set([boatB, boatC], { x: 0 }, N + 3).to({}, { duration: .01 }, N + 3);
     },
+
+    ship(tl, A, q, add, beat) {
+      const lampAt = GATES.map(([gx], i) => i === 2 ? [248, 311] : [gx + 18, 303]);
+      add(`${lampAt.map(([x, y]) => `<circle class="lamp" cx="${x}" cy="${y}" r="4.2" fill="${C.faint}" stroke="${C.ink}" stroke-width=".8"/>`).join("")}
+        <line class="chain" x1="230" y1="318" x2="230" y2="318" stroke="${C.ink}" stroke-width="1.2" stroke-dasharray="2.5 1.5"/>
+        <g class="glow" opacity="0"><rect x="208" y="248" width="14" height="12" fill="${C.moon}" stroke="${C.ink}"/><rect x="238" y="248" width="14" height="12" fill="${C.moon}" stroke="${C.ink}"/></g>
+        ${[0, 1, 2].map(i => `<circle class="puff" cx="249.5" cy="206" r="${5 + i}" fill="${C.ultraSoft}" stroke="${C.graphite}" stroke-width=".7" opacity="0"/>`).join("")}
+        <g class="rays" opacity="0" stroke="${C.verm}" stroke-width="1.3" stroke-dasharray="4 3"><path d="M384 310 L378 350 M390 310 V350 M396 310 L402 350"/></g>
+        <line class="cable" x1="601" y1="226" x2="601" y2="300" stroke="${C.ink}" stroke-width="1.1"/>
+        <g class="trolley"><rect x="-14" y="216" width="28" height="10" rx="2" fill="${C.verm}" stroke="${C.ink}" stroke-width="1.1"/></g>
+        <path class="hook" d="M0 0 V7 Q0 12 -5 11" fill="none" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/>`);
+      const [chain, glow, rays, cable, trolley, hook] = [".chain", ".glow", ".rays", ".cable", ".trolley", ".hook"].map(q);
+      const lampEls = [...chain.parentNode.querySelectorAll(".lamp")], puffEls = chain.parentNode.querySelectorAll(".puff");
+      const ship = A("ship"), car = A("car"), box = A("box"), cves = A("cves"), seal = A("seal"), sbom = A("sbom"), cargo = [box, cves, seal, sbom];
+      A("shed").before(chain);   // the chain runs up behind the shed's front wall
+      const st = { cx: -40, lift: 0, chain: 318 }, crane = { T: 601, H: 300 };
+      let mode = "car";
+      const place = () => {
+        gsap.set(car, { x: st.cx - 590 });
+        if (mode === "car") gsap.set(cargo, { x: st.cx - 601, y: -131.75 - st.lift });
+        if (mode === "hook") gsap.set(cargo, { x: crane.T - 601, y: crane.H - 471 });
+        chain.setAttribute("y2", Math.max(318, Math.min(st.chain, 351.25 - st.lift)));
+        gsap.set(trolley, { x: crane.T }); gsap.set(hook, { x: crane.T, y: crane.H });
+        cable.setAttribute("x1", crane.T); cable.setAttribute("x2", crane.T); cable.setAttribute("y2", crane.H);
+      };
+      const drive = (to, dur, at, ease = "power2.inOut") => tl.to(st, { cx: to, duration: dur, ease, onUpdate: place }, at);
+      const lift = (vars, at) => tl.to(crane, { ...vars, onUpdate: place }, at);
+      // a gate looks the image over: its lamp blinks amber, then settles
+      const check = (i, at, to = C.sapWash) => tl.to(lampEls[i], { keyframes: [{ attr: { fill: C.ochreWash }, duration: .12 }, { attr: { fill: C.faint }, duration: .12 }, { attr: { fill: C.ochreWash }, duration: .12 }, { attr: { fill: to }, duration: .2, delay: .2 }] }, at);
+
+      // the quay at rest: the next image waits off to the left, the ship has one open slot
+      tl.call(() => { mode = "car"; Object.assign(st, { cx: -40, lift: 0, chain: 318 }); Object.assign(crane, { T: 601, H: 300 }); place(); }, null, .01)
+        .set([box, cves], { opacity: 1 }, 0).set([seal, sbom], { opacity: 0 }, 0).set(ship, { x: 0 }, 0)
+        .set(lampEls, { attr: { fill: C.faint } }, 0).set([glow, rays], { opacity: 0 }, 0);
+
+      // 1, 2. secrets and infrastructure pass
+      beat(0, .2); drive(70, 1.3, .2, "power2.out"); check(0, 1.55);
+      beat(1, 2.3); drive(150, .7, 2.3); check(1, 3.05);
+      // 3. the image scan finds two critical CVEs: the gate goes red
+      beat(2, 3.8); drive(230, .7, 3.8); check(2, 4.55, C.verm);
+      tl.to(cves, { keyframes: [{ opacity: .25, duration: .15 }, { opacity: 1, duration: .15 }, { opacity: .25, duration: .15 }, { opacity: 1, duration: .15 }] }, 5.1);
+      // 4. hoisted into the shed, rebuilt with upgraded dependencies, lowered back sealed
+      beat(3, 6.0);
+      tl.to(st, { chain: 351.25, duration: .3, ease: "power1.out", onUpdate: place }, 6.0)
+        .to(st, { lift: 90, duration: .9, ease: "power2.inOut", onUpdate: place }, 6.35)
+        .to(glow, { opacity: .85, duration: .2 }, 7.3)
+        .fromTo(puffEls, { x: 0, y: 0, scale: .6, opacity: .9, svgOrigin: "249.5 206" }, { x: i => 10 + i * 5, y: i => -26 - i * 8, scale: 1.9, opacity: 0, svgOrigin: "249.5 206", duration: 1.2, stagger: .3, ease: "power1.out", immediateRender: false }, 7.35)
+        .set(cves, { opacity: 0 }, 7.7).set(seal, { opacity: 1 }, 7.7)
+        .to(glow, { opacity: 0, duration: .3 }, 8.5)
+        .to(st, { lift: 0, duration: .9, ease: "power2.inOut", onUpdate: place }, 8.6)
+        .to(st, { chain: 318, duration: .3, ease: "power1.in", onUpdate: place }, 9.5);
+      check(2, 9.55);
+      // 5. the bill of materials is tagged on, then the running app is attacked
+      beat(4, 10.0); drive(310, .7, 10.0); check(3, 10.75);
+      tl.fromTo(sbom, { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.out", immediateRender: false }, 10.9);
+      drive(390, .7, 11.5);
+      tl.to(rays, { keyframes: [{ opacity: 1, duration: .1 }, { opacity: 0, duration: .15, delay: .1 }, { opacity: 1, duration: .1 }, { opacity: 0, duration: .15, delay: .1 }, { opacity: 1, duration: .1 }, { opacity: 0, duration: .2, delay: .1 }] }, 12.25);
+      check(4, 12.6);
+      // 6. the crane loads it into the ship's open slot and the ship sails for the cluster
+      beat(5, 13.4); drive(590, 1.0, 13.4);
+      lift({ T: 590, duration: .4, ease: "power2.inOut" }, 14.0);
+      lift({ H: 339.25, duration: .4, ease: "power2.out" }, 14.45);
+      tl.call(() => { mode = "hook"; }, null, 14.86);
+      lift({ H: 300, duration: .45, ease: "power2.inOut" }, 14.9);
+      drive(-60, 1.5, 15.4, "power2.in");
+      lift({ T: 601, duration: .35, ease: "power2.inOut" }, 15.35);
+      lift({ H: 471, duration: .9, ease: "power2.inOut" }, 15.7);
+      tl.call(() => { mode = "ship"; }, null, 16.61).set(cargo, { x: 0, y: 0 }, 16.62);
+      lift({ H: 300, duration: .4, ease: "power2.in" }, 16.65);
+      tl.to([ship, ...cargo], { x: 640, duration: 2.4, ease: "power2.in" }, 17.2)
+        .to(lampEls, { attr: { fill: C.faint }, duration: .4 }, 17.6);
+      // the next empty ship comes alongside; the loop is back where it began
+      beat(-1, 19.6);
+      tl.set(cargo, { opacity: 0 }, 19.6).set(ship, { x: -900 }, 19.62)
+        .to(ship, { x: 0, duration: 2.6, ease: "power2.out" }, 19.65)
+        .to({}, { duration: .2 }, 22.25);
+    },
   };
   document.querySelectorAll("svg.ill[data-plate]").forEach(svg => {
     const run = STORY[svg.dataset.plate];
@@ -1239,7 +1400,7 @@ if (!reduce && window.gsap) {
     const lis = [...svg.closest(".book").querySelectorAll(".beats li")];
     const tl = gsap.timeline({ repeat: -1, delay: 3.4, paused: true });
     const beat = (i, at) => tl.call(() => lis.forEach((li, k) => li.classList.toggle("on", k === i)), null, at);
-    run(tl, n => svg.querySelector(`[data-a="${n}"]`), s => svg.querySelector(".S-anim " + s), m => svg.insertAdjacentHTML("beforeend", `<g class="S-anim">${m}</g>`), beat);
+    run(tl, n => svg.querySelector(`[data-a="${n}"]`), s => svg.querySelector(".S-anim " + s), m => svg.querySelector(".L-moving").insertAdjacentHTML("beforeend", `<g class="S-anim">${m}</g>`), beat);
     // the story's own props wait until the painting has developed
     const props = svg.querySelectorAll(".S-anim");
     gsap.set(props, { opacity: 0 }); tl.to(props, { opacity: 1, duration: .4 }, 0);
