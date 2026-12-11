@@ -118,66 +118,16 @@ svg.ill{display:block;width:100%;height:auto;overflow:visible}
 
 /* plates */
 .plate-head{display:flex;justify-content:space-between;gap:12px;color:var(--faint);margin-bottom:10px;flex-wrap:wrap}
-.plate-title{font:700 clamp(28px,2.7vw,40px)/1.1 var(--hand);margin-bottom:6px}
-.side{display:inline-block;font:700 26px var(--hand);position:relative;padding:2px 14px;margin:6px 0 4px}
-.side svg{position:absolute;inset:-8px -10px;width:calc(100% + 20px);height:calc(100% + 16px);overflow:visible}
-.side.before{color:var(--verm)}.side.after{color:var(--sap)}
 .margin-note{font:400 19px/1.5 var(--hand);color:var(--graphite);max-width:54ch}
 .paint{display:block;height:clamp(72px,8vw,110px);width:auto;max-width:100%;overflow:visible;margin:6px 0 0 -6px}
-.paint-row{display:flex;align-items:flex-end;gap:6px 18px;flex-wrap:wrap}
-.paint-row .mono{color:var(--faint);padding-bottom:16px}
-.paint-col{display:flex;flex-direction:column;align-items:flex-start}
-.paint-col .mono{color:var(--faint)}
-.checklist{margin-top:14px;columns:2;column-gap:28px;font-size:17.5px;color:var(--graphite)}
-.checklist li{break-inside:avoid;padding:2px 0 2px 26px;position:relative}
-.checklist li::before{content:"";position:absolute;left:2px;top:9px;width:13px;height:13px;border:1.5px solid var(--graphite);border-radius:2px;transform:rotate(-3deg)}
-.checklist.slow li::after{transition:transform .28s ease-out;transform-origin:0 50%;content:"";position:absolute;left:4px;top:15px;width:11px;height:1.5px;background:var(--verm);transform:rotate(-24deg)}
-.body{font-size:19px;color:var(--graphite);max-width:56ch;margin-top:16px}
 .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .links a{font:700 19px var(--hand);text-decoration:none;color:var(--ultra);background:linear-gradient(var(--ochreSoft),var(--ochreSoft)) 0 88%/100% .35em no-repeat;transition:background-size .25s}
 .links a:hover{background-size:100% 100%}
-.bars{margin-top:18px}
-.bars .row{display:grid;grid-template-columns:150px 1fr 84px;gap:12px;align-items:center;font-size:17.5px;padding:3px 0}
-.bars .row svg{width:100%;height:24px;overflow:visible}
-.bars .row b{font:700 18px var(--hand);color:var(--sap);text-align:right;white-space:nowrap}
-.bars .row b s{color:var(--faint);font-weight:400;text-decoration-color:var(--verm)}
-.gates{margin-top:16px;display:grid;gap:2px}
-.gates li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;font-size:17.5px;padding:4px 0;border-bottom:1px dashed var(--rule)}
-.gates li i{font:700 17px var(--hand);font-style:normal;color:var(--paper);background:var(--sap);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
-.gates li span{color:var(--graphite)}
-.gates li span small{font:400 15px var(--hand);color:var(--faint)}
-.gates li b{font:500 13px var(--mono);color:var(--ink)}
-.steps{margin-top:16px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:32px 1fr;gap:6px;padding:4px 0;font-size:18px;color:var(--graphite)}
-.steps li::before{counter-increment:s;content:counter(s);font:700 18px var(--hand);color:var(--paper);background:var(--ultra);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:3px}
-.steps b{color:var(--ink)}
-.steps.sap li::before{background:var(--sap)}
-.cve{margin-top:14px;font:400 13px/1.8 var(--mono);color:var(--graphite)}
-.cve li{display:flex;gap:12px;flex-wrap:wrap}
-.cve b{color:var(--verm);font-weight:500}
-@media (max-width:560px){.checklist{columns:1}.bars .row{grid-template-columns:96px 1fr 76px}}
 
-.checklist.slow.pre li::after{transform:rotate(-24deg) scaleX(0)}
-.checklist.slow.pre li.go::after{transform:rotate(-24deg) scaleX(1)}
 
 /* taped notes */
-.note{position:relative;background:#fffdf8;background-image:var(--grain);padding:16px 18px 14px;width:min(320px,100%);
-  box-shadow:0 10px 18px -10px rgba(40,30,15,.35),0 1px 2px rgba(40,30,15,.2);transform:rotate(var(--rot,-2deg))}
 .tape{position:absolute;width:96px;height:28px;background:rgba(238,211,160,.74);mix-blend-mode:multiply;z-index:2;
   clip-path:polygon(0 8%,5% 0,9% 10%,14% 2%,86% 0,91% 9%,96% 1%,100% 12%,100% 90%,95% 100%,90% 91%,85% 99%,12% 100%,7% 90%,3% 99%,0 88%)}
-.note .tape{top:-14px;left:calc(50% - 48px);transform:rotate(-4deg)}
-.note .bar{display:flex;gap:5px;align-items:center;font:500 10.5px var(--mono);color:var(--faint);margin-bottom:10px;letter-spacing:.06em}
-.note .bar i{width:7px;height:7px;border-radius:50%;border:1px solid var(--faint)}
-.note label{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-top:7px}
-.note .field{border:1px solid var(--rule);border-radius:3px;padding:3px 8px;font:400 17px var(--hand);min-height:30px;background:#fff}
-.note .gp{display:inline-block;font:500 10.5px var(--mono);background:var(--ochreSoft);color:var(--ochre);padding:3px 8px;border-radius:99px;margin-bottom:4px}
-.note .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.note .btns span{font:500 12px var(--mono);padding:6px 10px;border-radius:4px;border:1px solid var(--rule)}
-.note .btns .go{background:var(--sap);color:var(--paper);border-color:var(--sap)}
-.note .btns .no{color:var(--verm)}
-.note pre{margin:0;font:400 12.5px/1.6 var(--mono);color:var(--graphite);white-space:pre-wrap}
-.note pre b{color:var(--verm);font-weight:500}.note pre em{color:var(--sap);font-style:normal}
-.note-row{display:flex;gap:22px 30px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
 
 /* passport */
 .book-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap}
@@ -287,13 +237,7 @@ body.flip .book{flex-wrap:nowrap;align-items:stretch}
 body.flip .book > .page{flex:1 1 50%;min-width:0;min-height:0;height:100%}
 body.flip .book > .page{display:flex;flex-direction:column;padding:26px clamp(28px,3vw,52px) 38px}
 body.flip .page > *{flex:none}
-body.flip .page > .draw{flex:1 1 0;min-height:180px;display:flex;justify-content:center;margin:2px 0}
-body.flip .page > .draw svg.ill{width:100%;height:100%}
 body.flip .plate-head{margin-bottom:4px}
-body.flip .plate-title{font-size:clamp(24px,2.1vw,34px);margin-bottom:0}
-body.flip .side{margin:2px 0 0;align-self:flex-start;font-size:22px}
-body.flip .paint-row svg.paint{height:62px;width:auto}
-body.flip .paint-row .mono{padding-bottom:12px}
 body.flip .page .margin-note{font-size:17px;line-height:1.4;max-width:62ch}
 body.flip .page .links{margin-top:6px}
 body.flip .key{gap:2px 22px;padding-top:8px}
@@ -370,7 +314,7 @@ body.flip .ribbon{height:100%}
 <header class="desk-top">
   <a class="who" href="#cover">Shashwat Pratap Singh</a>
   <nav class="mono" aria-label="Sections">
-    <a href="#provision">Plates</a>
+    <a href="#plate-1">Plates</a>
     <a href="#ports">Open source</a>
     <a href="#studies">Studies</a>
     <a href="#log">Log</a>
@@ -501,14 +445,11 @@ const hash = k => { const h = Math.sin(k * 12.9898 + 78.233) * 43758.5453; retur
 const r1 = n => Math.round(n * 10) / 10;
 const rect = (x, y, w, h) => `M${x} ${y} H${x + w} V${y + h} H${x} Z`;
 const circ = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
-const mmss = s => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
 
 /* Washes are baked into one image per drawing, so the browser rasterizes
    the pigment filters once. Only pencil and ink lines stay live, and they
    take their wobble filter after they finish drawing. */
 const WASH_DEFS =
-  "<linearGradient id='gNight' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#16234a'/><stop offset='.6' stop-color='#24386f'/><stop offset='1' stop-color='#3f5899'/></linearGradient>" +
-  "<linearGradient id='gStorm' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#121c3c'/><stop offset='.7' stop-color='#1f3062'/><stop offset='1' stop-color='#33456f'/></linearGradient>" +
   "<linearGradient id='gSea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7b95cf'/><stop offset='1' stop-color='#26448f'/></linearGradient>" +
   "<linearGradient id='gDay' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c9d3ec'/><stop offset='1' stop-color='#eed3a0'/></linearGradient>" +
   "<filter id='wc' x='-8%' y='-8%' width='116%' height='116%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='4' result='n1'/><feDisplacementMap in='SourceGraphic' in2='n1' scale='7' xChannelSelector='R' yChannelSelector='G' result='d'/><feMorphology in='d' operator='erode' radius='1.6' result='er'/><feComposite in='d' in2='er' operator='out' result='edge'/><feGaussianBlur in='edge' stdDeviation='.7' result='edgeB'/><feTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='2' seed='9' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .38' result='ga'/><feComposite in='d' in2='ga' operator='in' result='gran'/><feMerge><feMergeNode in='gran'/><feMergeNode in='edgeB'/><feMergeNode in='edgeB'/></feMerge></filter>" +
@@ -517,7 +458,7 @@ const WASH_DEFS =
 function Scene() {
   const base = { bg: [], wash: [], fg: [], pencil: [], ink: [], detail: [], label: [] };
   let L = base;
-  const groups = [], acts = [];
+  const groups = [];
   let T = "";
   const tr = () => (T ? ` transform="${T}"` : "");
   const api = {
@@ -540,8 +481,6 @@ function Scene() {
     bg(cx, cy, rx, ry, fill, op) { base.bg.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${op}"/>`); },
     bgRaw(m) { base.bg.push(m); },
     fg(m) { base.fg.push(m); },
-    // a story the painting plays out in a loop, drawn above everything else
-    act(name, m) { acts.push(`<g class="act" data-act="${name}">${m}</g>`); },
     svg(vb, label) {
       const [vx, vy, vw, vh] = vb.split(" ").map(Number), p = 70;
       const ix = vx - p, iy = vy - p, iw = vw + 2 * p, ih = vh + 2 * p;
@@ -557,14 +496,12 @@ function Scene() {
         ${img(paint)}
         ${lines(base, true)}
         ${moving}
-        <g class="L-act">${acts.join("")}</g>
         <g class="L-label">${base.label.join("")}</g></svg>`;
     },
   };
   return api;
 }
 const hand = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Kalam" font-size="${o.size ?? 17}" font-weight="${o.weight ?? 400}" fill="${o.fill ?? C.graphite}" text-anchor="${o.anchor ?? "start"}"${o.cls ? ` class="${o.cls}"` : ""}${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ""}>${txt}</text>`;
-const halo = (m, col = C.night) => `<g stroke="${col}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${m}</g>`;
 const arrow = (d, tip, color = C.graphite) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round" filter="url(#pencilF)"/><path d="${tip}" fill="none" stroke="${color}" stroke-width="1.1" stroke-linecap="round"/>`;
 function waves(s, rows, x0, x1, amp = 3, color) {
   rows.forEach((y, r) => {
@@ -578,7 +515,6 @@ function waves(s, rows, x0, x1, amp = 3, color) {
     }
   });
 }
-const stars = (n, w, h, seed = 0) => `<g fill="${C.paper}">${Array.from({ length: n }, (_, i) => `<circle cx="${r1(hash(i * 3 + seed) * w)}" cy="${r1(hash(i * 7 + seed) * h)}" r="${r1(.6 + hash(i + seed) * 1.1)}"/>`).join("")}</g>`;
 
 /* ---------- the container ship, ΚΥΒΕΡΝΗΤΗΣ ---------- */
 const POD = [C.ochreSoft, C.ultraSoft, C.sapSoft, C.vermSoft, C.paper, C.ochreWash, C.sapWash, C.ultraWash, C.vermWash];
@@ -590,17 +526,6 @@ function pod(s, x, y, fill, whale) {
   if (whale) s.detail(`<g transform="translate(${x + 8} ${y + 7})" stroke="${C.ultra}" stroke-width="1" fill="none"><rect x="0" y="-2" width="25" height="15" fill="${C.paper}" stroke="none" opacity=".9"/><path d="M1 8 q11 7 22 0 q1.5 -2 0 -4 h-22 z" fill="${C.ultraWash}"/><path d="M22.5 6 l3 -3.5 l.5 4.5"/><rect x="5" y="1" width="3" height="3"/><rect x="9" y="1" width="3" height="3"/><rect x="13" y="1" width="3" height="3"/><rect x="9" y="-3" width="3" height="3"/></g>`);
 }
 // the same props, as plain markup an act can move
-const podRaw = fill => `<rect x="1.8" y="1.3" width="40" height="25" rx="1" fill="${fill}" opacity=".92"/><rect x="-1.6" y="1.1" width="40" height="25" fill="none" stroke="${C.graphite}" stroke-width=".75" opacity=".4"/><rect width="40" height="25" fill="none" stroke="${C.ink}" stroke-width="1.35"/><g stroke="${C.ink}" stroke-width=".5" opacity=".45">${Array.from({ length: 9 }, (_, i) => `<line x1="${5 + i * 4}" y1="3" x2="${5 + i * 4}" y2="22"/>`).join("")}</g>`;
-const BK = "M-14 -14 L14 -14 L10 14 L-10 14 Z";
-const bucketRaw = fill => `<path d="${BK}" transform="translate(1.8 1.3)" fill="${fill}" opacity=".92"/><path d="${BK}" transform="translate(-1.6 1.1)" fill="none" stroke="${C.graphite}" stroke-width=".75" opacity=".4"/><path d="${BK}" fill="none" stroke="${C.ink}" stroke-width="1.3"/><ellipse cx="0" cy="-14" rx="14" ry="4.5" fill="${C.paper2}" stroke="${C.ink}" stroke-width="1.1"/><path d="M-13 -14 C -12 -32, 12 -32, 13 -14" fill="none" stroke="${C.ink}"/><path d="M-12.3 -4 H12.3 M-11 6 H11" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`;
-const tagRaw = `<path d="M10 -6 L22 -2" stroke="${C.ink}" stroke-width=".8"/><path d="M20 -6 L34 -2 L31 8 L17 4 Z" fill="${C.verm}" stroke="${C.ink}"/>`;
-const ratRaw = `<g transform="scale(.62)"><path d="M-12 0 C -12 -9, 4 -11, 10 -4 L 18 -1 L 10 2.5 C 4 7, -10 6, -12 0 Z" fill="${C.graphite}" stroke="${C.ink}" stroke-width="1.1"/><path d="M-12 0 C -20 3, -24 -7, -32 -2" fill="none" stroke="${C.ink}"/><circle cx="6" cy="-7" r="3" fill="${C.vermSoft}" stroke="${C.ink}" stroke-width=".9"/><path d="M-6 5 l -2 5 M4 5 l 2 5" stroke="${C.ink}" stroke-width=".9"/><circle cx="12" cy="-2.5" r="1" fill="${C.paper}"/></g>`;
-const BOAT = "M-34 0 H34 L22 15 H-22 Z", SAIL = "M-18 0 L0 -30 L18 0 Z";
-const boatRaw = n => `<path d="${BOAT}" transform="translate(1.8 1.3)" fill="${C.paper2}" opacity=".9"/><path d="${BOAT}" fill="none" stroke="${C.ink}" stroke-width="1.4"/><path d="${SAIL}" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.4"/><path d="M0 -30 V0" stroke="${C.ink}" stroke-width=".8"/>${mono(0, 11, `TICKET-${n}`, { size: 6.5, fill: C.graphite })}`;
-// spray for a splash: rings on the water and drops thrown up
-const sprayRaw = (cls, x, y, rx) => [0, 1].map(i => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${rx + i * 8}" ry="${(rx + i * 8) / 3.4}" fill="none" stroke="${C.paper}" stroke-width="1.6" opacity="0"/>`).join("") +
-  [...Array(7)].map((_, i) => `<circle class="${cls}-drop" cx="${x}" cy="${y}" r="${r1(2 + hash(i * 2.7) * 1.6)}" fill="${C.paper}" stroke="${C.ink}" stroke-width=".6" opacity="0"/>`).join("");
-const trailRaw = (n, col) => [...Array(n)].map((_, i) => `<circle class="trail" r="${r1(5.5 - i * 1.4)}" fill="${col}" opacity="0"/>`).join("");
 function drawShip(s, o = {}) {
   const HULL = "M108 312 L600 318 L686 294 L662 394 L148 394 C126 394 112 380 108 352 Z";
   s.shape(HULL, { fill: C.hull, op: .86, w: 2.2 });
@@ -644,78 +569,6 @@ function drawShip(s, o = {}) {
 }
 const shipAt = (s, x, y, k, rot, o) => s.at(`translate(${x} ${y}) rotate(${rot}) scale(${k}) translate(-400 -394)`, () => drawShip(s, o));
 
-/* small props */
-function bucket(s, x, y, k, rot, fill, tag) {
-  s.at(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, () => {
-    s.shape("M-14 -14 L14 -14 L10 14 L-10 14 Z", { fill, op: .92, w: 1.3 });
-    s.shape("M-14 -14 a14 4.5 0 0 0 28 0 a14 4.5 0 0 0 -28 0", { fill: C.paper2, op: .95, w: 1.1 });
-    s.line("M-13 -14 C -12 -32, 12 -32, 13 -14", 1);
-    s.detail(`<path d="M-12.3 -4 H12.3 M-11 6 H11" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`);
-    if (tag) { s.line("M10 -6 L22 -2", .8); s.shape("M20 -6 L34 -2 L31 8 L17 4 Z", { fill: C.verm, op: .9, w: 1 }); }
-  });
-}
-function rat(s, x, y, k, rot) {
-  s.at(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, () => {
-    s.shape("M-12 0 C -12 -9, 4 -11, 10 -4 L 18 -1 L 10 2.5 C 4 7, -10 6, -12 0 Z", { fill: C.graphite, op: .95, w: 1.1 });
-    s.line("M-12 0 C -20 3, -24 -7, -32 -2", 1);
-    s.shape(circ(6, -7, 3), { fill: C.vermSoft, w: .9 });
-    s.line("M-6 5 l -2 5 M4 5 l 2 5", .9);
-    s.detail(`<circle cx="12" cy="-2.5" r="1" fill="${C.paper}"/>`);
-  });
-}
-function lighthouse(s, x, y, k) {
-  s.at(`translate(${x} ${y}) scale(${k})`, () => {
-    s.shape("M-60 0 C -50 -26, -20 -34, 0 -30 C 24 -34, 52 -24, 66 0 Z", { fill: C.paper2, op: .95, w: 1.7 });
-    s.detail(`<path d="M-60 0 C -50 -26, -20 -34, 0 -30 C 24 -34, 52 -24, 66 0 Z" fill="url(#hatch)" opacity=".7"/>`);
-    s.shape("M-18 -28 L-11 -150 H11 L18 -28 Z", { fill: C.paper, op: .95, w: 1.8 });
-    [[-60, -78], [-104, -122]].forEach(([a, b]) => { const w = t => 18 - (t + 28) / -122 * 7; s.shape(`M${-w(a)} ${a} L${-w(b)} ${b} H${w(b)} L${w(a)} ${a} Z`, { fill: C.vermWash, op: .92, w: 1 }); });
-    s.shape("M-17 -150 H17 V-156 H-17 Z", { fill: C.ink, op: .85, w: 1.2 });
-    s.shape("M-10 -156 V-176 H10 V-156 Z", { fill: C.moon, op: .95, w: 1.4 });
-    s.line("M-10 -166 H10 M0 -156 V-176", .7);
-    s.shape("M-13 -176 Q0 -194 13 -176 Z", { fill: C.verm, op: .9, w: 1.3 });
-    s.line("M0 -190 V-198", 1.2);
-    s.shape("M-4 -50 h8 v12 h-8 Z", { fill: C.ink, op: .5, w: 1 });
-  });
-}
-function tug(s, x, y, k, flip, fill = C.vermWash) {
-  s.at(`translate(${x} ${y}) scale(${flip ? -k : k} ${k})`, () => {
-    s.shape("M-84 0 L84 -8 L66 38 H-58 Q-78 34 -84 0 Z", { fill, op: .88, w: 1.9 });
-    s.detail(`<path d="M-84 0 L84 -8 L66 38 H-58 Q-78 34 -84 0 Z" fill="url(#hatch)" opacity=".35"/>`);
-    [-60, -32, -4, 24].forEach(x2 => s.shape(circ(x2, 18, 6), { w: 2.4 }));
-    s.shape("M-44 -2 V-38 H6 V-2 Z", { fill: C.paper, w: 1.7 });
-    s.shape("M-50 -38 V-46 H12 V-38 Z", { fill: C.paper2, w: 1.5 });
-    [-36, -18].forEach(x2 => s.shape(rect(x2, -30, 12, 10), { fill: C.moon, w: 1 }));
-    s.shape("M20 -4 L22 -60 H38 L40 -4 Z", { fill: C.ochreWash, w: 1.6 });
-    s.shape("M22 -60 H38 L37 -68 H23 Z", { fill: C.ink, op: .85, w: 1 });
-  });
-}
-function paperBoat(s, x, y, k, rot, n, sink = 0) {
-  s.at(`translate(${x} ${y + sink}) rotate(${rot}) scale(${k})`, () => {
-    s.shape("M-34 0 H34 L22 15 H-22 Z", { fill: C.paper, op: .95, w: 1.4 });
-    s.shape("M-18 0 L0 -30 L18 0 Z", { fill: C.paper, op: .95, w: 1.4 });
-    s.detail(`<path d="M0 -30 V0" stroke="${C.ink}" stroke-width=".8"/><path d="M-18 0 L0 -30 V0Z" fill="url(#hatchL)"/>`);
-    if (k > .7) s.detail(`<text x="0" y="11" font-family="IBM Plex Mono" font-size="6.5" text-anchor="middle" fill="${C.graphite}">TICKET-${n}</text>`);
-  });
-}
-/* a breaking wave, travelling left, its lip curled and clawed with foam */
-function curlWave(s, x, y, k) {
-  s.at(`translate(${x} ${y}) scale(${k})`, () => {
-    const body = "M0 150 C 50 146, 92 128, 112 96 C 124 76, 120 58, 106 56 C 94 55, 90 70, 101 73 C 86 76, 80 58, 90 42 C 106 16, 150 2, 190 8 C 250 18, 310 90, 380 150 Z";
-    s.shape(body, { fill: C.ultraWash, op: .9, w: 2 });
-    s.shape("M10 150 C 58 144, 98 124, 114 96 C 122 82, 124 70, 118 62 C 146 72, 158 112, 160 150 Z", { fill: C.ultra, op: .55, ink: false });
-    s.detail(`<path d="${body}" fill="url(#hatchL)"/>
-      <g fill="none" stroke="${C.paper}" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M200 26 C 240 40, 270 70, 300 104"/><path d="M180 40 C 214 60, 236 92, 250 124"/><path d="M128 30 C 150 20, 170 18, 186 20"/></g>`);
-    let foam = "";
-    for (let i = 0; i <= 12; i++) {
-      const t = i / 12, bx = (1 - t) ** 3 * 90 + 3 * (1 - t) ** 2 * t * 106 + 3 * (1 - t) * t * t * 150 + t ** 3 * 190, by = (1 - t) ** 3 * 42 + 3 * (1 - t) ** 2 * t * 16 + 3 * (1 - t) * t * t * 2 + t ** 3 * 8;
-      foam += `<circle cx="${r1(bx)}" cy="${r1(by - 2)}" r="${r1(3 + hash(i) * 3.4)}"/>`;
-      if (i % 3 === 0 && i < 10) foam += `<path d="M${r1(bx)} ${r1(by)} q -9 4 -11 14 q 5 -6 11 -6 z"/>`;
-    }
-    for (let i = 0; i < 9; i++) foam += `<circle cx="${r1(80 + hash(i + 40) * 120)}" cy="${r1(-20 + hash(i + 60) * 28)}" r="${r1(1.4 + hash(i) * 2)}"/>`;
-    s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${foam}</g>`);
-  });
-}
-
 /* ---------- numbered callouts, as on a cutaway plate ---------- */
 function callout(n, cx, cy, tx, ty, text, anchor = "start") {
   const tx2 = anchor === "start" ? cx + 19 : cx - 19, dy = ty > cy ? 13 : -13;
@@ -753,278 +606,6 @@ function coverShip() {
   s.detail(`<g stroke="${C.paper}" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M676 396 q-14 -6 -24 4"/><path d="M688 402 q-10 -10 -26 -2"/><path d="M150 400 q14 -5 26 2"/></g>`);
   COVER_KEY.forEach(([, , cx, cy, tx, ty, an], i) => s.label(callout(i + 1, cx, cy, tx, ty, COVER_KEY[i][0].toUpperCase(), an)));
   return s.svg("20 104 730 420", "The container ship ΚΥΒΕΡΝΗΤΗΣ: its helm keeps the desired state while a crane lifts an identical container back into place.");
-}
-
-/* ---------- plate I, provision ---------- */
-// the 45-minute shading on the clock face, from twelve round to m minutes
-const clockSector = m => { const a = m / 60 * 2 * Math.PI; return m <= 0 ? "M108 96" : `M108 96 L108 66 A30 30 0 ${m > 30 ? 1 : 0} 1 ${r1(108 + Math.sin(a) * 30)} ${r1(96 - Math.cos(a) * 30)} Z`; };
-function beforeProvision() {
-  const s = Scene();
-  s.bgRaw(`<ellipse cx="300" cy="140" rx="330" ry="140" fill="${C.ultraSoft}" opacity=".7"/>`);
-  s.bg(400, 80, 170, 60, C.ultraWash, .5); s.bg(110, 95, 70, 60, C.ochreSoft, .6);
-  s.bgRaw(`<ellipse cx="300" cy="430" rx="360" ry="110" fill="url(#gSea)" opacity=".6"/>`);
-  s.shape(circ(108, 96, 40), { fill: C.moon, op: .95, w: 1.6 });
-  s.shape("M100 54 h16 v-8 h-16 Z", { fill: C.ochreWash, w: 1.2 });
-  s.detail(`<g stroke="${C.ink}" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${r1(108 + Math.cos(a) * 32)}" y1="${r1(96 + Math.sin(a) * 32)}" x2="${r1(108 + Math.cos(a) * 36)}" y2="${r1(96 + Math.sin(a) * 36)}" stroke-width="1"/>`; }).join("")}<line x1="108" y1="96" x2="112" y2="78" stroke-width="2.4"/></g>`);
-  s.act("clock", `<path class="sweep" d="${clockSector(45)}" fill="${C.vermWash}" opacity=".38"/><line class="mh" x1="108" y1="96" x2="78" y2="96" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"/><circle cx="108" cy="96" r="2.6" fill="${C.ink}"/>`);
-  s.shape("M300 92 q-6 -26 22 -28 q10 -24 40 -14 q18 -18 44 -2 q30 -4 30 24 q22 8 6 26 Z", { fill: C.ultraWash, op: .6, w: 1.3 });
-  s.act("drizzle", `<g stroke="${C.ultra}" stroke-width=".9">${Array.from({ length: 14 }, (_, i) => `<line class="dz" x1="${306 + i * 9}" y1="${108 + (i % 3) * 6}" x2="${300 + i * 9}" y2="${126 + (i % 3) * 6}" opacity=".7"/>`).join("")}</g>`);
-  const q = [[312, 368, 1, -5, 485], [246, 352, .9, 6, 484], [190, 340, .82, -4, 483], [142, 330, .74, 24, 482, 7], [100, 322, .66, -6, 481], [64, 315, .58, 5, 480]];
-  s.line(q.map(([x, y], i) => `${i ? "L" : "M"}${x + 20} ${y + 6}`).join(" ") + " L 392 360", .9, C.graphite);
-  q.forEach(([x, y, k, rot, n, sink]) => s.group("bob", `${x} ${y + 10}`, () => paperBoat(s, x, y, k, rot, n, sink || 0)));
-  s.group("rock", "486 380", () => { tug(s, 486, 352, 1, false); s.live(puffs(516, 282)); });
-  s.fg(`<ellipse cx="300" cy="392" rx="300" ry="14" fill="${C.ultraWash}" opacity=".55"/>`);
-  s.group("drift", "300 420", () => waves(s, [380, 416, 458], 10, 590, 3));
-  s.group("drift", "300 420", () => waves(s, [398, 436], 10, 590, 3), ' data-dir="-1"');
-  s.label(hand(36, 270, "the queue", { size: 19 }) + arrow("M70 278 C 72 292, 70 300, 66 308", "M61 300 L66 309 L71 300"));
-  s.act("queue", [486, 487, 488].map(n => `<g class="nb" opacity="0"><g transform="scale(.5)">${boatRaw(n)}</g></g>`).join("") + hand(36, 246, "6 waiting", { size: 17, weight: 700, fill: C.verm, cls: "qn" }));
-  s.label(hand(160, 160, "forty-five minutes", { size: 18 }) + hand(160, 180, "per bucket", { size: 18 }) + arrow("M156 168 C 146 160, 150 130, 146 118", "M141 126 L146 117 L152 125"));
-  return s.svg("0 0 600 480", "Before: a tired tug tows a queue of tickets folded into paper boats under a rain cloud, while the sun, a pocket watch, sits at forty-five minutes.");
-}
-const STATIONS_P = ["oidc", "plan", "infracost", "apply", "catalog"];
-const BUNT = [[282, 128], [400, 160], [560, 300]];
-const bunt = t => [0, 1].map(k => r1((1 - t) * (1 - t) * BUNT[0][k] + 2 * (1 - t) * t * BUNT[1][k] + t * t * BUNT[2][k]));
-const PENNANT_T = [.14, .31, .48, .65, .82];
-const pennant = (x, y) => `M${r1(x - 7)} ${r1(y - 1)} L${r1(x + 7)} ${r1(y + 1)} L${r1(x)} ${r1(y + 15)} Z`;
-const STATION_SAY = ["oidc: signs in with no stored keys", "plan: Terraform shows what changes", "infracost: $0.023 per GB-month", "apply: encrypted, tagged, in prod", "catalog: it lands in Backstage"];
-function afterProvision() {
-  const s = Scene();
-  s.bgRaw(`<ellipse cx="320" cy="140" rx="330" ry="140" fill="${C.ochreSoft}" opacity=".7"/>`);
-  s.bg(500, 90, 90, 70, C.moon, .6);
-  s.bgRaw(`<ellipse cx="450" cy="440" rx="280" ry="80" fill="url(#gSea)" opacity=".58"/>`);
-  s.shape(circ(552, 58, 22), { fill: C.ochreWash, op: .7, w: 1.3 });
-  s.shape("M48 118 H282 V134 H48 Z", { fill: C.ochreWash, op: .9, w: 1.7 });
-  [70, 254].forEach(x => {
-    s.line(`M${x - 8} 134 L${x - 12} 300 M${x + 8} 134 L${x + 12} 300`, 1.6);
-    let z = `M${x - 9} 140`; for (let y = 150, k = 0; y < 296; y += 14, k++) z += ` L${k % 2 ? x - 11 : x + 11} ${y}`;
-    s.line(z, .8);
-  });
-  s.shape("M20 290 L58 282 L452 392 L414 406 Z", { fill: C.paper2, op: .9, w: 1.7 });
-  s.detail(`<path d="M20 290 L58 282 L452 392 L414 406 Z" fill="url(#hatchL)"/>`);
-  s.shape("M33 288 L47 285 L438 396 L424 400 Z", { fill: C.ochreWash, op: .9, w: .9 });
-  s.detail(`<g stroke="${C.ink}" stroke-width=".8">${Array.from({ length: 13 }, (_, i) => { const x = 50 + i * 29, y = 286 + i * 8.1; return `<line x1="${x - 16}" y1="${y + 8}" x2="${x + 14}" y2="${y + .5}"/>`; }).join("")}</g>`);
-  s.label(hand(34, 322, "golden path", { size: 20, rot: 15.6, fill: C.ochre, weight: 700 }));
-  s.group("launch", "242 332", () => {
-    shipAt(s, 242, 332, .42, 15.6, { smoke: false, cranePod: false, missing: true });
-    s.at("translate(242 332) rotate(15.6) scale(.42) translate(-400 -394)", () => s.detail(`<g transform="translate(414 238)"><g class="drop-pod">${podRaw(C.ochreWash)}</g></g>`));
-  });
-  s.fg(`<ellipse cx="470" cy="408" rx="170" ry="14" fill="${C.ultraWash}" opacity=".6"/>`);
-  s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${[[408, 392, 3.4], [398, 384, 2.6], [420, 386, 2.4], [430, 394, 3], [392, 396, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`);
-  s.group("drift", "460 440", () => waves(s, [412, 446], 330, 600, 2.4));
-  s.group("drift", "460 440", () => waves(s, [428, 466], 330, 600, 2.4), ' data-dir="-1"');
-  // the bunting is the pipeline: five pennants from the gantry to a marker pole
-  s.line(`M${BUNT[0].join(" ")} Q ${BUNT[1].join(" ")} ${BUNT[2].join(" ")}`, .8, C.graphite);
-  s.line("M560 296 V384", 1.6);
-  s.shape(circ(560, 293, 3.5), { fill: C.verm, w: 1 });
-  s.shape("M551 382 h18 v7 h-18 Z", { fill: C.vermWash, op: .9, w: 1.1 });
-  s.detail(PENNANT_T.map(t => { const [x, y] = bunt(t); return `<path d="${pennant(x, y)}" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>`; }).join(""));
-  s.label(PENNANT_T.map((t, i) => { const [x, y] = bunt(t); return hand(x - 8, y + 19, STATIONS_P[i], { size: 14, weight: 700, anchor: "end", fill: C.ink, cls: "penl" }); }).join(""));
-  s.act("golden", PENNANT_T.map(t => { const [x, y] = bunt(t); return `<path class="pen" d="${pennant(x, y)}" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>`; }).join("") +
-    `<path class="wake" d="M372 420 q12 -4 24 0 t24 0 t24 0 M386 432 q12 -4 24 0 t24 0 t24 0" fill="none" stroke="${C.paper}" stroke-width="1.6" stroke-linecap="round" opacity="0"/>` +
-    sprayRaw("splash", 452, 404, 14).replace(/splash-drop/g, "drop") + trailRaw(3, C.moon) +
-    `<circle class="tok" r="6" fill="${C.moon}" stroke="${C.ochre}" stroke-width="2" opacity="0"/>` +
-    `<line class="cab" x1="273" y1="138" x2="273" y2="138" stroke="${C.ink}" stroke-width="1.2" opacity="0"/><g class="trolley" transform="translate(273 0)"><rect x="-10" y="128" width="20" height="10" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/><path d="M-4 138 V143 M4 138 V143" stroke="${C.ink}" stroke-width="1"/></g>` +
-    hand(40, 72, "the golden path: one form to the catalog", { size: 19, weight: 700, fill: C.ochre, cls: "pcap" }));
-  return s.svg("0 0 600 480", "After: a new ship slides down a slipway painted gold, the golden path, from a shipyard gantry into calm water.");
-}
-
-/* ---------- plate II, ship ---------- */
-function quay(s, x0, x1, top) {
-  s.shape(`M${x0} ${top} H${x1} V480 H${x0} Z`, { fill: C.paper2, op: .95, w: 1.8 });
-  let b = "";
-  for (let y = top + 14, r = 0; y < 480; y += 16, r++) { b += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>`; for (let x = x0 + (r % 2 ? 14 : 30); x < x1; x += 34) b += `<line x1="${x}" y1="${y - 16}" x2="${x}" y2="${y}"/>`; }
-  s.detail(`<g stroke="${C.ink}" stroke-width=".6" opacity=".45">${b}</g><path d="M${x0} ${top} H${x1} V480 H${x0} Z" fill="url(#hatchL)"/>`);
-}
-function beforeShip() {
-  const s = Scene();
-  s.bgRaw(`<ellipse cx="300" cy="140" rx="340" ry="150" fill="${C.ultraSoft}" opacity=".6"/>`);
-  s.bg(120, 80, 120, 60, C.ochreSoft, .5);
-  s.bgRaw(`<ellipse cx="420" cy="450" rx="260" ry="90" fill="url(#gSea)" opacity=".62"/>`);
-  shipAt(s, 452, 402, .5, 0, { cranePod: false, smoke: false });
-  quay(s, -20, 268, 368);
-  [[214, 360], [250, 360]].forEach(([x, y]) => s.shape(`M${x - 6} ${y + 8} V${y - 2} Q${x} ${y - 9} ${x + 6} ${y - 2} V${y + 8} Z`, { fill: C.ink, op: .7, w: 1.2 }));
-  s.line("M214 356 Q 262 372 310 362 M250 356 Q 280 366 312 364", 1.1);
-  rat(s, 262, 360, .62, 14); rat(s, 292, 360, .55, 4);
-  s.act("board", `<path class="line" d="M214 356 Q 262 372 310 362" fill="none" stroke="none"/>` + [0, 1].map(() => `<g class="rr" opacity="0">${ratRaw}</g>`).join(""));
-  // the quayside crane swings a container straight aboard, no questions asked
-  s.shape("M70 368 L96 150 H112 L138 368", { w: 1.8 });
-  s.line("M80 300 H128 M86 250 H122 M92 200 H116 M78 368 L106 150 M130 368 L104 150", .9);
-  s.shape("M60 150 H470 V162 H60 Z", { fill: C.ochreWash, op: .9, w: 1.6 });
-  s.shape("M92 126 H130 V150 H92 Z", { fill: C.paper, w: 1.4 });
-  s.shape("M392 162 h30 v8 h-30 Z", { fill: C.paper2, w: 1.1 });
-  s.group("swing", "412 170", () => {
-    s.line("M402 170 V222 M422 170 V222", 1);
-    s.at("translate(392 222) rotate(4)", () => {
-      pod(s, 0, 0, C.vermSoft, false);
-      s.line("M14 0 l4 9 l-3 6 l5 10", 1.1, C.verm);
-    });
-    rat(s, 428, 236, .55, -30);
-  });
-  s.label(hand(18, 70, "no gates, no questions", { size: 18 }) + hand(18, 90, "the image sails straight in", { size: 18 }));
-  s.label(hand(160, 236, "h11 · CVE-2025-43859", { size: 15, fill: C.verm }) + hand(160, 254, "httpx · CVE-2021-41945", { size: 15, fill: C.verm }) + arrow("M230 264 C 248 300, 262 330, 266 350", "M259 343 L266 351 L270 341", C.verm));
-  s.label(hand(520, 206, "rats in the hold", { size: 16, anchor: "middle" }) + arrow("M500 214 C 470 220, 446 226, 436 232", "M445 226 L435 233 L446 236"));
-  return s.svg("0 0 600 480", "Before: a quayside crane swings an unchecked container aboard while rats, the critical CVEs, climb the mooring lines.");
-}
-const GATE_SAY = ["gate 1: Gitleaks and Checkov, no secrets, IaC passes", "gate 2: backend and frontend checks pass", "gate 3: Docker build, Trivy scan clean, SBOM written", "gate 4: rolled out to AKS, secrets from Key Vault", "gate 5: smoke test and OWASP ZAP pass"];
-const FAIL_SAY = "gate 3: Trivy finds 2 critical CVEs. Stopped.";
-function afterShip(stages) {
-  const s = Scene();
-  s.bgRaw(`<ellipse cx="300" cy="150" rx="340" ry="150" fill="${C.sapSoft}" opacity=".6"/>`);
-  s.bg(500, 80, 90, 60, C.moon, .55);
-  s.bgRaw(`<ellipse cx="460" cy="462" rx="240" ry="70" fill="url(#gSea)" opacity=".6"/>`);
-  // the belt
-  s.shape("M10 330 H500 V344 H10 Z", { fill: C.graphite, op: .5, w: 1.6 });
-  s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${Array.from({ length: 25 }, (_, i) => `<circle cx="${18 + i * 20}" cy="337" r="4"/>`).join("")}</g>`);
-  for (let x = 30; x < 500; x += 80) s.line(`M${x} 344 L${x - 6} 380 M${x} 344 L${x + 6} 380`, 1);
-  const cols = [C.vermWash, C.ochreWash, C.ultraWash, C.sapWash, C.ultra];
-  stages.forEach(([name, t], i) => {
-    const x = 26 + i * 94;
-    s.shape(`M${x} 330 V268 H${x + 58} V330`, { fill: C.paper, op: .96, w: 1.6 });
-    s.shape(`M${x - 6} 268 L${x + 29} 240 L${x + 64} 268 Z`, { fill: cols[i], op: .9, w: 1.5 });
-    s.shape(rect(x + 8, 280, 18, 14), { fill: C.moon, w: 1 });
-    s.shape(`M${x + 34} 330 V292 H${x + 50} V330`, { fill: C.paper2, w: 1.1 });
-    s.shape(circ(x + 29, 232, 4.5), { fill: C.sapWash, w: 1 });
-    s.detail(`<circle cx="${x + 29}" cy="232" r="11" fill="${C.sapWash}" opacity=".3"/>`);
-    s.label(hand(x + 29, 404, `${i + 1}`, { size: 22, anchor: "middle", weight: 700, fill: C.sap }) + hand(x + 29, 424, mmss(t), { size: 15, anchor: "middle" }));
-  });
-  // the scanner at gate 3 looks through the image, layer by layer
-  s.shape("M228 300 L268 300 L292 330 L204 330 Z", { fill: C.moon, op: .45, ink: false, pencil: false });
-  s.detail(`<g stroke="${C.ochre}" stroke-width=".8" stroke-dasharray="3 3"><line x1="210" y1="312" x2="286" y2="312"/><line x1="214" y1="320" x2="290" y2="320"/></g>`);
-  // the clean image goes aboard
-  s.group("liner", "548 462", () => {
-    shipAt(s, 548, 462, .3, 0, { smoke: false, cranePod: false });
-    // her mooring line and its rat guard leave with her
-    s.line("M500 344 Q 520 380 506 420", .9);
-    s.shape("M496 372 L516 366 L520 384 Z", { fill: C.ink, op: .6, w: 1 });
-    s.live(hand(470, 452, "rat guard", { size: 15, anchor: "end" }) + arrow("M474 444 C 488 420, 498 396, 504 384", "M496 389 L505 383 L506 393"));
-  });
-  // the quay crane: a lattice mast and a jib over the water
-  s.line("M496 344 L500 238 M508 344 L506 238", 1.5);
-  s.line("M497 330 L507 316 L498 302 L507 288 L499 274 L507 260 L500 246", .8);
-  s.shape("M494 232 H572 V242 H494 Z", { fill: C.ochreWash, op: .9, w: 1.4 });
-  s.shape("M480 232 H494 V244 H480 Z", { fill: C.graphite, op: .7, w: 1.2 });
-  s.shape(circ(562, 246, 3.2), { fill: C.paper, w: 1 });
-  s.label(hand(534, 224, "verified", { size: 16, anchor: "middle", fill: C.sap, weight: 700 }));
-  s.act("gates", stages.map((_, i) => `<circle class="lamp" cx="${26 + i * 94 + 29}" cy="232" r="12" fill="${C.sapWash}" opacity="0"/>${hand(26 + i * 94 + 29, 212, "✓", { size: 22, weight: 700, fill: C.sap, anchor: "middle", cls: "mk" })}`).join("") +
-    `<path class="belt" d="M14 332 H496" stroke="${C.paper}" stroke-width="1.6" stroke-dasharray="6 10" opacity=".85"/>` +
-    `<path class="scan" d="M228 300 L268 300 L292 330 L204 330 Z" fill="${C.ochreWash}" opacity="0"/>` +
-    `<line class="cab" x1="562" y1="249" x2="562" y2="300" stroke="${C.ink}" stroke-width="1.2" opacity="0"/>` +
-    `<g class="bx" transform="translate(540 350)"><g class="sw">${podRaw(C.sapSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g><g class="bx" opacity="0"><g class="sw">${podRaw(C.ochreSoft)}</g></g>` +
-    // house fronts over the belt: a container goes in at the door and out the far side
-    stages.map((_, i) => { const x = 26 + i * 94; return `<g class="front"><path d="M${x} 330 V268 H${x + 58} V330 Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/><rect class="win" x="${x + 8}" y="280" width="18" height="14" fill="${C.moon}" stroke="${C.ink}"/><path d="M${x + 34} 330 V292 H${x + 50} V330" fill="${C.paper2}" stroke="${C.ink}" stroke-width="1.1"/></g>`; }).join("") +
-    // the crane mast stands in front of the cargo it swings
-    `<path d="M496 344 L500 238 M508 344 L506 238" stroke="${C.ink}" stroke-width="1.5" fill="none"/><path d="M497 330 L507 316 L498 302 L507 288 L499 274 L507 260 L500 246" stroke="${C.ink}" stroke-width=".8" fill="none"/>` +
-    `<g class="rat" opacity="0">${ratRaw}</g>` +
-    hand(22, 182, "every container passes all five gates", { size: 18, cls: "pcap" }));
-  return s.svg("0 0 600 480", "After: a conveyor carries each container through five gatehouses, each a security check, then the verified container goes aboard behind a rat guard.");
-}
-
-/* ---------- plate III, govern ---------- */
-function beforeGovern() {
-  const s = Scene();
-  s.bgRaw(`<rect x="-40" y="-40" width="680" height="380" rx="160" fill="url(#gNight)" opacity=".9"/>`);
-  s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".7"/>`);
-  s.detail(stars(30, 600, 230, 5));
-  // the glitch: a pipe that will not stop making buckets
-  s.shape("M-20 176 H70 Q96 176 96 202 V226 H74 V206 Q74 198 66 198 H-20 Z", { fill: C.graphite, op: .7, w: 1.8 });
-  s.shape("M70 222 H100 V234 H70 Z", { fill: C.ochreWash, op: .9, w: 1.3 });
-  s.label(halo(hand(18, 160, "create, create, create", { size: 17, fill: C.moon })));
-  s.act("pour", [0, 1, 2].map(i => `<g class="pb" opacity="0"><g transform="scale(.9)">${bucketRaw([C.paper, C.ochreSoft, C.ultraSoft][i])}</g></g>`).join(""));
-  const spots = [[86, 262, 0], [104, 300, 14], [150, 340, -10], [96, 372, 22], [200, 380, 8], [250, 350, -18], [300, 392, 12], [180, 418, -6], [350, 362, 26], [400, 402, -14], [452, 376, 6], [510, 410, -22], [270, 430, 18], [560, 380, 10], [470, 440, -8]];
-  const fills = [C.paper, C.ochreSoft, C.ultraSoft, C.sapSoft, C.vermSoft, C.paper2];
-  spots.forEach(([x, y, r], i) => bucket(s, x, y, .8 + hash(i) * .5, r, fills[i % 6]));
-  // one of them left SSH open to the world
-  bucket(s, 330, 300, 1.25, -8, C.vermWash);
-  s.label(halo(hand(360, 270, "22 · 0.0.0.0/0", { size: 17, fill: C.moon, weight: 700 })) + `<path d="M352 278 C 346 284, 342 288, 340 290" stroke="${C.moon}" stroke-width="1.1" fill="none"/>`);
-  waves(s, [330, 360, 396, 430, 464], 0, 600, 3, C.ultraSoft);
-  s.label(halo(hand(420, 120, "nobody owns these.", { size: 18, fill: C.paper })) + halo(hand(420, 142, "every one is a page.", { size: 18, fill: C.paper })));
-  return s.svg("0 0 600 480", "Before: in the dark, a broken pipe keeps pouring buckets into the harbour, and one of them leaves SSH open to the world.");
-}
-const SWEEP_AT = [[280, 362, 14], [214, 384, -12], [150, 360, 8]];
-// where each bucket rides in the net, with the sweeper at rest
-const NET_SLOT = [[222, 402, -8], [186, 406, 10], [150, 402, -4]];
-const NET = "M120 410 C 150 424, 210 424, 236 412 L244 430 C 220 450, 150 452, 110 432 Z";
-function afterGovern() {
-  const s = Scene();
-  s.bgRaw(`<rect x="-40" y="-40" width="680" height="380" rx="160" fill="url(#gNight)" opacity=".82"/>`);
-  s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".66"/>`);
-  s.detail(stars(24, 600, 220, 9));
-  // the beam: Aegis wakes before anyone has to
-  lighthouse(s, 520, 372, 1.05);
-  s.detail(`<circle cx="520" cy="180" r="26" fill="${C.moon}" opacity=".35"/>`);
-  // marked: no owner tag. swept after a grace period
-  s.group("sweeper", "300 434", () => {
-    tug(s, 300, 434, .62, true, C.sapWash);
-    s.line("M244 430 C 220 450, 150 452, 110 432 L 120 410 C 150 424, 210 424, 236 412", 1.2);
-    s.detail(`<path d="M120 410 C 150 424, 210 424, 236 412 L244 430 C 220 450, 150 452, 110 432 Z" fill="url(#hatch)" opacity=".8"/>`);
-  });
-  s.act("sweep", `<defs><linearGradient id="beamG" gradientUnits="userSpaceOnUse" x1="508" y1="176" x2="60" y2="360"><stop offset="0" stop-color="${C.moon}" stop-opacity=".9"/><stop offset=".5" stop-color="${C.moon}" stop-opacity=".45"/><stop offset="1" stop-color="${C.moon}" stop-opacity=".06"/></linearGradient></defs>` +
-    `<path class="beam" d="M508 176 L40 300 L40 420 Z" fill="url(#beamG)" opacity=".7"/><circle class="flare" cx="520" cy="196" r="24" fill="${C.moon}" opacity=".35"/>` +
-    `<g class="wk" opacity="0"><path d="M356 436 q10 -4 20 0 t20 0 t20 0 M362 448 q10 -4 20 0 t20 0" fill="none" stroke="${C.paper}" stroke-width="1.4" stroke-linecap="round"/></g>` +
-    SWEEP_AT.map(([x, y, r]) => `<ellipse class="spl" cx="${x}" cy="${y + 14}" rx="18" ry="5" fill="none" stroke="${C.paper}" stroke-width="1.4" opacity="0"/><circle class="ring" cx="${x}" cy="${y}" r="27" pathLength="1" stroke-dasharray="1" fill="none" stroke="${C.ochreSoft}" stroke-width="2" opacity="0"/><g class="bk" transform="translate(${x} ${y})"><g class="bob"><g class="bi"><g transform="rotate(${r})">${bucketRaw(C.paper)}<g class="tg">${tagRaw}</g></g></g></g></g>`).join("") +
-    // the front of the net, drawn over the buckets so they sit inside it
-    `<g class="netf"><path d="${NET}" fill="url(#hatch)" opacity=".85"/><path d="M244 430 C 220 450, 150 452, 110 432" fill="none" stroke="${C.ink}" stroke-width="1.3"/></g>` +
-    trailRaw(2, C.moon) + `<circle class="sig" r="4.5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(40, 200, "", { size: 16, fill: C.paper, cls: "pcap" })));
-  waves(s, [380, 410, 448, 470], 0, 600, 2.4, C.ultraSoft);
-  s.label(halo(hand(40, 236, "1. detect", { size: 18, fill: C.moon, weight: 700, cls: "step1" })) + halo(hand(40, 258, "CloudTrail → EventBridge → λ", { size: 15, fill: C.paper })));
-  s.label(halo(hand(150, 320, "2. mark: no owner tag", { size: 17, fill: C.moon, weight: 700, cls: "step2" })));
-  s.label(halo(hand(36, 472, "3. sweep, after a grace period", { size: 17, fill: C.moon, weight: 700, cls: "step3" })));
-  s.label(halo(hand(520, 140, "Aegis", { size: 20, fill: C.moon, weight: 700, anchor: "middle" })));
-  return s.svg("0 0 600 480", "After: the Aegis lighthouse sweeps the harbour, buckets without an owner are tagged, and a sweeper boat nets them after a grace period.");
-}
-
-/* ---------- plate IV, heal ---------- */
-function beforeHeal() {
-  const s = Scene();
-  s.bgRaw(`<rect x="-40" y="-40" width="680" height="400" rx="170" fill="url(#gStorm)" opacity=".92"/>`);
-  s.bg(130, 70, 80, 60, C.moon, .14);
-  s.bgRaw(`<ellipse cx="300" cy="450" rx="380" ry="110" fill="url(#gSea)" opacity=".7"/>`);
-  s.shape("M380 40 L356 112 L378 112 L352 178 L410 96 L386 96 L408 40 Z", { fill: C.ochreWash, op: .92, w: 1.3 });
-  s.detail(`<path d="M380 40 L356 112 L378 112 L352 178 L410 96 L386 96 L408 40 Z" fill="${C.moon}" opacity=".25" transform="translate(-4 -2) scale(1.04)"/>`);
-  const swell = "M-60 470 L-60 404 C 0 392, 60 370, 120 376 C 180 382, 230 404, 290 398 C 340 392, 380 380, 430 386 C 500 394, 560 404, 660 396 L660 470 Z";
-  s.shape(swell, { fill: C.ultraWash, op: .7, ink: false, pencil: false });
-  s.line("M-60 404 C 0 392, 60 370, 120 376 C 180 382, 230 404, 290 398 C 340 392, 380 380, 430 386 C 500 394, 560 404, 660 396", 1.5);
-  s.group("rock", "270 372", () => shipAt(s, 270, 372, .6, -9, { missing: true, cranePod: false, smoke: false }));
-  s.group("bob", "420 300", () => s.at("translate(420 300) rotate(34)", () => pod(s, -20, -12, C.sapSoft, true)));
-  s.detail(`<g fill="${C.paper}" stroke="${C.ink}" stroke-width=".8">${[[430, 352, 3.6], [446, 340, 2.4], [416, 344, 2.6], [458, 354, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`);
-  curlWave(s, 320, 300, 1);
-  s.shape("M-60 480 C 20 440, 90 430, 150 444 C 190 454, 220 470, 230 480 Z", { fill: C.ultra, op: .6, w: 1.6 });
-  s.detail(`<g stroke="${C.paper}" stroke-width=".8" opacity=".7">${Array.from({ length: 44 }, (_, i) => { const x = hash(i) * 600, y = hash(i + 50) * 360; return `<line x1="${r1(x)}" y1="${r1(y)}" x2="${r1(x - 7)}" y2="${r1(y + 18)}"/>`; }).join("")}</g>`);
-  s.label(halo(hand(36, 60, "03:00", { size: 26, fill: C.paper, weight: 700 }), "#121c3c") + halo(hand(36, 84, "middle watch", { size: 17, fill: C.paper }), "#121c3c"));
-  // rain in rows 36 apart, so sliding it down by 36 loops without a seam
-  s.act("storm", `<g class="rain" stroke="${C.paper}" stroke-width=".9" opacity=".55">${[...Array(13)].flatMap((_, r) => [...Array(7)].map((_, k) => { const x = r1(hash(r * 7 + k) * 640 - 20), y = r1(r * 36 - 50 + hash(r + k * 3) * 30); return `<line x1="${x}" y1="${y}" x2="${r1(x - 7)}" y2="${r1(y + 18)}"/>`; })).join("")}</g>` +
-    `<rect class="flash" x="-40" y="-40" width="680" height="420" fill="${C.moon}" opacity="0"/>`);
-  s.label(halo(hand(468, 262, "a pod", { size: 18, fill: C.paper }), "#1f3062") + halo(hand(468, 282, "overboard", { size: 18, fill: C.paper }), "#1f3062"));
-  return s.svg("0 0 600 480", "Before: at three in the morning a storm heels the ship over, a wave breaks over her, and a container goes overboard.");
-}
-const BUOYS = [[66, 396], [150, 446], [300, 462], [452, 446], [536, 396]];
-function afterHeal(steps) {
-  const s = Scene();
-  s.bgRaw(`<rect x="-40" y="-40" width="680" height="400" rx="170" fill="url(#gNight)" opacity=".85"/>`);
-  s.bg(470, 96, 120, 96, C.moon, .3);
-  s.bgRaw(`<ellipse cx="300" cy="440" rx="380" ry="110" fill="url(#gSea)" opacity=".62"/>`);
-  s.shape(circ(470, 94, 30), { fill: C.moon, op: .95, w: 1.3 });
-  s.detail(stars(26, 600, 200, 2));
-  shipAt(s, 300, 352, .6, 0, { cranePod: false, missing: true, smoke: false });
-  const pts = BUOYS;
-  s.detail(`<path d="M66 396 C 90 440, 200 466, 300 464 C 400 466, 510 440, 536 396" fill="none" stroke="${C.ochreSoft}" stroke-width="1.4" stroke-dasharray="5 6"/>`);
-  pts.forEach(([x, y], i) => {
-    s.shape(`M${x - 8} ${y} L${x} ${y - 22} L${x + 8} ${y} Z`, { fill: i === 4 ? C.sapWash : C.vermWash, op: .95, w: 1.3 });
-    s.shape(rect(x - 9, y, 18, 6), { fill: C.paper, w: 1.2 });
-    s.detail(`<circle cx="${x}" cy="${y - 26}" r="3" fill="${C.moon}"/><circle cx="${x}" cy="${y - 26}" r="9" fill="${C.moon}" opacity=".25"/>`);
-    s.label(halo(hand(x, y + 24, `${i + 1}. ${steps[i]}`, { size: 16, fill: C.paper, anchor: "middle", weight: 700, cls: `b${i}` })));
-  });
-  s.detail(`<g stroke="${C.moon}" stroke-width="1.4" opacity=".7">${[0, 1, 2, 3, 4].map(i => `<line x1="${452 + i * 4}" y1="${410 + i * 9}" x2="${490 - i * 3}" y2="${410 + i * 9}"/>`).join("")}</g>`);
-  waves(s, [404, 420], 0, 600, 2.2, C.ultraSoft);
-  s.label(halo(hand(36, 60, "03:00", { size: 26, fill: C.paper, weight: 700 })) + halo(hand(36, 84, "the crew sleeps", { size: 17, fill: C.paper })));
-  s.label(halo(hand(372, 196, "the agent proposes,", { size: 17, fill: C.paper })) + halo(hand(372, 216, "a human keeps the veto", { size: 17, fill: C.paper })));
-  s.act("watch", `<path class="course" d="M66 396 C 90 440, 200 466, 300 464 C 400 466, 510 440, 536 396" fill="none" stroke="none"/>` +
-    BUOYS.map(([x, y]) => `<circle class="bring" cx="${x}" cy="${y - 26}" r="10" fill="none" stroke="${C.moon}" stroke-width="1.4" opacity="0"/><circle class="bf" cx="${x}" cy="${y - 26}" r="10" fill="${C.moon}" opacity="0"/>`).join("") +
-    `<g transform="translate(300 352) scale(.6) translate(-400 -394)"><line class="cable" x1="482" y1="184" x2="482" y2="238" stroke="${C.ink}" stroke-width="1.8" opacity="0"/><g class="hp" transform="translate(414 238)"><g class="hpb">${podRaw(C.sapSoft)}</g></g></g>` +
-    sprayRaw("wspl", 404, 432, 12).replace(/wspl-drop/g, "wdrop") +
-    `<g transform="translate(234 386)"><g class="slack" opacity="0"><rect width="136" height="50" rx="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>${mono(8, 12, "#incidents · aegis", { anchor: "start", fill: C.graphite, size: 8.5 })}<g class="typing">${[0, 1, 2].map(i => `<circle cx="${112 + i * 7}" cy="9" r="2" fill="${C.faint}" opacity="0"/>`).join("")}</g>${mono(8, 24, "504s · 1 fix proposed · locked", { anchor: "start", fill: C.ink, size: 7.5, cls: "msg" })}<rect x="8" y="30" width="38" height="13" rx="2" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".7"/>${mono(27, 39.5, "Approve", { size: 7, fill: C.ink })}<circle class="rip" cx="64" cy="36.5" r="7" fill="none" stroke="${C.ultra}" stroke-width="1.4" opacity="0"/><rect class="pr" x="51" y="30" width="26" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(64, 39.5, "PR", { size: 7, fill: C.ink })}<rect x="82" y="30" width="44" height="13" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".7"/>${mono(104, 39.5, "Reject", { size: 7, fill: C.verm })}</g></g>` +
-    trailRaw(3, C.moon) + `<circle class="sig" r="5" fill="${C.moon}" stroke="${C.ochre}" opacity="0"/>` + halo(hand(36, 124, "", { size: 17, fill: C.moon, weight: 700, cls: "watch-cap" })));
-  return s.svg("0 0 600 480", "After: a calm night, the ship upright, its crane returning the container, while five buoys mark the agent's course: detect, decide, ask, fix, verify.");
 }
 
 /* ---------- studies, small sketches ---------- */
@@ -1125,68 +706,18 @@ function stamp(c, i) {
     <g filter="url(#wear)"><g fill="none" stroke="${ink}" stroke-width="3">${frame}</g>${texts}</g></svg>`;
 }
 
-/* ---------- the plates ---------- */
-const fl = id => S.flagships.find(f => f.id === id);
-const badge = (cls, rot) => `<span class="side ${cls}">${cls}<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="20" rx="48" ry="17" fill="none" stroke="${cls === "before" ? C.verm : C.sap}" stroke-width="1.4" filter="url(#pencilF)" transform="rotate(${rot} 50 20)"/></svg></span>`;
-const links = f => `<div class="links">${f.links.map(([t, h]) => `<a href="${S.url(h)}">${t} ↗</a>`).join("")}</div>`;
-
-
+/* ---------- the plates ----------
+   Plates I to IV are blank pages, waiting to be redrawn. */
 const mono = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-family="IBM Plex Mono" font-size="${o.size ?? 9}" fill="${o.fill ?? C.faint}" text-anchor="${o.anchor ?? "middle"}"${o.cls ? ` class="${o.cls}"` : ""}>${t}</text>`;
-
-// One spread per plate. The paintings carry the story; the page adds one
-// painted number and a few lines on each side.
-const row = (num, col, cap) => `<div class="paint-row">${paint(num, col, 72)}<span class="mono">${cap}</span></div>`;
-const PLATES = [
-  { id: "provision", n: "I", ill: [beforeProvision, afterProvision], afterHead: "One golden path",
-    before: () => `${row("45 min", C.vermWash, "for one S3 bucket")}
-      <p class="margin-note">A bucket used to take an afternoon, three people, and a ticket no one read. Every request folded into another paper boat, waiting in the queue.</p>`,
-    after: f => `${row("8 min", C.sapWash, "same bucket, one Backstage form · −82%")}
-      <p class="margin-note">${esc(f.body)}</p>` },
-  { id: "ship", n: "II", ill: [beforeShip, () => afterShip(fl("ship").stages)], afterHead: "One belt, five checks",
-    before: () => `${row("2 critical", C.vermWash, "CVEs in the image")}
-      <p class="margin-note">Images used to sail straight in. Nobody asked what was in the hold until something chewed through a line: h11 and httpx, both critical.</p>`,
-    after: f => `${row(f.total, C.sapWash, "commit to verified deploy")}
-      <p class="margin-note">${esc(f.body)}</p>` },
-  { id: "govern", n: "III", ill: [beforeGovern, afterGovern], afterHead: "Mark, then sweep",
-    before: () => `${row("4 to 24 h", C.vermWash, "per runaway-resource incident")}
-      <p class="margin-note">The glitch kept making buckets in the dark. Every one was found by a person, by hand: seven steps on the on-call path.</p>`,
-    after: f => `${row("< 2 min", C.sapWash, "0 manual steps, down from 7")}
-      <p class="margin-note">${esc(f.body)}</p>` },
-  { id: "heal", n: "IV", ill: [beforeHeal, () => afterHeal(fl("heal").steps.map(x => x[0]))], afterHead: "The agent keeps watch",
-    before: () => `${row("504", C.vermWash, "fraud-detection-api · p99 · SLO breach")}
-      <p class="margin-note">A pod goes overboard in the middle watch. Somewhere a phone rings, and a person gets up to read logs by lamplight.</p>`,
-    after: f => `${row("1st", C.ochreWash, "Agents of SigNoz hackathon")}
-      <p class="margin-note">${esc(f.body)}</p>` },
-];
-let folio = 3;
-$("#plates").innerHTML = PLATES.map(p => {
-  const f = fl(p.id), l = folio, r = folio + 1; folio += 2;
-  return `<p class="cap mono">Plate ${p.n} · ${f.verb}</p>
-  <section class="book" id="${p.id}" aria-label="Plate ${p.n}: ${f.verb}, ${esc(f.name)}">
-    <div class="page l">
-      <div class="plate-head mono"><span>Plate ${p.n} · ${f.verb}</span><span>${esc(f.name)}</span></div>
-      <h2 class="plate-title">${esc(f.line)}</h2>
-      ${badge("before", -3)}
-      <div class="draw" data-ill="${p.id}-b"></div>
-      ${p.before(f)}
-      <span class="folio">${l}</span>
-    </div>
-    <div class="page r">
-      <div class="plate-head mono"><span>${p.afterHead}</span><span>${f.stack.join(" · ")}</span></div>
-      ${badge("after", 2)}
-      <div class="draw" data-ill="${p.id}-a"></div>
-      ${p.after(f)}
-      ${links(f)}
-      <span class="folio">${r}</span>
-    </div>
-  </section>`;
-}).join("");
-const ILL = {};
-PLATES.forEach(p => { ILL[`${p.id}-b`] = p.ill[0]; ILL[`${p.id}-a`] = p.ill[1]; });
-document.querySelectorAll("[data-ill]").forEach(n => n.innerHTML = ILL[n.dataset.ill]());
+const PLATE_N = ["I", "II", "III", "IV"];
+$("#plates").innerHTML = PLATE_N.map((n, i) => `<p class="cap mono">Plate ${n}</p>
+  <section class="book" id="plate-${i + 1}" aria-label="Plate ${n}">
+    <div class="page l"><span class="folio">${3 + i * 2}</span></div>
+    <div class="page r"><span class="folio">${4 + i * 2}</span></div>
+  </section>`).join("");
 $("#ill-cover").innerHTML = coverShip();
 
-const TOC = [...PLATES.map((p, i) => [`#${p.id}`, `Plate ${p.n}, ${fl(p.id).verb.toLowerCase()}: ${{ provision: "a ticket becomes a form", ship: "five checks on one belt", govern: "mark, then sweep", heal: "the cluster opens its own PRs" }[p.id]}`, 3 + i * 2]),
+const TOC = [...PLATE_N.map((n, i) => [`#plate-${i + 1}`, `Plate ${n}`, 3 + i * 2]),
   ["#ports", "Ports of call, open source", 11], ["#studies", "Studies", 13], ["#log", "Log book and materials", 15], ["#letter", "A letter", 17]];
 $("#contents").innerHTML = TOC.map(([h, t, n]) => `<a href="${h}"><span>${t}</span><span class="dots"></span><span>p. ${n}</span></a>`).join("");
 const _sw = document.createElement("div"); _sw.innerHTML = [[C.sapWash, "Sap green", "healthy"], [C.ochreWash, "Yellow ochre", "pending"], [C.vermWash, "Vermilion", "paging"], [C.ultraWash, "Ultramarine", "desired state"]]
@@ -1255,14 +786,14 @@ if (!reduce && window.gsap) {
     const pp = pencils.flatMap(g => [...g.querySelectorAll("path")]), ip = inks.flatMap(g => [...g.querySelectorAll("path")]);
     filters.forEach(([g]) => g.removeAttribute("filter"));
     gsap.set([...pp, ...ip], { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set(svg.querySelectorAll(".L-paint, .L-detail, .L-label, .L-act"), { opacity: 0 });
+    gsap.set(svg.querySelectorAll(".L-paint, .L-detail, .L-label"), { opacity: 0 });
     gsap.set(pencils, { opacity: .6 });
     const tl = gsap.timeline({ onComplete: () => { filters.forEach(([g, f]) => f && g.setAttribute("filter", f)); gsap.set([...pp, ...ip], { clearProps: "strokeDasharray,strokeDashoffset" }); } });
     tl.to(pp, { strokeDashoffset: 0, duration: .7, stagger: { amount: .5 }, ease: "power1.inOut" })
       .to(ip, { strokeDashoffset: 0, duration: .9, stagger: { amount: 1 }, ease: "power2.inOut" }, "-=.5")
       .to(svg.querySelectorAll(".L-paint"), { opacity: 1, duration: 1.1, ease: "power2.out" }, "-=.7")
       .to(pencils, { opacity: .38, duration: .8 }, "<")
-      .to(svg.querySelectorAll(".L-detail, .L-label, .L-act"), { opacity: 1, duration: .6 }, "-=.6");
+      .to(svg.querySelectorAll(".L-detail, .L-label"), { opacity: 1, duration: .6 }, "-=.6");
     // callouts: each badge pops on, then its leader line draws to the part it names
     const cos = svg.querySelectorAll(".callout");
     if (cos.length) {
@@ -1331,37 +862,10 @@ if (!reduce && window.gsap) {
     return tl;
   };
 
-  // Everything else on a plate arrives as if drawn by the same hand: the
-  // before/after rings are pencilled round, big numbers are brushed on left to
-  // right, bars fill with wash, the slow checklist gets struck through, taped
-  // notes are dropped on, and the steps tick in one by one.
+  // Painted numbers are brushed on, left to right, as a spread arrives.
   const dress = book => {
-    const tl = gsap.timeline(), q = sel => [...book.querySelectorAll(sel)];
-    q(".side ellipse").forEach((e, i) => {
-      const len = e.getTotalLength();
-      tl.fromTo(e, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: .55, ease: "power1.inOut", clearProps: "strokeDasharray,strokeDashoffset" }, i * .25);
-    });
-    q("svg.paint").forEach((p, i) => tl.fromTo(p, { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)", duration: .75, ease: "power2.inOut", clearProps: "clipPath" }, .3 + i * .45));
-    const fills = q(".bars rect:last-child");
-    if (fills.length) tl.fromTo(fills, { scaleX: 0, transformOrigin: "0% 50%", transformBox: "fill-box" }, { scaleX: 1, duration: .6, ease: "power2.out", stagger: .15 }, .8);
-    q(".checklist").forEach(list => {
-      const items = list.querySelectorAll("li");
-      tl.fromTo(items, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .25, stagger: .08, ease: "power1.out" }, .4);
-      if (list.classList.contains("slow")) {
-        list.classList.add("pre");
-        items.forEach((li, i) => tl.call(() => li.classList.add("go"), null, 1.1 + i * .14));
-        tl.call(() => { list.classList.remove("pre"); items.forEach(li => li.classList.remove("go")); }, null, 1.1 + items.length * .14 + .35);
-      }
-    });
-    q(".note").forEach((n, i) => {
-      tl.fromTo(n, { opacity: 0, y: -26, rotate: -9 }, { opacity: 1, y: 0, rotate: 0, duration: .45, ease: "back.out(1.6)", clearProps: "transform,opacity" }, .9 + i * .3);
-      const tape = n.querySelector(".tape");
-      if (tape) tl.fromTo(tape, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: .2, clearProps: "transform,opacity" }, 1.25 + i * .3);
-    });
-    const ticks = q(".gates li, .steps li, .cve li");
-    if (ticks.length) tl.fromTo(ticks, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .28, stagger: .1, ease: "power1.out" }, 1);
-    const marks = q(".gates li i");
-    if (marks.length) tl.fromTo(marks, { scale: 0 }, { scale: 1, duration: .3, stagger: .1, ease: "back.out(2.5)" }, 1.05);
+    const tl = gsap.timeline();
+    book.querySelectorAll("svg.paint").forEach((p, i) => tl.fromTo(p, { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)", duration: .75, ease: "power2.inOut", clearProps: "clipPath" }, .3 + i * .45));
     return tl;
   };
 
@@ -1426,331 +930,6 @@ if (!reduce && window.gsap) {
   const lio = new IntersectionObserver(es => es.forEach(e => lives.get(e.target).forEach(t => e.isIntersecting ? t.play() : t.pause())));
   lives.forEach((tls, svg) => { tls.forEach(t => t.pause()); lio.observe(svg); });
 
-
-  /* ---------- the plates act out their own story ----------
-     Each "after" painting runs its process in a loop, in the painting
-     itself: containers ride through the gatehouses, the ship launches down
-     the golden path, the lighthouse marks and the sweeper nets, the buoys
-     light the agent's course. Each loop only runs while it is on screen. */
-  // a caption that crossfades instead of snapping
-  const captioner = el => { let cur = el.textContent; return (t, col) => () => {
-    if (t === cur) { if (col) el.setAttribute("fill", col); return; }
-    cur = t;
-    gsap.timeline().to(el, { opacity: 0, x: -6, duration: .16, ease: "power1.in", onComplete: () => { el.textContent = t; if (col) el.setAttribute("fill", col); } })
-      .fromTo(el, { x: 8 }, { opacity: 1, x: 0, duration: .34, ease: "power2.out" });
-  }; };
-  // where a point of an element sits in its drawing's own coordinates
-  const inSvg = (svg, el, x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse().multiply(el.getScreenCTM()));
-  // rings spread on the water and drops fly up and fall back
-  const splash = (tl, rings, drops, x, y, at) => {
-    tl.fromTo(rings, { opacity: .9, scale: .3, svgOrigin: `${x} ${y}` }, { opacity: 0, scale: 1.9, svgOrigin: `${x} ${y}`, duration: 1, stagger: .14, ease: "power2.out" }, at);
-    drops.forEach((d, k) => { const a = -Math.PI * (.15 + .7 * hash(k * 3.3)), v = 18 + hash(k * 7.1) * 22;
-      tl.fromTo(d, { x: 0, y: 0, opacity: 1 }, { keyframes: [{ x: Math.cos(a) * v * .6, y: Math.sin(a) * v, duration: .32, ease: "power2.out" }, { x: Math.cos(a) * v, y: 6, opacity: 0, duration: .4, ease: "power2.in" }] }, at); });
-  };
-  const ACTS = {
-    golden: (svg, g) => {
-      const q = s => [...g.querySelectorAll(s)];
-      const ship = svg.querySelector('.G[data-life="launch"]'), pod = svg.querySelector(".drop-pod");
-      const pens = q(".pen"), labels = [...svg.querySelectorAll(".penl")], tok = g.querySelector(".tok"), tail = q(".trail");
-      const cab = g.querySelector(".cab"), trolley = g.querySelector(".trolley"), wake = g.querySelector(".wake");
-      const say = captioner(g.querySelector(".pcap"));
-      // where the container sits once it is aboard: the trolley parks above it
-      gsap.set(pod, { y: 0 });
-      const P = inSvg(svg, pod, 20, 0);
-      const drop = () => { const p = inSvg(svg, pod, 20, 0); cab.setAttribute("x2", p.x); cab.setAttribute("y2", p.y); };
-      // the light runs along the bunting, its tail a little behind
-      const o = { t: 0 }, ride = () => [tok, ...tail].forEach((el, k) => { const [x, y] = bunt(Math.max(0, o.t - k * .025)); gsap.set(el, { x, y }); });
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(ship, { x: -114, y: -32, rotation: 0, opacity: 0 }).set(pod, { y: -300, opacity: 0 }).set(o, { t: 0 }).call(ride)
-        .set([tok, ...tail, cab, wake, ...pens, ...q(".splash, .drop")], { opacity: 0 }).set(labels, { opacity: .45 })
-        .to(trolley, { x: 164, duration: .7, ease: "power1.inOut" })
-        // a new ship rolls down onto the slip
-        .to(ship, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power2.out" }, "<")
-        .call(say("a new request: one form, three fields"), null, "<")
-        // the trolley runs out over her free slot and lowers the container
-        .to(trolley, { x: P.x, duration: .9, ease: "power1.inOut" })
-        .set(cab, { attr: { x1: P.x, x2: P.x, y2: 138 }, opacity: 1 })
-        .call(drop).to(pod, { opacity: 1, duration: .25 })
-        .to(pod, { y: -22, duration: 1.3, ease: "power1.inOut", onUpdate: drop })
-        .to(pod, { y: 0, duration: .55, ease: "bounce.out", onUpdate: drop })
-        .call(say("Create: orders-archive goes aboard"), null, "<")
-        .to(cab, { attr: { y2: 138 }, duration: .45, ease: "power2.in" }).set(cab, { opacity: 0 })
-        .to([tok, ...tail], { opacity: i => [1, .55, .35, .2][i], duration: .25 });
-      PENNANT_T.forEach((t, i) => {
-        tl.to(o, { t, duration: i ? .85 : .5, ease: "power1.inOut", onUpdate: ride }, i === 4 ? "splash+=.9" : ">")
-          .to(pens[i], { opacity: 1, duration: .25 })
-          .fromTo(pens[i], { scale: 1.5, transformOrigin: "50% 0%" }, { scale: 1, duration: .6, ease: "elastic.out(1,.4)" }, "<")
-          .to(labels[i], { opacity: 1, duration: .25 }, "<")
-          .call(say(STATION_SAY[i]), null, "<");
-        if (i === 3) {
-          // knocked off the chocks, she rocks back, then runs down the slip
-          tl.to(ship, { x: -3, y: -1, duration: .3, ease: "power1.out" }, "+=.5")
-            .to(ship, { x: 123, y: 34, duration: 1.7, ease: "power3.in" })
-            .addLabel("splash");
-          splash(tl, q(".splash"), q(".drop"), 452, 404, "splash");
-          tl.to(ship, { rotation: -9, svgOrigin: "365 366", duration: 1.6, ease: "elastic.out(1,.4)" }, "splash")
-            .to(wake, { opacity: .9, duration: .5 }, "splash+=.2")
-            .to(ship, { y: "+=3", duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut" }, "splash+=.6");
-        }
-      });
-      tl.to([tok, ...tail], { opacity: 0, duration: .4 }, "+=.6").to({}, { duration: .8 })
-        .call(say("catalogued, she sails; the slip is free"))
-        .to(ship, { x: 200, y: 40, duration: 3.4, ease: "power1.in" })
-        .to(wake, { x: 90, opacity: 0, duration: 1.8 }, "<")
-        .to(ship, { opacity: 0, duration: 1.8 }, "-=2").set(wake, { x: 0 })
-        .to(pens, { opacity: 0, duration: .6 }, "<").to(labels, { opacity: .45, duration: .6 }, "<");
-      return tl;
-    },
-    gates: (svg, g) => {
-      const q = s => [...g.querySelectorAll(s)];
-      const [A, B, D] = q(".bx"), lamps = q(".lamp"), marks = q(".mk"), scan = g.querySelector(".scan"), wins = q(".win");
-      const cab = g.querySelector(".cab"), rat = g.querySelector(".rat"), belt = g.querySelector(".belt");
-      const say = captioner(g.querySelector(".pcap"));
-      // the belt keeps running under everything
-      const liner = svg.querySelector('.G[data-life="liner"]'), aboard = new Map();
-      // the belt keeps running; cargo already aboard moves with the ship
-      const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() {
-        belt.style.strokeDashoffset = -this.totalTime() * 34;
-        const lx = gsap.getProperty(liner, "x");
-        aboard.forEach((bx, box) => gsap.set(box, { x: bx + lx }));
-      } });
-      const hang = box => { cab.setAttribute("x2", gsap.getProperty(box, "x") + 20 * gsap.getProperty(box, "scaleX")); cab.setAttribute("y2", gsap.getProperty(box, "y")); };
-      tl.call(() => aboard.clear()).set([A, B, D], { x: -60, y: 305, scale: 1, rotation: 0, opacity: 0 })
-        .fromTo(liner, { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 1.6, ease: "power2.out" }).set(q(".sw"), { rotation: 0 }).set([...lamps, ...marks, scan, cab, rat], { opacity: 0 })
-        .call(() => wins.forEach(w => w.setAttribute("fill", C.moon)))
-        .call(() => B.querySelector("rect").setAttribute("fill", C.ochreSoft)).call(say("an empty ship comes alongside"), null, 0).to({}, { duration: .3 });
-      const ride = (box, upto, fail) => {
-        tl.to(marks, { opacity: 0, duration: .2 });
-        for (let i = 0; i <= upto; i++) {
-          const bad = fail && i === upto, gx = 35 + i * 94;
-          // inside the gatehouse the window lights while the image is checked
-          tl.to(box, { x: gx, opacity: 1, duration: i ? .7 : .9, ease: "power2.inOut" })
-            .call(() => wins[i].setAttribute("fill", bad ? C.vermWash : C.ochreWash))
-            .to(wins[i], { opacity: .4, duration: .1, yoyo: true, repeat: 3 })
-            .call(() => { lamps[i].setAttribute("fill", bad ? C.verm : C.sapWash); marks[i].textContent = bad ? "✗" : "✓"; marks[i].setAttribute("fill", bad ? C.verm : C.sap); })
-            .to(lamps[i], { opacity: .95, duration: .15 })
-            .fromTo(marks[i], { opacity: 0, scale: 2, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, "<")
-            .call(say(bad ? FAIL_SAY : GATE_SAY[i], bad ? C.verm : C.graphite), null, "<");
-          if (i === 2) tl.to(scan, { opacity: bad ? .85 : .5, duration: .12, yoyo: true, repeat: 3 }, "<");
-          tl.call(() => wins[i].setAttribute("fill", bad ? C.vermWash : C.moon), null, "+=.2").to(lamps[i], { opacity: bad ? .9 : .35, duration: .3 }, "<");
-        }
-      };
-      // a free slot on the liner's top row, at the ship's scale
-      const load = (box, slot) => {
-        const sw = box.querySelector(".sw");
-        tl.to(box, { x: 468, duration: .55, ease: "power1.inOut" })
-          .call(() => hang(box)).to(cab, { opacity: 1, duration: .2 })
-          .to(box, { y: 262, duration: .5, ease: "power2.out", onUpdate: () => hang(box) })
-          .to(box, { x: 542, duration: .9, ease: "power2.inOut", onUpdate: () => hang(box) })
-          .fromTo(sw, { rotation: 8, transformOrigin: "50% 0%" }, { rotation: 0, duration: 1.6, ease: "elastic.out(1,.3)" }, "<.5")
-          .call(say("verified: the crane takes it aboard", C.sap), null, "<")
-          .to(box, { y: 350, duration: .6, ease: "power1.inOut", onUpdate: () => hang(box) })
-          .to(box, { x: slot, y: 415.2, scale: .3, duration: .8, ease: "power2.inOut", onUpdate: () => hang(box) })
-          .call(() => aboard.set(box, slot)).to(cab, { opacity: 0, duration: .3 }).to({}, { duration: .4 });
-      };
-      ride(A, 4); load(A, 565.7);
-      ride(B, 2, true);
-      // the CVE was a rat in the hold: it bolts, and the container is tipped off the belt
-      // the CVE bolts out of the gatehouse door
-      tl.set(rat, { x: 256, y: 326, opacity: 1 })
-        .to(rat, { keyframes: [{ x: 270, y: 318, duration: .2, ease: "power2.out" }, { x: 290, y: 326, duration: .2, ease: "power2.in" }, { x: 330, y: 352, duration: .35 }, { x: 372, y: 372, opacity: 0, duration: .4 }] })
-        .call(say("a rat in the hold: h11 0.9.0 and httpx 0.13.3", C.verm), null, "<")
-        .call(() => B.querySelector("rect").setAttribute("fill", C.vermWash))
-        .to(B, { x: 272, duration: .5, ease: "power2.inOut" })
-        .to(B, { y: 290, rotation: -8, duration: .2, ease: "power2.out" })
-        .to(B, { x: 286, y: 410, rotation: 28, opacity: 0, duration: .6, ease: "power2.in" })
-        .call(say("off the belt, back to the developer", C.verm)).to({}, { duration: 1 })
-        .to(lamps, { opacity: 0, duration: .3 }).call(say("rebuilt with patched dependencies, it rides again"));
-      ride(D, 4); load(D, 498.2);
-      tl.call(say("only verified cargo aboard: she sails", C.sap))
-        .to(liner, { x: 120, duration: 3.4, ease: "power1.in" })
-        .to([liner, A, D], { opacity: 0, duration: 1.8 }, "-=2");
-      return tl;
-    },
-    sweep: (svg, g) => {
-      const q = s => [...g.querySelectorAll(s)];
-      const bks = q(".bk"), bins = q(".bi"), bobs = q(".bob"), tags = q(".tg"), rings = q(".ring"), spl = q(".spl");
-      const flare = g.querySelector(".flare"), beam = g.querySelector(".beam"), wake = g.querySelector(".wk"), netf = g.querySelector(".netf");
-      const sig = g.querySelector(".sig"), tail = q(".trail"), sweeper = svg.querySelector('.G[data-life="sweeper"]'), steps = [1, 2, 3].map(n => svg.querySelector(`.step${n}`));
-      const say = captioner(g.querySelector(".pcap"));
-      // The beam scans in a slow sweep. When a bucket lands it swings round
-      // onto it and brightens, then eases back to scanning.
-      const aim = (x, y) => (Math.atan2(y - 176, x - 508) - Math.atan2(360 - 176, 40 - 508)) * 180 / Math.PI;
-      const bm = { a: 0, sway: 1, glow: .5 };
-      const afloat = new Set(), caught = [];
-      let sweeping = false;
-      const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() {
-        const t = this.totalTime(), sx = gsap.getProperty(sweeper, "x");
-        gsap.set(beam, { rotation: bm.a + Math.sin(t * .8) * 7 * bm.sway, svgOrigin: "508 176", opacity: bm.glow });
-        gsap.set(flare, { opacity: bm.glow * .7 + Math.sin(t * 3) * .05 });
-        gsap.set([wake, netf], { x: sx });
-        afloat.forEach(i => gsap.set(bobs[i], { y: Math.sin(t * 2.3 + i * 1.7) * 1.8, rotation: Math.sin(t * 1.6 + i) * 4 }));
-        // the net scoops each bucket as it reaches it; caught buckets ride along inside
-        SWEEP_AT.forEach(([x, y], i) => {
-          if (sweeping && !caught[i] && sx <= x - 177 + 24) {
-            caught[i] = { p: 0 }; afloat.delete(i);
-            gsap.to(caught[i], { p: 1, duration: .7, ease: "power2.inOut" });
-            gsap.to(bobs[i], { y: 0, rotation: 0, duration: .3 });
-          }
-          const c = caught[i];
-          if (!c) return;
-          const [nx, ny, nr] = NET_SLOT[i], p = c.p;
-          gsap.set(bks[i], { x: x + (nx + sx - x) * p, y: y + (ny - y) * p - Math.sin(p * Math.PI) * 18, scale: 1 - .28 * p, rotation: nr * p });
-        });
-      } });
-      const fly = (x, y, d) => { tl.to(sig, { x, y, duration: d, ease: "power1.inOut" }); tail.forEach(t => tl.to(t, { x, y, duration: d, ease: "power1.inOut" }, "<.06")); };
-      gsap.set(bobs, { transformOrigin: "50% 60%" });
-      tl.call(() => { afloat.clear(); caught.length = 0; sweeping = false; })
-        .set(bks, { x: i => SWEEP_AT[i][0], y: i => SWEEP_AT[i][1], scale: 1, rotation: 0, opacity: 1 }).set(bobs, { y: 0, rotation: 0 })
-        .set(bins, { y: -60, opacity: 0 }).set(tags, { opacity: 0 }).set(rings, { opacity: 0, strokeDashoffset: 1 })
-        .set([sig, ...tail, wake, ...spl], { opacity: 0 }).set(bm, { a: 0, sway: 1, glow: .5 }).set(steps, { opacity: .42 })
-        .set(sweeper, { x: 110, opacity: 0 }).set(netf, { opacity: 0 }).to([sweeper, netf], { opacity: 1, duration: .6 })
-        .call(say("the lighthouse keeps watch"), null, "<");
-      SWEEP_AT.forEach(([x, y], i) => {
-        tl.to(bins[i], { y: 0, opacity: 1, duration: .55, ease: "power2.in" }, "+=.3")
-          .call(() => afloat.add(i))
-          .fromTo(spl[i], { opacity: .9, scale: .4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.8, duration: .8, ease: "power2.out" })
-          .call(say("a bucket with no owner appears"), null, "<")
-          .to(bm, { a: aim(x, y), sway: 0, duration: .9, ease: "power2.inOut" }, "<.1")
-          .to(bm, { glow: .95, duration: .3 })
-          .to(steps[0], { opacity: 1, duration: .2 }, "<").call(say("the lighthouse finds it"), null, "<")
-          .set([sig, ...tail], { x, y: y - 12, opacity: k => [1, .5, .28][k] });
-        fly(520, 196, .5); fly(x + 22, y - 6, .45);
-        tl.to([sig, ...tail], { opacity: 0, duration: .15 })
-          .fromTo(tags[i], { opacity: 0, rotation: -40, transformOrigin: "0% 50%" }, { opacity: 1, rotation: 0, duration: .9, ease: "elastic.out(1,.35)" }, "<")
-          .to(steps[1], { opacity: 1, duration: .2 }, "<").call(say("tagged; its grace period starts"), null, "<")
-          .to(bm, { a: 0, sway: 1, glow: .5, duration: 1.2, ease: "power2.inOut" }, "<.4");
-      });
-      tl.to(rings, { opacity: .9, duration: .2 }).to(rings, { strokeDashoffset: 0, duration: 1.4, ease: "none" }, "<").call(say("time's up, and still nobody's"), null, "<")
-        .to(steps[2], { opacity: 1, duration: .2 }).call(say("into the net"), null, "<")
-        .addLabel("sweep").call(() => { sweeping = true; }, null, "sweep")
-        .to(wake, { opacity: .8, duration: .3 }, "sweep").to(rings, { opacity: 0, duration: .3 }, "sweep")
-        .to(sweeper, { x: -40, duration: 3.4, ease: "sine.inOut" }, "sweep")
-        .to(wake, { opacity: 0, duration: .5 }, ">-.5")
-        .call(say("gone, with an audit trail in Powerpipe")).to({}, { duration: 2 })
-        .to([...bks, sweeper, netf], { opacity: 0, duration: .6 });
-      return tl;
-    },
-    watch: (svg, g) => {
-      const q = s => [...g.querySelectorAll(s)];
-      const hp = g.querySelector(".hp"), hpb = g.querySelector(".hpb"), cable = g.querySelector(".cable"), flares = q(".bf"), brings = q(".bring"), sig = g.querySelector(".sig"), tail = q(".trail");
-      const slack = g.querySelector(".slack"), pr = g.querySelector(".pr"), rip = g.querySelector(".rip"), dots = q(".typing circle"), msg = g.querySelector(".msg"), course = g.querySelector(".course");
-      const labels = [0, 1, 2, 3, 4].map(i => svg.querySelector(`.b${i}`)), say = captioner(svg.querySelector(".watch-cap"));
-      const L = course.getTotalLength(), at = BUOYS.map(([bx, by]) => { let best = 0, d = 1e9; for (let l = 0; l <= L; l += 4) { const p = course.getPointAtLength(l), dd = Math.hypot(p.x - bx, p.y - by); if (dd < d) { d = dd; best = l; } } return best; });
-      const o = { l: 0 };
-      // the signal is a comet running the course, its tail a few steps behind
-      const move = () => [sig, ...tail].forEach((el, k) => { const p = course.getPointAtLength(Math.max(0, o.l - k * 9)); gsap.set(el, { x: p.x, y: p.y - 26 }); });
-      const hook = () => { cable.setAttribute("x2", gsap.getProperty(hp, "x") + 20); cable.setAttribute("y2", gsap.getProperty(hp, "y")); };
-      let adrift = false, swing = false;
-      const tl = gsap.timeline({ repeat: -1, paused: true, onUpdate() {
-        const t = this.totalTime();
-        if (adrift) gsap.set(hpb, { y: Math.sin(t * 2.1) * 3, rotation: Math.sin(t * 1.5) * 6 });
-        else if (swing) gsap.set(hpb, { y: 0, rotation: Math.sin(t * 4.2) * 9 });
-      } });
-      gsap.set(hpb, { transformOrigin: "50% 0%" });
-      const flare = (i, col = C.moon) => tl.call(() => flares[i].setAttribute("fill", col))
-        .fromTo(flares[i], { opacity: 1, scale: .4, transformOrigin: "50% 50%" }, { opacity: .8, scale: 1.6, duration: .5 })
-        .fromTo(brings[i], { opacity: .9, scale: 1, transformOrigin: "50% 50%" }, { opacity: 0, scale: 3.2, duration: 1, ease: "power2.out" }, "<")
-        .to(labels[i], { opacity: 1, duration: .2 }, "<");
-      const travel = i => tl.set([sig, ...tail], { opacity: k => [1, .5, .3, .18][k] }).to(o, { l: at[i], duration: 1, ease: "power1.inOut", onUpdate: move });
-      tl.call(() => { adrift = swing = false; }).set(hp, { x: 414, y: 238, rotation: 0 }).set(hpb, { y: 0, rotation: 0 }).set([cable, ...flares, ...brings, sig, ...tail, rip, msg, ...dots, ...q(".wspl, .wdrop")], { opacity: 0 })
-        .set(slack, { opacity: 0, y: 10, rotation: -4 }).set(labels, { opacity: .45 }).call(() => pr.setAttribute("fill", C.paper))
-        .call(say("all quiet")).to({}, { duration: 1.2 })
-        // a sea lifts the pod off the deck and over the side
-        .to(hp, { x: 452, y: 206, rotation: 14, duration: .45, ease: "power2.out" })
-        .to(hp, { x: 558, y: 499, rotation: 392, duration: 1, ease: "power2.in" })
-        .addLabel("plunge");
-      splash(tl, q(".wspl"), q(".wdrop"), 404, 432, "plunge");
-      tl.call(() => { adrift = true; }, null, "plunge").call(say("a pod goes overboard: 504s on fraud-detection-api"), null, "plunge").to({}, { duration: 1.2 });
-      tl.set(o, { l: 0 }).call(move); flare(0); tl.call(say("detect: SigNoz signals and a known log signature"), null, "<");
-      travel(1); flare(1); tl.call(say("decide: an LLM picks exactly one tool"), null, "<");
-      travel(2); flare(2);
-      tl.to(slack, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: "back.out(1.8)" }).call(say("ask: a Slack card; a human keeps the veto"), null, "<")
-        .to(dots, { opacity: 1, duration: .18, stagger: { each: .12, repeat: 3, yoyo: true } })
-        .to(msg, { opacity: 1, duration: .3 }).to({}, { duration: .5 })
-        .call(() => pr.setAttribute("fill", C.ultraSoft))
-        .fromTo(rip, { opacity: .9, scale: .5, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.6, duration: .6 })
-        .to(pr, { scale: .9, transformOrigin: "50% 50%", duration: .1, yoyo: true, repeat: 1 }, "<");
-      travel(3); flare(3);
-      tl.call(say("fix: a pull request, synced by ArgoCD"), null, "<").to(slack, { opacity: 0, y: -6, duration: .35 }, "<")
-        // the crane lowers its hook to the pod and fishes it out, swinging
-        .set(cable, { opacity: 1, attr: { x2: 482, y2: 184 } })
-        .to(cable, { attr: { x2: 578, y2: 499 }, duration: .8, ease: "power1.in" })
-        .call(() => { adrift = false; swing = true; })
-        .to(hp, { x: 462, y: 196, rotation: 0, duration: 1.6, ease: "power2.inOut", onUpdate: hook })
-        .call(() => { swing = false; gsap.to(hpb, { rotation: 0, y: 0, duration: .4 }); })
-        .to(hp, { x: 414, y: 238, duration: .8, ease: "power2.inOut", onUpdate: hook }).to(cable, { opacity: 0, duration: .2 });
-      travel(4); flare(4, C.sapWash);
-      tl.call(say("verify: back under the SLO, and the crew slept"), null, "<").to([sig, ...tail], { opacity: 0, duration: .3 }).to({}, { duration: 2.6 });
-      return tl;
-    },
-    pour: (svg, g) => {
-      const bs = [...g.querySelectorAll(".pb")];
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      bs.forEach((b, i) => tl.fromTo(b, { x: 85, y: 236, rotation: 0, opacity: 0, scale: .5 }, { keyframes: [{ opacity: 1, scale: .8, duration: .2 }, { x: 110 + i * 22, y: 330 + (i % 2) * 18, rotation: 40 - i * 25, duration: 1.1, ease: "power2.in" }, { opacity: 0, duration: .5, delay: .4 }] }, i * .7));
-      return tl;
-    },
-    storm: (svg, g) => {
-      const f = g.querySelector(".flash"), rain = g.querySelector(".rain");
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.fromTo(rain, { y: 0 }, { y: 36, duration: .45, ease: "none", repeat: 11 }, 0)
-        .to(f, { opacity: .22, duration: .06 }, 1.2).to(f, { opacity: 0, duration: .1 }).to(f, { opacity: .32, duration: .05 }, "+=.08").to(f, { opacity: 0, duration: .5 })
-        .to(f, { opacity: .18, duration: .05 }, 4.1).to(f, { opacity: 0, duration: .4 });
-      return tl;
-    },
-    queue: (svg, g) => {
-      // tickets keep arriving at the back and none leave: the count only grows
-      const boats = [...g.querySelectorAll(".nb")], qn = g.querySelector(".qn"), say = captioner(qn);
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      tl.set(boats, { opacity: 0, x: -40, y: 313, rotation: 0 }).call(() => { qn.textContent = "6 waiting"; }).to({}, { duration: .6 });
-      boats.forEach((b, i) => {
-        tl.to(b, { x: 22, opacity: 1, duration: 1.8, ease: "power2.out" })
-          .call(say(`${7 + i} waiting`), null, "-=.4")
-          .to(b, { y: 310, rotation: -4, duration: .55, yoyo: true, repeat: 3, ease: "sine.inOut" })
-          .to(b, { opacity: 0, duration: .5 });
-      });
-      return tl.to({}, { duration: .6 });
-    },
-    clock: (svg, g) => {
-      // the minute hand runs from twelve to forty-five, shading the time spent behind it
-      const sweep = g.querySelector(".sweep"), mh = g.querySelector(".mh"), o = { m: 0 };
-      const set = () => { const a = o.m / 60 * 2 * Math.PI; sweep.setAttribute("d", clockSector(o.m)); mh.setAttribute("x2", r1(108 + Math.sin(a) * 26)); mh.setAttribute("y2", r1(96 - Math.cos(a) * 26)); };
-      return gsap.timeline({ repeat: -1, paused: true })
-        .set(o, { m: 0 }).call(set).set(sweep, { opacity: .38 })
-        .to(o, { m: 45, duration: 6, ease: "none", onUpdate: set })
-        .to(sweep, { opacity: .7, duration: .25, yoyo: true, repeat: 3 })
-        .to({}, { duration: 1 }).to(sweep, { opacity: 0, duration: .5 });
-    },
-    drizzle: (svg, g) => {
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      g.querySelectorAll(".dz").forEach((l, i) => tl.fromTo(l, { y: -6, opacity: 0 }, { keyframes: [{ y: 0, opacity: .8, duration: .15 }, { y: 16, opacity: 0, duration: .55, ease: "none" }] }, (i * .41) % 1.2));
-      return tl.to({}, { duration: .3 });
-    },
-    board: (svg, g) => {
-      // the rats run up the mooring line and slip aboard, one after another
-      const line = g.querySelector(".line"), rats = [...g.querySelectorAll(".rr")], L = line.getTotalLength();
-      const tl = gsap.timeline({ repeat: -1, paused: true });
-      rats.forEach((r, i) => {
-        const o = { l: 0 };
-        tl.set(r, { opacity: 0 }, i * 1.6).to(r, { opacity: 1, duration: .2 }, i * 1.6)
-          .fromTo(o, { l: 0 }, { l: L, duration: 1.8, ease: "power1.inOut", onUpdate: () => {
-            const p = line.getPointAtLength(o.l), q = line.getPointAtLength(Math.min(L, o.l + 2));
-            gsap.set(r, { x: p.x, y: p.y - 3, rotation: Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI });
-          } }, i * 1.6)
-          .to(r, { y: "-=8", opacity: 0, duration: .3 }, i * 1.6 + 1.8);
-      });
-      return tl.to({}, { duration: 1.2 });
-    },
-  };
-  document.querySelectorAll(".L-act > .act").forEach(g => {
-    const svg = g.closest("svg"), make = ACTS[g.dataset.act];
-    if (!make) return;
-    const tl = make(svg, g);
-    let ready = false, seen = false;
-    // wait for the drawing to finish developing before the story starts
-    setTimeout(() => { ready = true; if (seen) tl.play(); }, 4200);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (ready) seen ? tl.play() : tl.pause(); }, { threshold: .3 }).observe(svg);
-  });
 
   /* ---------- studies, each sketch keeps doing its one thing ---------- */
   const along = (a, b, p) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p];
