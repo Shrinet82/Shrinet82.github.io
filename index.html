@@ -904,11 +904,11 @@ function plateShip() {
    opens SSH to the world; the searchlight finds and tags each bucket, the
    custodian's tug nets them all, and the gate is shut and logged. */
 const BUCKETS = [[230, 450], [320, 470], [400, 445], [480, 462]];
-const NET_SLOT = [[-96, 455], [-66, 440], [-62, 478], [-30, 458]];
+const NET_SLOT = [[-112, 462], [-78, 442], [-70, 486], [-36, 464]];
 const LAMP = [690, 188];
 const CONE = [[690, 184], [100, 470], [420, 620], [690, 192]];
 function bucketAt(s, x, y) {
-  s.at(`translate(${x} ${y})`, () => {
+  s.at(`translate(${x} ${y}) scale(1.5)`, () => {
     s.shape("M-11 -18 H11 L8 0 H-8 Z", { fill: C.ultraWash, op: .95, w: 1.3 });
     s.shape("M-11 -18 Q0 -14 11 -18 Q0 -22 -11 -18 Z", { fill: C.ultra, op: .8, w: 1 });
     s.line("M-10 -18 Q0 -33 10 -18", 1.1);
@@ -954,10 +954,10 @@ function plateGovern() {
   // the buckets the glitch will spill, each with the tag the light gives it
   BUCKETS.forEach(([x, y], i) => {
     s.part("b" + i, () => bucketAt(s, x, y), ' opacity="0"');
-    s.part("t" + i, () => s.at(`translate(${x} ${y})`, () => {
+    s.part("t" + i, () => s.at(`translate(${x} ${y}) scale(1.5)`, () => {
       s.line("M0 -26 L6 -20", .8);
       s.shape("M4 -21 H14 V-7 H4 Z", { fill: C.verm, op: .95, w: 1 });
-      s.detail(`<circle cx="${x + 9}" cy="${y - 18}" r="1.3" fill="${C.paper}"/>`);
+      s.detail(`<circle cx="9" cy="-17" r="1.3" fill="${C.paper}"/>`);
     }), ' opacity="0"');
   });
   // the custodian's tug and its trawl, drawn round the net's mouth
@@ -1553,12 +1553,13 @@ if (!reduce && window.gsap) {
       // The beam turns steadily. Seen side-on it is the cone squeezed toward the
       // lamp by s = sin(turn); a bucket is lit once s is wide enough to reach it.
       const inCone = (x, y) => { let c = false; for (let i = 0, j = CONE.length - 1; i < CONE.length; j = i++) { const [xi, yi] = CONE[i], [xj, yj] = CONE[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-      const reach = BUCKETS.map(([x, y]) => { for (let s = .02; s <= 1; s += .01) if (inCone(LAMP[0] - (LAMP[0] - x) / s, y - 10)) return s; return 1; });
+      const reach = BUCKETS.map(([x, y]) => { for (let s = .02; s <= 1; s += .01) if (inCone(LAMP[0] - (LAMP[0] - x) / s, y - 15)) return s; return 1; });
       const PERIOD = 4, litAt = reach.map(k => 4 + Math.asin(k) / (2 * Math.PI) * PERIOD);
       const turn = { a: 0 };
       const aim = () => {
         const s = Math.sin(turn.a), k = Math.abs(s) < .03 ? .03 * (s < 0 ? -1 : 1) : s;
-        gsap.set(beam, { scaleX: k, opacity: .3 + .7 * Math.abs(s), svgOrigin: `${LAMP[0]} ${LAMP[1]}` });
+        // edge-on, the beam thins to nothing and the lamp itself flares instead
+        gsap.set(beam, { scaleX: k, opacity: Math.min(1, Math.abs(s) * 4) * (.35 + .65 * Math.abs(s)), svgOrigin: `${LAMP[0]} ${LAMP[1]}` });
         flare.setAttribute("opacity", r1(Math.max(0, 1 - Math.abs(s) * 2.5) * .9));
       };
       // the net's mouth runs at a steady 203 px a second, from off-stage left to off-stage right
