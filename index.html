@@ -467,6 +467,7 @@ const circ = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} 
    take their wobble filter after they finish drawing. */
 const WASH_DEFS =
   "<linearGradient id='gSea' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7b95cf'/><stop offset='1' stop-color='#26448f'/></linearGradient>" +
+  "<linearGradient id='gNight' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1d2c58'/><stop offset='1' stop-color='#3a4f86'/></linearGradient>" +
   "<linearGradient id='gDay' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c9d3ec'/><stop offset='1' stop-color='#eed3a0'/></linearGradient>" +
   "<filter id='wc' x='-8%' y='-8%' width='116%' height='116%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='4' result='n1'/><feDisplacementMap in='SourceGraphic' in2='n1' scale='7' xChannelSelector='R' yChannelSelector='G' result='d'/><feMorphology in='d' operator='erode' radius='1.6' result='er'/><feComposite in='d' in2='er' operator='out' result='edge'/><feGaussianBlur in='edge' stdDeviation='.7' result='edgeB'/><feTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='2' seed='9' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .38' result='ga'/><feComposite in='d' in2='ga' operator='in' result='gran'/><feMerge><feMergeNode in='gran'/><feMergeNode in='edgeB'/><feMergeNode in='edgeB'/></feMerge></filter>" +
   "<filter id='bw' x='-30%' y='-30%' width='160%' height='160%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='2' seed='7' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='42' result='d'/><feGaussianBlur in='d' stdDeviation='6' result='b'/><feTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' seed='3' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .45 0 0 0 .74' result='ga'/><feComposite in='b' in2='ga' operator='in' result='soft'/><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' seed='5' result='f'/><feColorMatrix in='f' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .3 0 0 0 .84' result='fa'/><feComposite in='soft' in2='fa' operator='in'/></filter>";
@@ -574,14 +575,16 @@ function drawShip(s, o = {}) {
   const xs = i => 234 + i * 45;
   for (let i = 0; i < 8; i++) pod(s, xs(i), 288, POD[(i * 5 + 1) % 9], i === 2);
   for (let i = 0; i < 7; i++) pod(s, xs(i), 263, POD[(i * 7 + 4) % 9], i === 5);
-  [1, 2, 3, 4, 6].forEach(i => { if (!(o.missing && i === 4)) pod(s, xs(i), 238, POD[(i * 3 + 2) % 9], false); });
+  [1, 2, 3, 4, 6].forEach(i => { if (!(o.missing && i === 4) && o.skip !== i) pod(s, xs(i), 238, POD[(i * 3 + 2) % 9], false); });
   s.shape("M606 318 V268 H620 V318 Z", { fill: C.ochreWash, w: 1.6 });
   const [ax, ay, bx, by] = [613, 270, 482, 184];
   const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), nx = -dy / len * 4, ny = dx / len * 4;
   let zig = `M${r1(ax + nx)} ${r1(ay + ny)}`;
   for (let i = 1; i <= 9; i++) { const k = i / 9, sd = i % 2 ? -1 : 1; zig += ` L${r1(ax + dx * k + nx * sd)} ${r1(ay + dy * k + ny * sd)}`; }
-  s.line(`M${r1(ax + nx)} ${r1(ay + ny)} L${bx} ${by} M${r1(ax - nx)} ${r1(ay - ny)} L${bx} ${by}`, 1.8);
-  s.line(zig, .9);
+  if (o.boom !== false) {
+    s.line(`M${r1(ax + nx)} ${r1(ay + ny)} L${bx} ${by} M${r1(ax - nx)} ${r1(ay - ny)} L${bx} ${by}`, 1.8);
+    s.line(zig, .9);
+  }
   if (o.cranePod !== false) {
     const py = o.podY ?? 200;
     s.line(`M${bx} ${by} V${py - 6} M${bx - 14} ${py} L${bx} ${py - 6} L${bx + 14} ${py}`, 1);
@@ -849,7 +852,7 @@ function plateShip() {
     s.shape(rect(gx + 19, top + 12, 6, 380 - top - 12), { fill: C.ochreWash, op: .9, w: 1.1 });
     if (i !== 2) {
       s.shape(rect(gx - 29, top, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
-      s.label(mono(gx - 6, top + 10.5, name, { size: 8, fill: C.ink }));
+      s.label(mono(gx - 5, top + 10.5, name, { size: 9, fill: C.ink }));
     }
   });
   // the quay crane
@@ -889,12 +892,140 @@ function plateShip() {
     s.shape(rect(208, 248, 14, 12), { fill: C.ultraSoft, op: .9, w: 1 });
     s.shape(rect(238, 248, 14, 12), { fill: C.ultraSoft, op: .9, w: 1 });
     s.shape(rect(201, 304, 58, 14), { fill: C.paper, op: .97, w: 1.2 });
-    s.label(mono(224, 314.5, "CVE", { size: 8, fill: C.ink }));
+    s.label(mono(224, 314.5, "CVE", { size: 9, fill: C.ink }));
     s.label(mono(230, 282, "REBUILD", { size: 7.5 }));
   });
   s.fg(`<ellipse cx="575" cy="604" rx="250" ry="12" fill="${C.ultraWash}" opacity=".55"/>`);
   waves(s, [612], 300, 800, 2);
   return s.svg("0 0 800 620", "The container quay: an image rides through five gates, is rebuilt when one finds a CVE, and is loaded onto the cluster's ship.");
+}
+
+/* Plate III. The night harbour: a glitch spills buckets into the water and
+   opens SSH to the world; the searchlight finds and tags each bucket, the
+   custodian's tug nets them all, and the gate is shut and logged. */
+const BUCKETS = [[230, 450], [320, 470], [400, 445], [480, 462]];
+const NET_SLOT = [[-96, 455], [-66, 440], [-62, 478], [-30, 458]];
+const LAMP = [690, 188];
+const CONE = [[690, 184], [100, 470], [420, 620], [690, 192]];
+function bucketAt(s, x, y) {
+  s.at(`translate(${x} ${y})`, () => {
+    s.shape("M-11 -18 H11 L8 0 H-8 Z", { fill: C.ultraWash, op: .95, w: 1.3 });
+    s.shape("M-11 -18 Q0 -14 11 -18 Q0 -22 -11 -18 Z", { fill: C.ultra, op: .8, w: 1 });
+    s.line("M-10 -18 Q0 -33 10 -18", 1.1);
+  });
+}
+function plateGovern() {
+  const s = Scene();
+  s.bgRaw(`<rect x="-40" y="-40" width="880" height="420" fill="url(#gNight)"/>`);
+  s.shape(circ(130, 86, 22), { fill: C.moon, op: .95, w: 1.2 });
+  s.shape(circ(141, 80, 19), { fill: C.night, op: 1, ink: false });
+  s.detail([[60, 40], [210, 60], [260, 30], [330, 90], [380, 44], [470, 70], [520, 26], [590, 58], [760, 40], [430, 120], [300, 140], [560, 128]]
+    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.6}" fill="${C.moon}"/>`).join(""));
+  s.shape("M0 318 L80 262 L140 290 L230 214 L300 276 L380 240 L450 282 L520 236 L600 286 L700 250 L800 300 V334 H0 Z", { fill: C.hull, op: .9, w: 1.1 });
+  s.shape("M214 228 L230 214 L248 232 L238 228 L230 236 L222 228 Z", { fill: C.ultraSoft, op: .9, w: .8 });
+  s.shape("M504 250 L520 236 L536 252 L527 248 L520 256 L512 248 Z", { fill: C.ultraSoft, op: .9, w: .8 });
+  s.bgRaw(`<rect x="-30" y="330" width="860" height="330" fill="url(#gSea)" opacity=".9"/>`);
+  s.shape("M0 332 H800 V620 H0 Z", { fill: C.night, op: .55, ink: false });
+  s.line("M0 333 H800", .9);
+  waves(s, [372, 404, 520, 560, 600], 220, 800, 2, C.ultraSoft);
+  // the harbour wall, its SSH gate and the glitching outflow pipe
+  s.shape("M0 360 H196 V424 H0 Z", { fill: C.graphite, op: .85, w: 1.5 });
+  s.detail(`<path d="M0 368 H196 M0 384 H196 M0 400 H196 M0 416 H196" stroke="${C.ink}" stroke-width=".6" opacity=".5"/>`);
+  s.shape(rect(186, 386, 28, 12), { fill: C.ochre, op: .9, w: 1.3 });
+  s.shape(rect(48, 300, 8, 60), { fill: C.graphite, op: .95, w: 1.2 });
+  s.shape(rect(124, 300, 8, 60), { fill: C.graphite, op: .95, w: 1.2 });
+  s.shape(rect(38, 272, 104, 24), { fill: C.paper, op: .97, w: 1.2 });
+  s.line("M52 296 V300 M128 296 V300", 1);
+  const leaf = (name, x0, x1) => s.part(name, () => {
+    s.shape(`M${x0} 312 H${x1} V356 H${x0} Z`, { fill: C.ochreWash, op: .35, w: 1.3 });
+    let bars = "";
+    for (let k = 1; k < 4; k++) { const x = x0 + (x1 - x0) * k / 4; bars += `M${r1(x)} 312 V356 `; }
+    s.line(bars + `M${x0} 334 H${x1}`, 1);
+  });
+  leaf("leafL", 56, 90); leaf("leafR", 124, 90);
+  // the lighthouse on its rock
+  s.shape("M600 424 Q640 380 700 382 Q756 384 790 424 Z", { fill: C.graphite, op: .9, w: 1.4 });
+  s.shape("M668 384 L676 200 H704 L712 384 Z", { fill: C.paper, op: .95, w: 1.5 });
+  s.shape("M672.6 300 L674.4 260 H705.6 L707.4 300 Z", { fill: C.vermWash, op: .9, w: 1 });
+  s.shape("M670.8 350 L671.8 330 H708.2 L709.2 350 Z", { fill: C.vermWash, op: .9, w: 1 });
+  s.shape(rect(672, 176, 36, 24), { fill: C.moon, op: .95, w: 1.3 });
+  s.shape("M666 176 L690 158 L714 176 Z", { fill: C.verm, op: .9, w: 1.3 });
+  s.label(mono(690, 402, "CUSTODIAN", { size: 7.5, fill: C.paper }));
+  // the buckets the glitch will spill, each with the tag the light gives it
+  BUCKETS.forEach(([x, y], i) => {
+    s.part("b" + i, () => bucketAt(s, x, y), ' opacity="0"');
+    s.part("t" + i, () => s.at(`translate(${x} ${y})`, () => {
+      s.line("M0 -26 L6 -20", .8);
+      s.shape("M4 -21 H14 V-7 H4 Z", { fill: C.verm, op: .95, w: 1 });
+      s.detail(`<circle cx="${x + 9}" cy="${y - 18}" r="1.3" fill="${C.paper}"/>`);
+    }), ' opacity="0"');
+  });
+  // the custodian's tug and its trawl, drawn round the net's mouth
+  s.part("trawl", () => {
+    s.shape("M0 398 C -40 392, -110 420, -170 450 C -110 482, -40 508, 0 502 Z", { fill: C.night, op: .25, w: 1.2 });
+    s.detail(`<path d="M0 398 C -40 392, -110 420, -170 450 C -110 482, -40 508, 0 502 Z" fill="url(#hatch)" opacity=".9"/><path d="M0 398 C -40 392, -110 420, -170 450 C -110 482, -40 508, 0 502 Z" fill="url(#hatch)" opacity=".9" transform="rotate(-80 -80 450)"/>`);
+    s.shape("M0 398 Q10 450 0 502 Q-10 450 0 398 Z", { fill: C.ochreWash, op: .5, w: 1.6 });
+    [[-6, 397], [-40, 395], [-80, 410], [-120, 428]].forEach(([x, y]) => s.shape(circ(x, y, 3.4), { fill: C.ochreWash, op: .95, w: .9 }));
+    s.line("M2 400 L126 576 M2 500 L126 584", .9);
+    s.shape("M118 572 H214 L204 598 H128 Q118 590 118 572 Z", { fill: C.sap, op: .9, w: 1.5 });
+    s.shape(rect(140, 548, 40, 24), { fill: C.paper, op: .95, w: 1.3 });
+    [146, 158, 170].forEach(x => s.shape(rect(x, 554, 6, 6), { fill: C.moon, w: .8 }));
+    s.shape(rect(184, 540, 10, 32), { fill: C.verm, op: .9, w: 1.2 });
+  });
+  return s.svg("0 0 800 620", "The night harbour: buckets spilled by a glitch are found by the searchlight, tagged, netted and towed away, and the open SSH gate is shut.");
+}
+
+/* Plate IV. Dusk at sea: one container on the cluster's ship goes bad; the
+   ship signals one remedy, asks the on-call human ashore by gull, and once
+   approved a tender brings the fix and the ship's crane swaps it in. */
+const SHIP4 = "translate(470 500) scale(.8) translate(-400 -394)";
+const W4 = (x, y) => [r1(470 + (x - 400) * .8), r1(500 + (y - 394) * .8)];
+const SICK = W4(504, 238), PIVOT = W4(613, 270), TIP = W4(482, 184), TENDER_A = [521, 502];
+function plateHeal() {
+  const s = Scene();
+  s.bgRaw(`<ellipse cx="400" cy="200" rx="470" ry="230" fill="url(#gDay)" opacity=".85"/>`);
+  s.bg(640, 250, 110, 70, C.vermSoft, .55);
+  s.shape(circ(640, 262, 26), { fill: C.vermWash, op: .85, w: 1.2 });
+  s.shape("M160 330 L230 276 L290 304 L370 246 L440 296 L520 262 L600 300 L690 268 L800 318 V342 H160 Z", { fill: C.ultraSoft, op: .8, w: 1.1 });
+  s.shape("M356 258 L370 246 L386 260 L377 257 L370 264 L362 256 Z", { fill: C.paper, op: .95, w: .9 });
+  s.bgRaw(`<rect x="-30" y="338" width="860" height="320" fill="url(#gSea)" opacity=".75"/>`);
+  s.shape("M0 340 H800 V620 H0 Z", { fill: C.ultraWash, op: .4, ink: false });
+  s.line("M150 341 H800", .9);
+  waves(s, [372, 404, 560, 596], 160, 800, 2);
+  // the cliff, and the on-call office where the human keeps the veto
+  s.shape("M0 300 Q60 296 150 322 Q170 380 160 470 Q150 560 176 620 H0 Z", { fill: C.sapWash, op: .85, w: 1.5 });
+  s.detail(`<path d="M0 310 Q60 306 148 330 Q166 386 156 470 Q146 560 170 620 H0 Z" fill="url(#hatchL)"/>`);
+  s.shape("M24 340 L72 318 L120 340 Z", { fill: C.vermWash, op: .9, w: 1.3 });
+  s.shape(rect(30, 338, 84, 42), { fill: C.paper, op: .96, w: 1.4 });
+  s.shape(rect(42, 350, 26, 18), { fill: C.moon, op: .9, w: 1.2 });
+  s.shape("M50 368 Q50 358 55 358 Q60 358 60 368 Z", { fill: C.graphite, op: .85, w: .8 });
+  s.shape(circ(55, 355.5, 3.2), { fill: C.graphite, op: .85, w: .8 });
+  s.shape(rect(86, 352, 18, 28), { fill: C.hull, op: .85, w: 1.2 });
+  s.label(mono(95, 348, "ON CALL", { size: 7, fill: C.ink }));
+  // the cluster's ship, with its crane boom and one container drawn apart so they can move
+  s.part("ship", () => { s.at(SHIP4, () => drawShip(s, { cranePod: false, smoke: false, boom: false, skip: 6 })); s.live(puffs(...W4(169, 166))); });
+  s.part("pod", () => s.at(SHIP4, () => pod(s, 504, 238, POD[2], false)));
+  s.part("podRed", () => s.at(SHIP4, () => pod(s, 504, 238, C.vermWash, false)), ' opacity="0"');
+  s.part("boom", () => s.at(SHIP4, () => {
+    const [ax, ay, bx, by] = [613, 270, 482, 184];
+    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy), nx = -dy / len * 4, ny = dx / len * 4;
+    let zig = `M${r1(ax + nx)} ${r1(ay + ny)}`;
+    for (let i = 1; i <= 9; i++) { const k = i / 9, sd = i % 2 ? -1 : 1; zig += ` L${r1(ax + dx * k + nx * sd)} ${r1(ay + dy * k + ny * sd)}`; }
+    s.line(`M${r1(ax + nx)} ${r1(ay + ny)} L${bx} ${by} M${r1(ax - nx)} ${r1(ay - ny)} L${bx} ${by}`, 1.8);
+    s.line(zig, .9);
+  }));
+  // the tender that brings the fix, with the fresh container on its deck
+  s.part("tender", () => {
+    s.shape("M512 522 H618 L610 540 H520 Q512 534 512 522 Z", { fill: C.sapWash, op: .92, w: 1.4 });
+    s.shape(rect(592, 500, 20, 22), { fill: C.paper, op: .95, w: 1.2 });
+    s.shape(rect(596, 505, 12, 7), { fill: C.moon, w: .8 });
+    s.line("M602 500 V480", 1.1);
+    s.shape("M602 480 L622 485 L602 490 Z", { fill: C.ochreWash, op: .95, w: .9 });
+    s.detail(mono(609, 487.6, "PR", { size: 5.5, fill: C.ink }));
+  }, ' opacity="0"');
+  s.part("podNew", () => s.at(`translate(${TENDER_A}) scale(.8)`, () => pod(s, 0, 0, POD[2], false)), ' opacity="0"');
+  s.fg(`<ellipse cx="470" cy="546" rx="330" ry="12" fill="${C.ultraWash}" opacity=".5"/>`);
+  return s.svg("0 0 800 620", "The cluster's ship at dusk: a failing container is reported, one fix is chosen and approved from the office ashore, and a tender brings the replacement.");
 }
 
 const PLATES = [
@@ -906,7 +1037,14 @@ const PLATES = [
     fig: "The container quay. Every image is checked at five gates on its way to the cluster's ship; the one that fails is rebuilt, not waved through.",
     beats: [["Secrets.", "Gitleaks looks for keys left in the code."], ["Infrastructure.", "Checkov reads the Terraform and Kubernetes files."], ["Image scan.", "Trivy finds two critical CVEs. The gate stays red."],
       ["Rebuilt.", "Dependencies upgraded, image hardened, gate green."], ["Bill of materials.", "Trivy writes an SBOM, then ZAP attacks the running app."], ["Shipped.", "Loaded onto AKS, secrets from Key Vault through CSI."]] },
-  { id: "govern" }, { id: "heal" },
+  { id: "govern", art: plateGovern, stat: ["< 2 min", C.sap, "to clean up runaway resources. It used to take 4 to 24 hours."],
+    fig: "The night harbour. Whatever breaks a rule is found, tagged and taken away while everyone sleeps.",
+    beats: [["A glitch.", "A runaway job spills buckets and opens SSH to the world."], ["Detect.", "CloudTrail logs each one; EventBridge wakes Cloud Custodian."], ["Mark.", "Every resource that breaks a rule is tagged."],
+      ["Sweep.", "The tagged buckets are removed, all in one pass."], ["Revoke.", "SSH to 0.0.0.0/0 is closed, with an audit trail in Powerpipe."]] },
+  { id: "heal", art: plateHeal, stat: ["1st", C.ochre, "place at the Agents of SigNoz hackathon"],
+    fig: "Dusk at sea. The ship notices its own fault, proposes one fix, and waits for a yes from the person on call before it changes anything.",
+    beats: [["Detect.", "SigNoz signals and a log search for known signatures."], ["Decide.", "An LLM picks exactly one tool. Low confidence stops here."], ["Ask.", "A Slack card ashore: Approve, PR or Reject."],
+      ["Fix.", "A pull request with the reasoning, synced by ArgoCD."], ["Verify.", "Back under the SLO. The agent traces itself."]] },
 ];
 const plateLeft = (p, f, n) => `<div class="plate-head mono"><span>Plate ${n} · ${esc(f.verb)}</span><span>${esc(f.name)}</span></div>
   <h2>${esc(f.line)}</h2>
@@ -1244,7 +1382,7 @@ if (!reduce && window.gsap) {
       };
 
       // the yard at rest: an empty cradle, two vessels in the catalog
-      tl.set(blocks, { opacity: 0, x: 0, y: 0, scale: 1, rotation: 0 }, 0)
+      tl.set(blocks, { opacity: 0, x: 0, y: 0, scale: 1, rotation: 0, svgOrigin: "0 0" }, 0)
         .set([boatB, boatC], { x: 0 }, 0).set(cradle, { x: 0, y: 0 }, 0).set(plan, { opacity: 0 }, 0)
         .set(needle, { rotation: -80, svgOrigin: G }, 0).set([lines, tick], { strokeDashoffset: 1 }, 0)
         .set(crane, { T: OFF, H: CARRY, onComplete: draw }, 0);
@@ -1284,31 +1422,38 @@ if (!reduce && window.gsap) {
       });
       tl.to(plan, { opacity: 0, duration: .35 }, t - .9);
 
-      // 5. launch: a nudge back, the slide, the splash, the settle
-      const L = t - .4, ship = [cradle, ...blocks];
+      // 5. launch: a nudge back, the slide, the splash, the settle. A pose puts
+      // the keel at a point, scaled and tilted, about one fixed origin.
+      const pose = (px, py, sc = 1, rot = 0) => {
+        const a = rot * Math.PI / 180, c = Math.cos(a) * sc, sn = Math.sin(a) * sc;
+        return { x: r1(px - (c * KEEL[0] - sn * KEEL[1])), y: r1(py - (sn * KEEL[0] + c * KEEL[1])), scale: sc, rotation: rot, svgOrigin: "0 0" };
+      };
+      const L = t - .4;
       beat(4, L);
-      tl.to(ship, { x: -4, y: -1.7, duration: .18, ease: "power2.out" }, L)
-        .to(ship, { x: 150, y: 64.3, duration: 1.25, ease: "power2.in" }, L + .18)
-        .to(blocks, { x: 200, y: 112, rotation: -5, svgOrigin: K, duration: .4, ease: "power1.in" }, L + 1.43)
+      tl.to(blocks, { ...pose(356, 470.3), duration: .18, ease: "power2.out" }, L)
+        .to(cradle, { x: -4, y: -1.7, duration: .18, ease: "power2.out" }, L)
+        .to(blocks, { ...pose(510, 536.3), duration: 1.25, ease: "power2.in" }, L + .18)
+        .to(cradle, { x: 150, y: 64.3, duration: 1.25, ease: "power2.in" }, L + .18)
+        .to(blocks, { ...pose(560, 584, 1, -5), duration: .4, ease: "power1.in" }, L + 1.43)
         .set(splash, { opacity: 1 }, L + 1.78)
         .fromTo(dropEls, { x: 0, y: 0, opacity: 1, scale: .5, svgOrigin: "560 580" }, { x: (k, el) => +el.dataset.dx * 1.6, y: (k, el) => +el.dataset.dy, scale: 1, duration: .45, ease: "power2.out", immediateRender: false }, L + 1.78)
         .to(dropEls, { y: (k, el) => +el.dataset.dy + 22, opacity: 0, duration: .4, ease: "power2.in" }, L + 2.23)
         .fromTo(ring, { scale: .3, opacity: 1, svgOrigin: "560 586" }, { scale: 1.7, opacity: 0, duration: .9, ease: "power2.out", immediateRender: false }, L + 1.8)
-        .to(blocks, { rotation: 3, y: 116, svgOrigin: K, duration: .45, ease: "sine.out" }, L + 1.83)
-        .to(blocks, { rotation: 0, y: 112, svgOrigin: K, duration: .6, ease: "sine.inOut" }, L + 2.28)
+        .to(blocks, { ...pose(560, 588, 1, 3), duration: .45, ease: "sine.out" }, L + 1.83)
+        .to(blocks, { ...pose(560, 584), duration: .6, ease: "sine.inOut" }, L + 2.28)
         .set(splash, { opacity: 0 }, L + 2.7);
 
       // 6. it motors out to the jetty and moors; the cradle is winched home
       const M = L + 2.9;
       beat(5, M);
-      tl.to(blocks, { x: 238, y: 16, scale: .7, svgOrigin: K, duration: 2.3, ease: "power2.inOut" }, M)
+      tl.to(blocks, { ...pose(598, 488, .7), duration: 2.3, ease: "power2.inOut" }, M)
         .to(cradle, { x: 0, y: 0, duration: 1.9, ease: "power1.inOut" }, M + .3);
 
       // the oldest vessel leaves for service and the row moves up a berth
       const N = M + 2.6;
       tl.to(boatC, { x: 160, duration: 1.9, ease: "power2.in" }, N)
         .to(boatB, { x: 80, duration: 1.5, ease: "power2.inOut" }, N + .5)
-        .to(blocks, { x: 318, duration: 1.5, ease: "power2.inOut" }, N + .8)
+        .to(blocks, { ...pose(678, 488, .7), duration: 1.5, ease: "power2.inOut" }, N + .8)
         .to(glow, { opacity: 0, duration: .5 }, N + .4)
         .to([cab, costLamp], { attr: { fill: C.faint }, duration: .3 }, N + .4)
         .to(needle, { rotation: -80, svgOrigin: G, duration: .6, ease: "power2.inOut" }, N + .4);
@@ -1392,6 +1537,168 @@ if (!reduce && window.gsap) {
       tl.set(cargo, { opacity: 0 }, 19.6).set(ship, { x: -900 }, 19.62)
         .to(ship, { x: 0, duration: 2.6, ease: "power2.out" }, 19.65)
         .to({}, { duration: .2 }, 22.25);
+    },
+
+    govern(tl, A, q, add, beat) {
+      add(`<defs><linearGradient id="beamG" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${C.moon}" stop-opacity=".85"/><stop offset="1" stop-color="${C.moon}" stop-opacity=".06"/></linearGradient></defs>
+        <path class="beam" d="M690 184 L100 470 Q240 600 420 620 L690 192 Z" fill="url(#beamG)"/>
+        <circle class="flare" cx="690" cy="188" r="18" fill="${C.moon}" opacity="0"/>
+        <circle class="err" cx="200" cy="381" r="4" fill="${C.faint}" stroke="${C.ink}" stroke-width=".8"/>
+        <g class="lock"><path d="M86 336 V331 a4 4 0 0 1 8 0 V336" fill="none" stroke="${C.ink}" stroke-width="1.6"/><rect x="83" y="335" width="14" height="11" rx="1.5" fill="${C.ochreWash}" stroke="${C.ink}" stroke-width="1.1"/></g>
+        <text class="t-open" x="90" y="288" font-family="IBM Plex Mono" font-size="9" text-anchor="middle" fill="${C.verm}" opacity="0">SSH · 0.0.0.0/0</text>
+        <text class="t-shut" x="90" y="288" font-family="IBM Plex Mono" font-size="9" text-anchor="middle" fill="${C.sap}">SSH · REVOKED</text>`);
+      const [beam, flare, err, lock, tOpen, tShut] = [".beam", ".flare", ".err", ".lock", ".t-open", ".t-shut"].map(q);
+      const bs = BUCKETS.map((b, i) => [A("b" + i), A("t" + i)]), trawl = A("trawl"), leaves = [A("leafL"), A("leafR")];
+      bs[0][0].before(beam);   // the light falls on the water behind the buckets
+      // The beam turns steadily. Seen side-on it is the cone squeezed toward the
+      // lamp by s = sin(turn); a bucket is lit once s is wide enough to reach it.
+      const inCone = (x, y) => { let c = false; for (let i = 0, j = CONE.length - 1; i < CONE.length; j = i++) { const [xi, yi] = CONE[i], [xj, yj] = CONE[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+      const reach = BUCKETS.map(([x, y]) => { for (let s = .02; s <= 1; s += .01) if (inCone(LAMP[0] - (LAMP[0] - x) / s, y - 10)) return s; return 1; });
+      const PERIOD = 4, litAt = reach.map(k => 4 + Math.asin(k) / (2 * Math.PI) * PERIOD);
+      const turn = { a: 0 };
+      const aim = () => {
+        const s = Math.sin(turn.a), k = Math.abs(s) < .03 ? .03 * (s < 0 ? -1 : 1) : s;
+        gsap.set(beam, { scaleX: k, opacity: .3 + .7 * Math.abs(s), svgOrigin: `${LAMP[0]} ${LAMP[1]}` });
+        flare.setAttribute("opacity", r1(Math.max(0, 1 - Math.abs(s) * 2.5) * .9));
+      };
+      // the net's mouth runs at a steady 203 px a second, from off-stage left to off-stage right
+      const SWEEP = [6.2, 12.2], NX = [-220, 1000], netX = t => NX[0] + (NX[1] - NX[0]) * (t - SWEEP[0]) / (SWEEP[1] - SWEEP[0]);
+
+      // the harbour at rest: the gate locked and logged, the water empty
+      tl.set(trawl, { x: NX[0] }, 0).set(bs.flat(), { opacity: 0, x: 0, y: 0 }, 0).set(leaves, { scaleX: 1 }, 0)
+        .set(lock, { opacity: 1, y: 0 }, 0).set(tShut, { opacity: 1 }, 0).set(tOpen, { opacity: 0 }, 0)
+        .fromTo(turn, { a: 0 }, { a: 8 * Math.PI, duration: 16, ease: "none", onUpdate: aim, immediateRender: false }, 0);
+
+      // 1. the glitch: the lock falls off, the gate swings open, buckets spill out of the pipe
+      beat(0, .2);
+      tl.to(err, { keyframes: Array.from({ length: 8 }, (_, k) => ({ attr: { fill: k % 2 ? C.faint : C.verm }, duration: .22 })) }, .2)
+        .to(lock, { y: 30, opacity: 0, duration: .45, ease: "power2.in" }, .3)
+        .to(tShut, { opacity: 0, duration: .25 }, .5)
+        .to(leaves[0], { scaleX: .12, svgOrigin: "56 334", duration: .6, ease: "power2.out" }, .7)
+        .to(leaves[1], { scaleX: .12, svgOrigin: "124 334", duration: .6, ease: "power2.out" }, .75)
+        .to(tOpen, { opacity: 1, duration: .3 }, 1.0);
+      BUCKETS.forEach(([bx, by], i) => {
+        const t0 = 1.95 + i * .45, from = [214 - bx, 392 - by], peak = [(214 - bx) / 2, Math.min(392, by) - 70 - by], o = { p: 0 };
+        tl.set(bs[i][0], { opacity: 1 }, t0)
+          .fromTo(o, { p: 0 }, { p: 1, duration: .55, ease: "power1.in", immediateRender: false, onUpdate: () => {
+            const p = o.p, u = 1 - p;
+            gsap.set(bs[i], { x: u * u * from[0] + 2 * u * p * peak[0], y: u * u * from[1] + 2 * u * p * peak[1] });
+          } }, t0);
+        gsap.to(bs[i], { rotation: i % 2 ? 5 : -5, svgOrigin: `${bx} ${by}`, duration: 1.2 + i * .23, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      });
+      // 2, 3. the beam comes round: each bucket it reaches gets a red tag
+      beat(1, 3.95);
+      beat(2, Math.min(...litAt));
+      litAt.forEach((t, i) => tl.fromTo(bs[i][1], { opacity: 0 }, { opacity: 1, duration: .25, ease: "power2.out", immediateRender: false }, t));
+      // 4. the custodian's tug trawls through; each bucket is drawn into the net and carried off
+      beat(3, SWEEP[0]);
+      tl.to(trawl, { x: NX[1], duration: SWEEP[1] - SWEEP[0], ease: "none" }, SWEEP[0]);
+      BUCKETS.forEach(([bx, by], i) => {
+        const tc = SWEEP[0] + (bx - 6 - NX[0]) / (NX[1] - NX[0]) * (SWEEP[1] - SWEEP[0]), [sx, sy] = NET_SLOT[i];
+        tl.to(bs[i], { x: netX(tc + .45) + sx - bx, y: sy - by, duration: .45, ease: "power2.in" }, tc)
+          .to(bs[i], { x: NX[1] + sx - bx, duration: SWEEP[1] - tc - .45, ease: "none" }, tc + .45);
+      });
+      // 5. the gate is shut, locked and logged
+      beat(4, 12.4);
+      tl.to(leaves[0], { scaleX: 1, svgOrigin: "56 334", duration: .6, ease: "power2.inOut" }, 12.4)
+        .to(leaves[1], { scaleX: 1, svgOrigin: "124 334", duration: .6, ease: "power2.inOut" }, 12.45)
+        .to(tOpen, { opacity: 0, duration: .2 }, 12.9).to(tShut, { opacity: 1, duration: .3 }, 13.0)
+        .fromTo(lock, { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: "power2.in", immediateRender: false }, 13.05);
+      beat(-1, 14.4);
+      tl.set(bs.flat(), { opacity: 0 }, 12.3).to({}, { duration: .01 }, 15.99);
+    },
+
+    heal(tl, A, q, add, beat) {
+      const [lx, ly] = W4(200, 145), FLAGS = [C.sapWash, C.ochreWash, C.vermWash], pc = SICK[0] + 16;
+      add(`<line class="halyard" x1="320" y1="361" x2="320" y2="306" stroke="${C.graphite}" stroke-width=".8"/>
+        ${FLAGS.map(c => `<path class="flag" d="M320 0 h13 l-3 4 l3 4 h-13 z" fill="${c}" stroke="${C.ink}" stroke-width=".9" opacity="0"/>`).join("")}
+        <circle class="mast" cx="${lx}" cy="${ly}" r="4.4" fill="${C.sapWash}" stroke="${C.ink}" stroke-width=".9"/>
+        ${[0, 1, 2].map(i => `<circle class="smoke" cx="${pc}" cy="${SICK[1] - 2}" r="${4 + i}" fill="${C.graphite}" fill-opacity=".45" stroke="${C.graphite}" stroke-width=".6" opacity="0"/>`).join("")}
+        <g class="slack" opacity="0"><rect x="14" y="230" width="140" height="76" rx="4" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.1"/>
+          ${mono(22, 244, "AEGIS-OBSERVE · #ONCALL", { size: 6.5, anchor: "start", fill: C.ink })}${mono(22, 257, "api 5xx above the SLO", { size: 6.5, anchor: "start" })}${mono(22, 267, "proposal: roll back to v41", { size: 6.5, anchor: "start" })}
+          <rect class="ok" x="20" y="278" width="46" height="18" rx="3" fill="#fffdf8" stroke="${C.sap}" stroke-width="1.2"/>${mono(43, 290, "APPROVE", { size: 6.5, fill: C.sap })}
+          <rect x="70" y="278" width="30" height="18" rx="3" fill="#fffdf8" stroke="${C.graphite}"/>${mono(85, 290, "PR", { size: 6.5, fill: C.graphite })}
+          <rect x="104" y="278" width="44" height="18" rx="3" fill="#fffdf8" stroke="${C.verm}"/>${mono(126, 290, "REJECT", { size: 6.5, fill: C.verm })}</g>
+        <g class="gull" opacity="0"><path class="wing" d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" fill="none" stroke="${C.ink}" stroke-width="1.6" stroke-linecap="round"/><rect x="-4" y="2" width="8" height="6" fill="#fffdf8" stroke="${C.ink}" stroke-width=".8"/></g>
+        <line class="cable" stroke="${C.ink}" stroke-width="1.1"/>
+        <path class="hook" d="M0 0 V6 Q0 11 -5 10" fill="none" stroke="${C.ink}" stroke-width="1.6" stroke-linecap="round"/>`);
+      const [halyard, mast, slack, gull, cable, hook] = [".halyard", ".mast", ".slack", ".gull", ".cable", ".hook"].map(q);
+      const root = halyard.parentNode, flags = [...root.querySelectorAll(".flag")], smoke = root.querySelectorAll(".smoke"), ok = root.querySelector(".ok"), wing = gull.querySelector(".wing");
+      const podOld = [A("pod"), A("podRed")], podNew = A("podNew"), tender = A("tender"), boom = A("boom");
+      // the crane: the boom swings up about its pivot, and the hook hangs below its tip
+      const cr = { r: 0, H: TIP[1] + 14, tx: -620 };
+      let oldOn = "slot", newOn = "tender";
+      const tip = () => { const a = cr.r * Math.PI / 180, vx = TIP[0] - PIVOT[0], vy = TIP[1] - PIVOT[1]; return [PIVOT[0] + vx * Math.cos(a) - vy * Math.sin(a), PIVOT[1] + vx * Math.sin(a) + vy * Math.cos(a)]; };
+      const place = () => {
+        const [x, y] = tip(), H = Math.max(cr.H, y + 6);
+        gsap.set(boom, { rotation: cr.r, svgOrigin: `${PIVOT[0]} ${PIVOT[1]}` });
+        cable.setAttribute("x1", r1(x)); cable.setAttribute("y1", r1(y)); cable.setAttribute("x2", r1(x)); cable.setAttribute("y2", r1(H));
+        gsap.set(hook, { x, y: H });
+        gsap.set(tender, { x: cr.tx });
+        const hooked = [x - 16, H + 10];
+        gsap.set(podOld, oldOn === "slot" ? { x: 0, y: 0 } : oldOn === "hook" ? { x: hooked[0] - SICK[0], y: hooked[1] - SICK[1] } : { x: cr.tx + 553 - SICK[0], y: TENDER_A[1] - SICK[1] });
+        gsap.set(podNew, newOn === "tender" ? { x: cr.tx, y: 0 } : newOn === "hook" ? { x: hooked[0] - TENDER_A[0], y: hooked[1] - TENDER_A[1] } : { x: SICK[0] - TENDER_A[0], y: SICK[1] - TENDER_A[1] });
+      };
+      const crane = (vars, at) => tl.to(cr, { ...vars, onUpdate: place }, at);
+      const mode = (o, n, at) => tl.call(() => { if (o) oldOn = o; if (n) newOn = n; place(); }, null, at);
+
+      // at rest: a healthy ship, the tender away in harbour, the green lamp on the mast
+      tl.call(() => { Object.assign(cr, { r: 0, H: TIP[1] + 14, tx: -620 }); oldOn = "slot"; newOn = "tender"; place(); }, null, .01)
+        .set(podOld[0], { opacity: 1 }, 0).set(podOld[1], { opacity: 0 }, 0).set([podNew, tender], { opacity: 1 }, .02)
+        .set([slack, gull], { opacity: 0 }, 0).set(flags, { opacity: 0, y: 356 }, 0).set(mast, { attr: { fill: C.sapWash } }, 0);
+
+      // 1. detect: one container goes bad, smokes, and the masthead lamp goes red
+      beat(0, .4);
+      tl.to(podOld[1], { opacity: 1, duration: .6, ease: "power2.out" }, .4)
+        .to(mast, { keyframes: Array.from({ length: 7 }, (_, k) => ({ attr: { fill: k % 2 ? C.faint : C.verm }, duration: .2 })) }, .6)
+        .fromTo(smoke, { x: 0, y: 0, scale: .6, opacity: .9, svgOrigin: `${pc} ${SICK[1] - 2}` }, { x: i => 8 + i * 4, y: i => -26 - i * 6, scale: 1.8, opacity: 0, svgOrigin: `${pc} ${SICK[1] - 2}`, duration: 1.6, ease: "power1.out", stagger: { each: .55, repeat: 4 }, immediateRender: false }, .9);
+      // 2. decide: three remedies run up the halyard, two come down, one is chosen
+      beat(1, 2.5);
+      flags.forEach((f, i) => tl.to(f, { opacity: 1, y: 308 + i * 10, duration: .6, ease: "power2.out" }, 2.5 + i * .2));
+      tl.to([flags[0], flags[2]], { y: 356, opacity: 0, duration: .45, ease: "power2.in", stagger: .15 }, 3.9)
+        .to(flags[1], { y: 308, duration: .4, ease: "power2.inOut" }, 4.4);
+      // 3. ask: a gull takes the card ashore, the person on call approves it
+      beat(2, 4.9);
+      const fly = { p: 0 }, P = [[300, 352], [190, 250], [62, 336]];
+      tl.fromTo(gull, { opacity: 0 }, { opacity: 1, duration: .25, immediateRender: false }, 4.9)
+        .fromTo(fly, { p: 0 }, { p: 1, duration: 1.4, ease: "power1.inOut", immediateRender: false, onUpdate: () => {
+          const p = fly.p, u = 1 - p, x = u * u * P[0][0] + 2 * u * p * P[1][0] + p * p * P[2][0], y = u * u * P[0][1] + 2 * u * p * P[1][1] + p * p * P[2][1];
+          gsap.set(gull, { x, y });
+        } }, 4.9)
+        .fromTo(wing, { scaleY: 1 }, { scaleY: -.6, svgOrigin: "0 0", duration: .16, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 4.9)
+        .fromTo(slack, { opacity: 0, scale: .92, svgOrigin: "84 306" }, { opacity: 1, scale: 1, duration: .3, ease: "power3.out", immediateRender: false }, 6.3)
+        .to(ok, { attr: { fill: C.sapWash }, duration: .15 }, 7.1)
+        .to(slack, { opacity: 0, duration: .3, ease: "power2.in" }, 8.0)
+        .to(gull, { x: 860, y: 110, duration: 1.6, ease: "power2.in" }, 7.3)
+        .fromTo(wing, { scaleY: 1 }, { scaleY: -.6, svgOrigin: "0 0", duration: .16, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 7.3)
+        .set(gull, { opacity: 0 }, 8.95).set(ok, { attr: { fill: "#fffdf8" } }, 8.95);
+      // 4. fix: the tender brings the fix, the crane swaps the bad container for the fresh one
+      beat(3, 8.4);
+      crane({ tx: 0, duration: 2.0, ease: "power2.out" }, 8.4);
+      crane({ r: 22, duration: .8, ease: "power2.inOut" }, 8.8);
+      crane({ H: SICK[1] - 10, duration: .45, ease: "power2.out" }, 10.3);
+      mode("hook", null, 10.76);
+      crane({ H: 340, duration: .35, ease: "power2.inOut" }, 10.8);
+      crane({ H: TENDER_A[1] - 10, duration: 1.0, ease: "power2.inOut" }, 11.2);
+      mode("tender", null, 12.21);
+      crane({ H: 340, duration: .4, ease: "power2.in" }, 12.25);
+      crane({ tx: 33, duration: .5, ease: "power2.inOut" }, 12.65);
+      crane({ H: TENDER_A[1] - 10, duration: .55, ease: "power2.out" }, 13.2);
+      mode(null, "hook", 13.76);
+      crane({ H: 340, duration: .8, ease: "power2.inOut" }, 13.8);
+      crane({ H: SICK[1] - 10, duration: .35, ease: "power2.out" }, 14.65);
+      mode(null, "slot", 15.01);
+      crane({ H: TIP[1] + 14, duration: .3, ease: "power2.in" }, 15.05);
+      crane({ tx: -620, duration: 2.0, ease: "power2.in" }, 15.2);
+      crane({ r: 0, duration: .8, ease: "power2.inOut" }, 15.4);
+      // 5. verify: back under the SLO, the lamp green again, the signal struck
+      beat(4, 15.6);
+      tl.to(mast, { attr: { fill: C.sapWash }, duration: .3 }, 15.6)
+        .to(flags[1], { y: 356, opacity: 0, duration: .6, ease: "power2.in" }, 15.8);
+      beat(-1, 17.6);
+      // the fresh container is the same as the one the ship started with: swap them back unseen
+      tl.call(() => { oldOn = "slot"; newOn = "tender"; cr.tx = -620; place(); }, null, 18.4)
+        .set(podOld[1], { opacity: 0 }, 18.4).to({}, { duration: .01 }, 18.5);
     },
   };
   document.querySelectorAll("svg.ill[data-plate]").forEach(svg => {
